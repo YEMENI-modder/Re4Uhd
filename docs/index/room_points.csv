@@ -1,0 +1,362 @@
+﻿room,name,x,y,z,angle
+r002,ATARI TEST ROOM,0,0,0,0
+r003,test,-170,3000,7000,-2.83
+r004,DON BEYA,0,0,0,0
+r015,EFFECT TEST,0,0,0,0
+r020,EFF TEST0(R004),0,0,0,0
+r021,EFF TEST1(R208),-200,4000,-1355,3
+r022,EFF TEST2(R228),-12,4028,3180,3
+r023,EFF TEST3(R229),-1148,-16159,16018,2.325
+r024,EFF TEST4(R300),28450,-16798,-40000,-2.49
+r025,EFF TEST5(R303),-23218,0,-21894,1.55
+r026,EFF TEST5(R329),12329,-957,-5782,0
+r100,Woods,-109483,-618,916,2
+r100,Woods - Bridge,43363,152,-7129,1.68
+r101,Village,-51118.6,155.216,21940.1,2.06397
+r101,Village - Near Chief's House,-20248.2,2850.81,24905.8,2.33
+r101,Village - Near Farm*,18275.3,2135.52,-23731.4,1.81834
+r101,Village - In House,-7701.73,0,-6904.86,-1.33504
+r101,Village - In House 2*,2684,0,-8473,-1.2
+r101,Village - In House 3,7842.98,917.935,10581.1,-1.45308
+r102,Underpass - Entrance,-18863,0,-18409,0
+r102,Underpass - Cave Body,-1017.58,-8752.39,16567.1,-0.992854
+r102,Underpass - Merchant,-7668.48,-8629.17,36242.9,-0.90389
+r103,Farm,-47730,0,7154,1.9
+r103,Farm - Windmill,-7889.05,3566.43,-18618.7,-0.0314176
+r104,Quarry,-3444,0,12333,-1.58
+r104,Quarry - Right Half*,1687.39,2376.66,-12781.5,-1.58
+r104,Quarry - Left Half*,33320.6,6679.75,-19699.5,1.27321
+r104,Quarry - Door*,26840,-70,-27201,2.35
+r105,Chief's House,-30482.3,0,-2532.97,1.55259
+r105,Chief's House - Front,19924.1,3160,2748.51,1.55259
+r105,Chief's House - Puzzle,13530,6343,-1618,0
+r105,Chief's House - Shed,35936.4,-194.881,-30418,1.55259
+r106,The Old House - Road,11220,-895,-104,0.76
+r106,The Old House - Tunnel,59725.5,-8496.69,-26047.8,1.52409
+r106,The Old House - Shed*,118357,-7671.73,-19878.8,1.55259
+r106,The Old House - Inside The House,135619,-9237.14,-35921.9,1.55259
+r106,The Old House - Luis,156358,-9237.14,-43811.4,1.52537
+r107,Water Processing,32024.3,-14,-28929.4,2.425
+r107,Water Processing - Long Hall*,60187.9,229.585,-35795.7,2.46446
+r107,Water Processing - Treasure,69150.3,229.585,-49343,1.53043
+r107,Water Processing - Well*,80204.9,-5134.92,-47980.9,1.53043
+r108,Church - Graveyard,-43898,-36,-14735,2.01
+r108,Church - Entrance*,16436.8,10776,-13612.5,1.63
+r108,Church - Puzzle*,42581.6,10776,-23197.7,3.0555
+r108,Church - Hut,65177,8362.96,-19052.9,0.588131
+r109,Colosseum - Entrance,96344,2678,12750,1
+r109,Colosseum - Exit,130456,2307.98,10923.5,-0.0114048
+r10a,Swamp,-58592,7345,69840,1.45
+r10a,Swamp - Hut*,69793.5,-7299.68,69942.9,0.589145
+r10a,Swamp - Bridge*,48240.3,-7397.57,104727,-3.09098
+r10b,Lake,-71350,2926,-23802,1.89
+r10b,Lake - Lookout,-27842.7,10060.6,-34703.1,0.0272189
+r10b,Lake - Boat,-59993,-487,21450,1.2
+r10c,Waterfall (night),-1000,0,-1000,0
+r10c,Waterfall - Rappel (night),69245.8,-14934.6,23598,1.88067
+r10c,Waterfall - Bridge (night),93385,-15002,37477.2,-1.5464
+r10c,Waterfall - Lever (night),80085.6,-10912.3,53185.4,-2
+r10c,Waterfall - Behind Waterfall (night),39871.1,-13843.9,36592.3,-1.3123
+r10d,Merchant Area (night),-106.352,-1718.35,-18585.2,3
+r10e,Canal (night),37550,-14526,38538,-0.157
+r10e,Canal - Merchant (Night),-57113,-13437,30806.1,-0.0304387
+r10e,Canal - Door,-41578.1,-5745.42,11115.4,-0.0544187
+r10f,Gondola - Door (night),-41668.8,-5756.21,13562.4,3.13903
+r10f,Gondola - Merchant 1(night),-15105.4,3368.37,26573.4,3.09949
+r10f,Gondola - Merchant 2(night),41875.5,-31209.7,-165378,-1.55683
+r10f,Gondola - Start Ride(night),21985,10224,-35920,1.423
+r10f,Gondola - Cave Entrance(night),14663,-23176.1,-143481,-1.63954
+r10f,Gondola - End Ride(night),22178,-18246,-151145,2.959
+r111,Village (night),19378,977,2826,180
+r112,Underpass - Entrance (night),-18863,0,-18409,0.142265
+r112,Underpass - Cave Body (night),-1017.58,-8752.39,16567.1,-1.04744
+r112,Underpass - Merchant (night),-7668.48,-8629.17,36242.9,-0.86412
+r113,Farm (night),-43900,0,5250,2.3
+r113,Farm - Windmill (night),-7889.05,3566.43,-18618.7,2.27747
+r117,Inside Church (night),150,-1038,6152,3.14
+r117,Inside Church - Switch (night),-3342,4007,6293,3
+r118,Church (night),94000,2314,10418,-2
+r118,Church - Puzzle (night),42228.9,10776,-21048.8,2.81843
+r118,Church - Hut (night),65078,8362.96,-19075,0.733263
+r118,Church - Graveyard (night),-43157.6,-36,-15038,2.2273
+r118,Church - Door (night),23986,11775,-26602,-1
+r119,Colosseum - Entrance (night),97348.8,2678,13259.4,1.58499
+r119,Colosseum - Exit (night),130456,2307.98,9943.36,-0.0478439
+r11a,Swamp (night),102790,-4700,57160,-1.44
+r11a,Swamp - Bridge (night),13192,-7500,84830,0.8
+r11b,Lake (night),126060,-175,175185,1.86
+r11b,Lake - Boat (night),-59993,-487,21450,1.2
+r11c,Cabin (night),51183,0,-71789,1.22
+r11d,Split Road - Checkpoint (night),-17304,0,-12282,2
+r11d,Split Road - Checkpoint 2 (night),13714.5,3200,-4484.84,-1.84449
+r11e,Split Road - Long Road(night),693,-26,995,0
+r11e,Split Road - After El Gigante,29056,-25,37623,-1.71
+r11f,Barn - Mendez Boss Fight (night),12740,-1018,-9795,1.85
+r11f,Barn - Front,31200,-8000,-37500,2.68
+r120,Opening,0,0,0,0
+r200,Way To The Castle,0,0,0,1.83
+r200,Way To The Castle - Landing,53365.2,10170.5,-5623.75,1.74846e-07
+r200,Way To The Castle - Gate,82200,10120,-41822,3
+r201,Hall,0,0,0,3
+r201,Hall - Garrador Introduction,25354.2,-1961.27,-41518.2,1.52556
+r201,Hall - Key,45757.6,2000,-37821.7,1.62
+r201,Hall - After Fire,40688.1,2000,-51046.8,3.07524
+r201,Hall - After Big Door,85.1568,2000,-35742.9,3.10175
+r201,Hall - Overlook,85.1568,8771.25,-31599.5,-0.0659682
+r202,Catapult Road,-5644,-9,-295,2
+r202,Catapult Road - Under Cannon,13195.5,3031.32,-27874.3,0.00102072
+r202,Catapult Road - Cannon,27216.8,10595,-25546.2,-1.13
+r202,Catapult Road - Stairway,-6933.65,6623.87,-39019.5,0.821117
+r202,Catapult Road - After Door,10431.7,9049.15,-47244,-3.14008
+r203,Castle Gate,-11980,4223,-10564,-1.22
+r203,Castle Gate - First Room,-52322.9,4155,-12235.9,2.56704
+r203,Castle Gate - Second Room (Key),-66172.9,4264.88,672.158,-1.66108
+r203,Castle Gate - Gate,-30711.8,4155,-18181.9,-3.13567
+r204,Main Corridor,-210,0,-1700,3
+r204,Main Corridor - Cage,-8886.41,6002.9,-27255.8,-1.64
+r204,Main Corridor - Treasure,9008.83,6002.9,-28737.8,-3.1208
+r204,Main Corridor - Save,50.1624,19.9816,-29589.1,-3.09576
+r205,Prison Area,-724,4000,648,1.36
+r205,Prison Area - Flooded Room,43616.1,1000,67837.8,-1.62305
+r205,Prison Area - After Swinging Axes,23942.1,3996,39942.3,-1.54393
+r205,Prison Area - Water,33766.2,1000,27660.2,1.59561
+r205,Prison Area - Treasure,48144.9,1012.75,46307,3.12726
+r206,Main Hall,0,0,-750,3
+r207,Barracks,725,127,725,3
+r207,Barracks - Sword One,950.514,127,-7208.64,-3.11579
+r207,Barracks - Sword Two,-9603.87,4132.81,-10977.6,-1.54499
+r208,Water Hall,21.2177,4040.86,-1822.48,3.12726
+r208,Water Hall - Pressure Plate Room,21.2177,57.7,-58836.3,-3.11579
+r208,Water Hall - After Staircase Lowered,-400,7030.48,-46599.3,3.12726
+r208,Water Hall - End,21.2177,8061.47,-91572.4,-3.11579
+r209,Reception Room,230,0,-150,-1.6
+r209,Reception Room - Puzzle Room,-45708.4,4000,11983.2,-1.54499
+r209,Reception Room - After Puzzle,-55222,4000,7500,-1.72
+r209,Reception Room - End,-80175.5,7235.57,10809.8,3.13998
+r20a,Hallway,-50,0,-360,3
+r20a,Hallway - To Gallery,12307.1,0,-31201.2,3.12726
+r20a,Hallway - Coop Door,-30930,2099.76,-54170,3.12726
+r20a,Hallway - Door To Hedge Maze,-37781.9,2000,-83195.4,3.13998
+r20b,Hedge Maze - Fountain One,40640.4,48.9224,-27645.9,-3.11743
+r20b,Hedge Maze - Fountain Two,15335,3161.11,-22889.3,-1.5724
+r20b,Hedge Maze - Treasure One,3381.73,48.9224,-27042.9,1.61226
+r20b,Hedge Maze - Treasure Two,8003.82,48.9224,-11587.5,0.0414663
+r20b,Hedge Maze - Treasure Three,32141.6,48.9224,-14809.5,0.0414668
+r20b,Hedge Maze - Bedroom,27063.3,4084.71,-5963.7,0.826865
+r20b,Hedge Maze - Merchant Room,40211.3,4084.71,10651.2,-2.2599
+r20b,Hedge Maze - Door,-509.071,6167.72,1000.12,-3.10013
+r20c,Gallery,65,3500,340,-0.15
+r20c,Gallery - Shooting Range,24631,3500,21859.5,1.57983
+r20c,Gallery - To Hallway,21167.4,3590.65,33643.6,-0.776366
+r20c,Gallery - Cage,27192,3500,17054,1.75
+r20d,Butler's Quarters,-26850,0,744,1.88
+r20d,Butler's Quarters - Bedroom,-3305.5,24.5427,16208.1,-0.725124
+r20d,Butler's Quarters - Living Room,12383.7,24.5427,10587.3,-0.776365
+r20d,Butler's Quarters - Upper Hallway,-1569.49,8046.39,11077.7,0.0330979
+r20e,Spare Room,15622,0,30357,1.6
+r20e,Spare Room - Bottom Of Stairs,16529.9,-2371.52,-9016.89,3.10448
+r20f,Gallery Room Two,41230,3500,26265,1.57
+r20f,Gallery Room Two - Lever,66051,32.6675,21132.2,1.57
+r20f,Gallery Room Two - Sitting Area,74469.2,1998.03,13070.3,0.0330982
+r210,Trolley Room,-250,0,-1000,3
+r210,Trolley Room - Destination,-57065,-2000,244000,1.4
+r210,Trolley Room - Across The Moat,-57065,-2000,244000,1.4
+r211,Main Hall,4503,40,20791,3.06
+r211,Main Hall - Barred Off Room,22359.1,40,19629.1,1.534
+r211,Main Hall - Puzzle,6373.41,40,-19075.8,-3.09207
+r212,Armoury,3902,0,2083,-1.68
+r212,Armoury - Spike Ceiling,-2291,65,-6391,0
+r212,Armoury - End Of Hall,-14828.2,0,20303.9,1.53369
+r213,Novistador Nest,25,1000,-445,3
+r213,Novistador Nest - End,21000,7000,-53500,1.5
+r214,Clock Tower (Outside),7457,1521,38472,-1.59
+r214,Clock Tower - Upper Floor (Outside),284,52,-22466,1.37
+r214,Clock Tower - Door To Gatekeeper (Outside),28642.8,52,-22466,1.53369
+r215,False Bottom Room,26880,2960,84,1.35
+r216,Armor Room,290,0,-250,1.44
+r216,Armor Room - Center,20300,100,-20400,1.32
+r217,Clock Tower (inside),4871,8054,-1779,-1.28
+r217,Clock Tower - Lever (inside),-185,19194,4433,-0.87
+r218,Gatekeeper,-30391,-2105,-172,0.9
+r218,Gatekeeper - After,1621.08,38.7773,188.625,1.60355
+r219,Trolley Two,-160,0,740,3.02
+r219,Trolley Two - Destination,-78700,0,-351315,3.02
+r21a,Dungeon One,-25050,4954,74267,3.102
+r21a,Dungeon One - Altar,-43378.3,4504.65,15842.6,1.53369
+r21a,Dungeon One - Spike Room,-32460,-1985,-23450,3.102
+r21b,Minecart Ride - Start,-232530,-4282,-43912,1.549
+r21b,Minecart Ride - Destination,-201000,-52360,97930,0
+r21d,Novistador Ravine,-27714,-4000,-39640,1
+r21d,Novistador Ravine - Switch One,-44365.2,-141.021,-8962.74,2.85622
+r21d,Novistador Ravine - Switch Two,30845.6,4636.9,8080.2,1.09318
+r21d,Novistador Ravine - Crushers,-15235,8206,31995,0
+r21d,Novistador Ravine - End,9103,14655,90969,1.64
+r220,Merchant Area,1153,1162,8267,-2
+r221,Novistador Boss,-44053,724,3592,1.632
+r221,Novistador Boss - Elevator Room,-8135.05,837.293,604.87,2.71639
+r221,Novistador Boss - Room One,-42394.7,837.293,-26229.9,2.7139
+r221,Novistador Boss - Fuse,2957.85,837.293,-88138.8,0.897805
+r222,Dragon Room,1338,54,-4345,-1.534
+r222,Dragon Room - Center,-44939.3,-4013.47,-10308.8,-1.534
+r222,Dragon Room - End,-74150.2,65.7778,-8310.49,-1.88702
+r223,Mine Shaft,-29901,4500,28415,-2
+r223,Mine Shaft - Lever,-6492.78,-108.163,-33490.6,3.14
+r223,Mine Shaft - Circuit Breaker,-8368.54,4072.79,-4384.51,-0.049589
+r224,El Gigante Lava Arena,-19943,0,-2305,1.45
+r225,Dungeon Entrance,-32000,1900,30,2
+r225,Dungeon Entrance - Ruins,16067.8,1900,-7597.38,1.53265
+r225,Dungeon Entrance - Trap Door,61548.2,1500,-7774.7,1.54194
+r225,Dungeon Entrance - End House,78820,1500,-13743.2,2.59258
+r226,Cathedral,-3415,5000,18565,2.96
+r226,Cathedral - Lever,-3415,5000,-30899.4,3.10199
+r226,Cathedral - Center,-6950,1000,-16350,-1.93
+r227,Tower,10750,0,725,-1.75
+r227,Tower - Elevator,-45.9395,13569.8,3928.57,3.10199
+r227,Tower - End Elevator,18041,28625,-5436,1.19
+r228,Salazar Fight,-12,4028,3180,3
+r229,Spike Pit,-1148,-16159,16018,2.325
+r229,Spike Pit - Exit,18581.6,-8270.63,-61703.3,1.5312
+r22a,Tower Exterior,-160,51500,-18850,3.02
+r22a,Tower Exterior - Rappel,7490,26500,-33515,2.46
+r22a,Tower Exterior - Boat Ramp,19340,-8500,-39230,1.5
+r22b,End Of Chapter,0,0,0,0
+r22c,Merchant Target Practice Minigame,0,0,0,3
+r300,Island,28450,-16798,-40000,-2.49
+r300,Island - Puzzle,-18343,-18000,832,1.60355
+r300,Island - QTE,-3356,-12000,-22350,1.60355
+r301,Second Island Level,-8475,-7000,8169,-1.94
+r301,Second Island Level - Door,17814,-1243,-42488,1.5457
+r301,Second Island Level - Merchant,25586.5,-5832.17,-26460.8,1.5457
+r303,Prison Kitchen,-23218,0,-21894,1.55
+r303,Prison Kitchen - Burning Ganado,-20030,0,12599.9,1.51459
+r304,Cellar,-17570,0,1542,0.06
+r304,Cellar - Cameras,3522.18,0,-1561.84,3.08609
+r304,Cellar - Treasure,-16620.5,-3978.09,2566.74,-0.0412994
+r305,Locker Room,8079,0,8505,-2.51
+r305,Locker Room - Merchant,2606.14,0,2426.62,-2.51
+r305,Locker Room - End,-3568.56,0,-6432.53,-2.18543
+r306,Main Hall,5257,1,2392,-3.12
+r306,Main Hall - Operating Room,13080.2,4007.34,24141.3,-2.18543
+r306,Main Hall - Cryo Storage,-5795.29,4007.34,10617.5,-2.18543
+r307,Operating Room,1629,0,4756,-1.8
+r307,Operating Room - Security System,-1492,0,-1739,1.65924
+r307,Operating Room - Key Card,7986,0,-3546.18,0.417027
+r308,Cryo Storage,-3070,0,2680,2.802
+r309,Lab - Office,-8010,0,-7510,1.16
+r309,Lab - Working Area,-472.917,0,2278.16,0.604073
+r30a,Communication Tower,236,-3971,27394,1.47
+r30a,Communication Tower - Top Of Tower,35468.2,7741,31222.4,-3.04366
+r30b,Garbage Room,-18633,1000,3407,3.13
+r30b,Garbage Room - End,18547,50,7228,-1.76
+r30b,Garbage Room - Switch,-11580,1000,-12830,0
+r30c,Electrical Room,10384,0,7666,-3.04
+r30c,Electrical Room - Ashley,3616.19,0,-7152.97,1.61158
+r30d,Employee Area,-4830,0,-18430,-0.08
+r30d,Employee Area - Button,22381.1,0,1262.14,1.61158
+r30d,Employee Area - End,9100,0,24910,1.61158
+r30e,Reading Room,-13600,1743,-21981,3.03
+r30e,Reading Room - End,-1247,-2173,14540,2.88
+r30f,Truck Room,-56250,-34520,108862,1.389
+r310,Garbage Room Bottom,-6373,0,-26160,0
+r310,Garbage Room Bottom - Iron Maiden,-28705.7,0,-26344.7,0.0204221
+r311,Cooling System,-7020,0,-16263,0.885
+r311,Cooling System - Main Room,9214,0,-3019,-0.79974
+r312,Merchant Room,-5452,0,26310,-1.83
+r315,Post Truck,7947,0,-4510,-0.44
+r316,Chapel,244,0,-7630,-0.34
+r316,Chapel - End,28861.6,-5102.52,20659.2,0.0382235
+r317,Krauser Knife Battle,-8077,-5100,-328,-0.16
+r318,Laser Room,-23766.5,-1,4365.35,1.60329
+r318,Laser Room - After Lasers,7804.79,-1,4365.35,1.62435
+r31a,Cave Entrance,2075,0,-168,1.35
+r31a,Cave Entrance - Merchant,37378.3,-3241.84,6950.44,0.674234
+r31b,U-3,-81958,3500,-17320,1.16
+r31b,U-3 - Cage,-21460,0,-4150,0.14
+r31b,U-3 - Post Cage,37500,4265,340,0.99
+r31b,U-3 - End,86181.5,7514.56,-20266,1.71794e-07
+r31c,Krauser Fight,41993,4000,38500,-2.982
+r31c,Krauser Fight - Puzzle Door,-13334,0,-16766,-3.12
+r31c,Krauser Fight - Panther Piece,30251.2,4736.29,-18415.9,0
+r31c,Krauser Fight - Eagle Piece,-5908.6,12074.4,-14684.8,2.76967
+r31d,Pass Through,-9043,-3134,-2713,1.44
+r31d,Pass Through - Cave,19535,-12920,-20263,1.60329
+r31d,Pass Through - End,8575,-2,-5853,1.60329
+r320,Complex,29182,6057,66850,-2.806
+r320,Complex - Electric Door,79810,10351,5698,-2.25
+r320,Complex - Switch Big Door,54436.6,11158.4,2471.04,-1.63251
+r320,Complex - Switch 2 Right,31366.5,10520.9,-15358.8,-1.63251
+r320,Complex - Switch 2 Left,27276,10475.9,-9318.46,-2.51245
+r321,MIIIIIIIKEEEEE,25220,6628,-15370,-2.713
+r324,Unused Level,33212.1,-5063.2,-14127,3.14
+r324,Unused Level - Tower,-11571.1,4374.21,-15495.1,-0.190191
+r324,Unused Level - Landing,6209.02,2311.72,-14850.4,-0.788992
+r325,Ada Cutscene,14195,7557,-24930,-0.36
+r326,Prison,600,3815,-8026,-1.37
+r326,Prison - End,-6937.25,5254.77,21559,0.0299459
+r327,Courtyard,-6575,5259,25470,1.4
+r327,Courtyard - Other Side Of Door,-27525,6078,15302,1.44
+r327,Courtyard - Button,-17960.3,9214.53,30681.1,1.44
+r327,Courtyard - Button 2,-23915.7,9214.53,47086.5,0.0146288
+r327,Courtyard - Key Card,-25094.7,12144.8,21537.6,-1.56027
+r328,Another Unused Level,-34464.6,7779.31,-1143.32,-3.12078
+r329,Ashley Electric Chair,12329,-957,-5782,0
+r330,Leon Electric Chair,-3510,-1645,-10090,1.38
+r330,Leon Electric Chair - After,6988.53,-4658.35,13916.6,-1.5458
+r331,Final Merchant,-31383,6581,32821,0
+r332,Saddler Fight,-42020,15811,47290,1.47
+r333,Jetski,-647528,-12718,-588505,-1.6
+r333,Jetski - Start,-681185,-26060,-558950,1.04
+r333,Jetski - End,449975,-45500,171979,0
+r400,Mercenaries Village,-12400,2576,31080,2.486
+r402,Mercenaries Castle,21035,3065,-26370,-1.53
+r403,Mercenaries Complex,31558,8314,38823,2.345
+r404,Mercenaries Water,10820,7563,-57308,-1.37
+r405,Assignment Ada 1,28450,-16798,-40000,-2.49
+r406,Assignment Ada 2,-8475,-7000,8169,-1.94
+r40a,Assignment Ada 3,5257,1,2392,-3.12
+r40b,Assignment Ada 4,1629,0,4756,-1.8
+r40c,Assignment Ada 5,-3070,0,2680,2.802
+r40d,Assignment Ada 6,-8010,0,-7510,1.16
+r40e,Assignment Ada 7,236,-3971,27394,1.47
+r40f,Assignment Ada 8,-18633,1000,3407,3.13
+r410,Assignment Ada 9,10384,0,7666,-3.04
+r411,Assignment Ada 10,-13382,1743,-23000,1.69
+r500,Separate Ways - Village,26161,1111,1115,-1.82
+r501,Separate Ways - Underpass,-18863,0,-18409,0
+r502,Separate Ways - Church,-43898,-36,-14735,2.01
+r503,Separate Ways - Inside Church,150,-1038,6152,3.14
+r504,Separate Ways - Village After Bell,-14215,2690,33195,2.78
+r505,Separate Ways - Farm,-47730,0,7154,1.9
+r506,Separate Ways - The Mayor's House,13853,6344,3893,-1.47
+r507,Separate Ways - The Old House,11220,-895,-104,0.76
+r508,Separate Ways - Gondola,4099,-16741,-109100,2.07
+r509,Separate Ways - Cabin,105088,-1070,-20800,2.87
+r50a,Separate Ways - Split Road,63684,-26,28504,-1.07
+r50b,Separate Ways - Barn,12740,-1018,-9795,1.85
+r50c,Separate Ways - Castle Main Hall,0,0,-750,3
+r50d,Separate Ways - Hallway,-50,0,-360,3
+r50e,Separate Ways - Hedge Maze,-1014,6046,-290,3.117
+r50f,Separate Ways - Gallery,65,3500,340,-0.15
+r510,Separate Ways - Gallery 2,41230,3500,26265,1.57
+r511,Separate Ways - Com Tower,236,-3971,27394,1.47
+r512,Separate Ways - Truck Route,-53956,-40516,-4493,-2.95
+r513,Separate Ways - Boat,-65595,-2000,-13162,2.11287
+r514,Separate Ways - ???,39712,278,-39180,1.293
+r515,Separate Ways - Truck Crash,7947,0,-4510,-0.44
+r516,Separate Ways - Island Chapel,244,0,-7630,-0.34
+r517,Separate Ways - Krauser Knife,-8077,-5100,-328,-0.16
+r518,Separate Ways - Complex,29182,6057,66850,-2.806
+r519,Separate Ways - MIIIIIIKE,25220,6628,-15370,-2.713
+r51a,Separate Ways - Cutscene,14195,7557,-24930,-0.36
+r51b,Separate Ways - Prison,600,3815,-8026,-1.37
+r51c,Separate Ways - Courtyard,-6576,5259,25470,1.4
+r51d,Separate Ways - Ashley Electric Chair,11020,2074,-11570,-0.91
+r51e,Separate Ways - Saddler Fight,-17952,23311,40133,-0.84
+r51f,Separate Ways - Unused?,0,0,0,0
+r530,Separate Ways - Unused?,72410,-2139,-36887,-1.22
+r531,Separate Ways - Unused?,-19647,-18000,-6748,-3.09
+r532,Separate Ways - Unused?,-66720,-2000,-13000,2.9
+r532,Separate Ways - Unused?,23300,-5000,-3100,0
+r532,Separate Ways - Unused?,12350,-11000,-6530,3.14
+r533,Separate Ways - Unused?,-109483,-618,916,2
+r534,Separate Ways - Unused?,0,0,0,0

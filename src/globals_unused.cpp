@@ -1,0 +1,4061 @@
+// Globals that no function in the listing mentions by name (tables, padding, library data).
+// The numbers in names such as flt_7F3334 come from another build:
+// they are NOT addresses in bio4_Original.exe.
+#include "bio4.h"
+
+void *stdext::exception::`vftable' = &stdext::exception::`vector deleting destructor'; // weak
+void *stdext::bad_alloc::`vftable' = &stdext::bad_alloc::`vector deleting destructor'; // weak
+void *std::runtime_error::`vftable' = &std::runtime_error::`vector deleting destructor'; // weak
+void *std::locale::facet::`vftable' = &std::locale::facet::`vector deleting destructor'; // weak
+void *std::codecvt_base::`vftable' = &std::codecvt_base::`vector deleting destructor'; // weak
+void *std::ctype_base::`vftable' = &std::ctype_base::`vector deleting destructor'; // weak
+void *std::ios_base::`vftable' = &std::ios_base::`vector deleting destructor'; // weak
+void *std::istream::`vftable' = &std::istream::`vector deleting destructor'; // weak
+void *std::ios::`vftable' = &std::ios::`scalar deleting destructor'; // weak
+void *std::ctype<char>::`vftable' = &std::ctype<char>::`vector deleting destructor'; // weak
+void *std::ios_base::failure::`vftable' = &std::ios_base::failure::`vector deleting destructor'; // weak
+void *std::streambuf::`vftable' = &std::streambuf::`vector deleting destructor'; // weak
+void *std::codecvt<char,char,int>::`vftable' = &std::codecvt<char,char,int>::`vector deleting destructor'; // weak
+void *std::filebuf::`vftable' = &std::filebuf::`scalar deleting destructor'; // weak
+void *std::ifstream::`vftable' = &std::ifstream::`vector deleting destructor'; // weak
+cUnit_vtbl cUnit::`vftable' =
+{
+  &cUnit::cUnit_dtor_0,
+  &cUnit::beginEvent_nullsub,
+  &cUnit::endEvent_nullsub
+};
+cEm_vtbl cEm09::`vftable' =
+{
+  {
+    {
+      {
+        &cEm09::cEm09_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEm09::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm10_vtbl cEm10::`vftable' =
+{
+  {
+    {
+      {
+        {
+          &cEm10::cEm10_dtor_0,
+          &cUnit::beginEvent_nullsub,
+          &cUnit::endEvent_nullsub
+        },
+        &cModel::matUpdate
+      },
+      &cEm10::move,
+      &cEm10::setNoSuspend
+    },
+    &cEm::setItem,
+    &cEm::setNoItem,
+    &cEm10::checkThrow
+  },
+  &cEm10::setHand,
+  &cEm10::setWeaponFall,
+  &cEm10::ckFindPL,
+  &cEm10::setFindPL,
+  &cEm10::clearFindPL,
+  &cEm10::ckParasite,
+  &cEm10::ckGoto,
+  &cEm10::setGoto,
+  &cEm10::setGotoSwitch,
+  &cEm10::ckResetEnable,
+  &cEm10::setReset,
+  &cEm10::chgSet,
+  &cEm10::setEvtMotion,
+  &cEm10::setGondolaMotion,
+  &cEm10::setR11DMotion,
+  &cEm10::setDrill,
+  &cEm10::setGatling,
+  &cEm10::setGatlingMode,
+  &cEm10::ckBombFire,
+  &cEm10::ckShiled,
+  &cEm10::ckBowgunFire,
+  &cEm10::setSwitch,
+  &cEm10::setLost,
+  &cEm10::setWeapon,
+  &cEm10::ckWeapon,
+  &cEm10::ckTakeAway,
+  &cEm10::setUFOCatch,
+  &cEm10::ckR305BomberEnable
+};
+cEm_vtbl cEm18::`vftable' =
+{
+  {
+    {
+      {
+        &cEm18::cEm18_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEm18::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm_vtbl cEm21::`vftable' =
+{
+  {
+    {
+      {
+        &cEm21::cEm21_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEm21::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm22_vtbl cEm22::`vftable' =
+{
+  {
+    {
+      {
+        {
+          &cEm22::cEm22_dtor,
+          &cUnit::beginEvent_nullsub,
+          &cUnit::endEvent_nullsub
+        },
+        &cModel::matUpdate
+      },
+      &cEm22::move,
+      &cModel::setNoSuspend
+    },
+    &cEm::setItem,
+    &cEm::setNoItem,
+    &cEm::checkThrow
+  },
+  &cEm22::setGoto
+};
+cEm_vtbl cEm23::`vftable' =
+{
+  {
+    {
+      {
+        &cEm23::cEm23_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEm23::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm_vtbl cEm24::`vftable' =
+{
+  {
+    {
+      {
+        &cEm24::cEm24_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEm24::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm25_vtbl cEm25::`vftable' =
+{
+  {
+    {
+      {
+        {
+          &cEm25::cEm25_dtor_0,
+          &cUnit::beginEvent_nullsub,
+          &cUnit::endEvent_nullsub
+        },
+        &cModel::matUpdate
+      },
+      &cEm25::move,
+      &cModel::setNoSuspend
+    },
+    &cEm::setItem,
+    &cEm::setNoItem,
+    &cEm::checkThrow
+  },
+  &cEm25::ckParent,
+  &cEm25::setParent,
+  &cEm25::setWait,
+  &cEm25::setAtk,
+  &cEm25::ckAtkHit,
+  &cEm25::setPoison,
+  &cEm25::ckAtkEnd,
+  &cEm25::setDie,
+  &cEm25::ckDie,
+  &cEm25::setGoOut,
+  &cEm25::setHide,
+  &cEm25::ckHide,
+  &cEm25::setBirth,
+  &cEm25::ckAtkEnable,
+  &cEm25::setDamage,
+  &cEm25::ckLock
+};
+cEm_vtbl cEm26::`vftable' =
+{
+  {
+    {
+      {
+        &cEm26::cEm26_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEm26::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm_vtbl cEm27::`vftable' =
+{
+  {
+    {
+      {
+        &cEm27::cEm27_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEm27::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm_vtbl cEm28::`vftable' =
+{
+  {
+    {
+      {
+        &cEm28::cEm28_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEm28::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm_vtbl cEm29::`vftable' =
+{
+  {
+    {
+      {
+        &cEm29::cEm29_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEm29::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm_vtbl cEm2a::`vftable' =
+{
+  {
+    {
+      {
+        &cEm2a::cEm2a_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEm2a::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm2b_vtbl cEm2b::`vftable' =
+{
+  {
+    {
+      {
+        {
+          &cEm2b::cEm2b_dtor_1,
+          &cUnit::beginEvent_nullsub,
+          &cUnit::endEvent_nullsub
+        },
+        &cModel::matUpdate
+      },
+      &cEm2b::move,
+      &cEm2b::setNoSuspend
+    },
+    &cEm::setItem,
+    &cEm::setNoItem,
+    &cEm::checkThrow
+  },
+  &cEm2b::setPos,
+  &cEm2b::setEventDie,
+  &cEm2b::ckParasite,
+  &cEm2b::ckR224Drop,
+  &cEm2b::ckSit
+};
+cEm_vtbl cEm2c::`vftable' =
+{
+  {
+    {
+      {
+        &cEm2c::cEm2c_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEm2c::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm2d_vtbl cEm2d::`vftable' =
+{
+  {
+    {
+      {
+        {
+          &cEm2d::cEm2d_dtor,
+          &cUnit::beginEvent_nullsub,
+          &cUnit::endEvent_nullsub
+        },
+        &cModel::matUpdate
+      },
+      &cEm2d::move,
+      &cModel::setNoSuspend
+    },
+    &cEm::setItem,
+    &cEm::setNoItem,
+    &cEm::checkThrow
+  },
+  &cEm2d::ckFindPL,
+  &cEm2d::ckReset,
+  &cEm2d::setReset
+};
+cEm_vtbl cEm2e::`vftable' =
+{
+  {
+    {
+      {
+        &cEm2e::cEm2e_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEm2e::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm_vtbl cEm2f::`vftable' =
+{
+  {
+    {
+      {
+        &cEm2f::cEm2f_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEm2f::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm_vtbl cEm30::`vftable' =
+{
+  {
+    {
+      {
+        &cEm30::cEm30_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEm30::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm31_vtbl cEm31::`vftable' =
+{
+  {
+    {
+      {
+        {
+          &cEm31::cEm31_dtor_0,
+          &cUnit::beginEvent_nullsub,
+          &cUnit::endEvent_nullsub
+        },
+        &cModel::matUpdate
+      },
+      &cEm31::move,
+      &cModel::setNoSuspend
+    },
+    &cEm::setItem,
+    &cEm::setNoItem,
+    &cEm::checkThrow
+  },
+  &cEm31::ckDownEnable,
+  &cEm31::setDownBody,
+  &cEm31::setDownCancel,
+  &cEm31::setHitCrane,
+  &cEm31::setDie,
+  &cEm31::setDieNormal,
+  &cEm31::setDieCancel,
+  &cEm31::setAppearCancel,
+  &cEm31::ckRocketEnable,
+  &cEm31::setCranePos
+};
+cEm32_vtbl cEm32::`vftable' =
+{
+  {
+    {
+      {
+        {
+          &cEm32::cEm32_dtor_0,
+          &cUnit::beginEvent_nullsub,
+          &cUnit::endEvent_nullsub
+        },
+        &cModel::matUpdate
+      },
+      &cEm32::move,
+      &cModel::setNoSuspend
+    },
+    &cEm::setItem,
+    &cEm::setNoItem,
+    &cEm::checkThrow
+  },
+  &cEm32::setNext,
+  &cEm32::getBreakNo,
+  &cEm32::getBreakNo2,
+  &cEm32::ckDie
+};
+cEm_vtbl cEm34::`vftable' =
+{
+  {
+    {
+      {
+        &cEm34::cEm34_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEm34::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm35_vtbl cEm35::`vftable' =
+{
+  {
+    {
+      {
+        {
+          &cEm35::cEm35_dtor_0,
+          &cUnit::beginEvent_nullsub,
+          &cUnit::endEvent_nullsub
+        },
+        &cModel::matUpdate
+      },
+      &cEm35::move,
+      &cModel::setNoSuspend
+    },
+    &cEm::setItem,
+    &cEm::setNoItem,
+    &cEm::checkThrow
+  },
+  &cEm35::setDiePose,
+  &cEm35::setUpperStart
+};
+cEm36_vtbl cEm36::`vftable' =
+{
+  {
+    {
+      {
+        {
+          &cEm36::cEm36_dtor_0,
+          &cUnit::beginEvent_nullsub,
+          &cUnit::endEvent_nullsub
+        },
+        &cModel::matUpdate
+      },
+      &cEm36::move,
+      &cModel::setNoSuspend
+    },
+    &cEm::setItem,
+    &cEm::setNoItem,
+    &cEm::checkThrow
+  },
+  &cEm36::setR307Appear,
+  &cEm36::ckFindPL,
+  &cEm36::setFindPL
+};
+cEm38_vtbl cEm38::`vftable' =
+{
+  {
+    {
+      {
+        {
+          &cEm38::cEm38_dtor,
+          &cUnit::beginEvent_nullsub,
+          &cUnit::endEvent_nullsub
+        },
+        &cModel::matUpdate
+      },
+      &cEm38::move,
+      &cModel::setNoSuspend
+    },
+    &cEm::setItem,
+    &cEm::setNoItem,
+    &cEm::checkThrow
+  },
+  &cEm38::ckDown
+};
+cEm39_vtbl cEm39::`vftable' =
+{
+  {
+    {
+      {
+        {
+          &cEm39::cEm39_dtor_0,
+          &cUnit::beginEvent_nullsub,
+          &cUnit::endEvent_nullsub
+        },
+        &cModel::matUpdate
+      },
+      &cEm39::move,
+      &cEm39::setNoSuspend
+    },
+    &cEm::setItem,
+    &cEm::setNoItem,
+    &cEm::checkThrow
+  },
+  &cEm39::set2ndBattle,
+  &cEm39::ckHide,
+  &cEm39::set1stDoorClear,
+  &cEm39::set2ndDoorClear,
+  &cEm39::setDie,
+  &cEm39::setDieCancel,
+  &cEm39::ckTalk1st,
+  &cEm39::setTalk1st,
+  &cEm39::setTalk1stCancel,
+  &cEm39::ckTalk2nd,
+  &cEm39::setTalk2nd,
+  &cEm39::setTalk2ndCancel,
+  &cEm39::ckBombCutEnable
+};
+cEm3a_vtbl cEm3a::`vftable' =
+{
+  {
+    {
+      {
+        {
+          &cEm3a::cEm3a_dtor_0,
+          &cUnit::beginEvent_nullsub,
+          &cUnit::endEvent_nullsub
+        },
+        &cModel::matUpdate
+      },
+      &cEm3a::move,
+      &cEm3a::setNoSuspend
+    },
+    &cEm::setItem,
+    &cEm::setNoItem,
+    &cEm::checkThrow
+  },
+  &cEm3a::setAtkWait
+};
+cEm3b_vtbl cEm3b::`vftable' =
+{
+  {
+    {
+      {
+        {
+          &cEm3b::cEm3b_dtor,
+          &cUnit::beginEvent_nullsub,
+          &cUnit::endEvent_nullsub
+        },
+        &cModel::matUpdate
+      },
+      &cEm3b::move,
+      &cModel::setNoSuspend
+    },
+    &cEm::setItem,
+    &cEm::setNoItem,
+    &cEm::checkThrow
+  },
+  &cEm3b::ckFire
+};
+cEm_vtbl cEm3c::`vftable' =
+{
+  {
+    {
+      {
+        &cEm3c::cEm3c_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEm3c::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm3d_vtbl cEm3d::`vftable' =
+{
+  {
+    {
+      {
+        {
+          &cEm3d::cEm3d_dtor,
+          &cUnit::beginEvent_nullsub,
+          &cUnit::endEvent_nullsub
+        },
+        &cModel::matUpdate
+      },
+      &cEm3d::move,
+      &cEm3d::setNoSuspend
+    },
+    &cEm::setItem,
+    &cEm::setNoItem,
+    &cEm::checkThrow
+  },
+  &cEm3d::ckSelectEnable,
+  &cEm3d::setTarget,
+  &cEm3d::setTargetPos,
+  &cEm3d::setPatrolPos,
+  &cEm3d::ckMissileFire,
+  &cEm3d::setEmLocked,
+  &cEm3d::setFreeFire
+};
+cEm_vtbl cEm3f::`vftable' =
+{
+  {
+    {
+      {
+        &cEm3f::cEm3f_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEm3f::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm_vtbl cEm4e::`vftable' =
+{
+  {
+    {
+      {
+        &cEm4e::cEm4e_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEm4e::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm_vtbl cEmMark::`vftable' =
+{
+  {
+    {
+      {
+        &cEmMark::cEmMark_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEmMark::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+void *cManager<cSat>::`vftable' = &cManager_cSat_::cManager_dtor_0; // weak
+void *cSatMgr::`vftable' = &cSatMgr::cSatMgr_dtor_0; // weak
+void *cEatMgr::`vftable' = &cEatMgr::cEatMgr_dtor_0; // weak
+cUnit_vtbl cSat::`vftable' =
+{
+  &cSat::cSat_dtor_0,
+  &cUnit::beginEvent_nullsub,
+  &cUnit::endEvent_nullsub
+};
+void *cCamera::`vftable' = &cCamera::cCamera_dtor; // weak
+void *IDApplication::`vftable' = &IDApplication::IDApplication_dtor_0; // weak
+void *IdScope::`vftable' = &IdScope::IdScope_dtor; // weak
+void *CameraScope::`vftable' = &CameraScope::CameraScope_dtor; // weak
+void *CameraBinocular::`vftable' = &CameraBinocular::CameraBinocular_dtor_0; // weak
+void *CameraPushObject::`vftable' = &CameraPushObject::CameraPushObject_dtor_0; // weak
+void *CameraLookAt::`vftable' = &CameraLookAt::CameraLookAt_dtor; // weak
+void *CameraLookDownEm::`vftable' = &CameraLookDownEm::CameraLookDownEm_dtor_0; // weak
+void *CameraBattery::`vftable' = &CameraBattery::CameraBattery_dtor; // weak
+IDApplication_vtbl IdBinocular::`vftable' =
+{
+  &IdBinocular::IdBinocular_dtor_0,
+  &IdBinocular::init,
+  &IdBinocular::move,
+  &IdBinocular::quit
+};
+void *CameraAttachedToMotion::`vftable' = &CameraAttachedToMotion::CameraAttachedToMotion_dtor_0; // weak
+void *CameraMotion::`vftable' = &CameraMotion::CameraMotion_dtor; // weak
+cCtrl_vtbl cCtrl::`vftable' =
+{
+  {
+    &cCtrl::cCtrl_dtor_0,
+    &cUnit::beginEvent_nullsub,
+    &cUnit::endEvent_nullsub
+  },
+  &cCtrl::move_nullsub,
+  &cCtrl::trans_nullsub
+};
+void *cManager<cCtrl>::`vftable' = &cManager_cCtrl_::cManager_dtor_0; // weak
+void *cCtrlMgr::`vftable' = &cCtrlMgr::cCtrlMgr_dtor_0; // weak
+cCtrl_vtbl cCtrl00::`vftable' =
+{
+  {
+    &cCtrl00::cCtrl00_dtor_0,
+    &cUnit::beginEvent_nullsub,
+    &cUnit::endEvent_nullsub
+  },
+  &cCtrl::move_nullsub,
+  &cCtrl::trans_nullsub
+};
+cCtrl_vtbl cCtrl01::`vftable' =
+{
+  {
+    &cCtrl01::cCtrl01_dtor,
+    &cUnit::beginEvent_nullsub,
+    &cUnit::endEvent_nullsub
+  },
+  &cCtrl::move_nullsub,
+  &cCtrl::trans_nullsub
+};
+cCtrl_vtbl cCtrl10::`vftable' =
+{
+  {
+    &cCtrl10::cCtrl10_dtor_0,
+    &cUnit::beginEvent_nullsub,
+    &cUnit::endEvent_nullsub
+  },
+  &cCtrl::move_nullsub,
+  &cCtrl::trans_nullsub
+};
+cCtrl_vtbl cCtrl11::`vftable' =
+{
+  {
+    &cCtrl11::cCtrl11_dtor_0,
+    &cUnit::beginEvent_nullsub,
+    &cUnit::endEvent_nullsub
+  },
+  &cCtrl11::move,
+  &cCtrl::trans_nullsub
+};
+cCtrl_vtbl cCtrl12::`vftable' =
+{
+  {
+    &cCtrl12::cCtrl12_dtor,
+    &cUnit::beginEvent_nullsub,
+    &cUnit::endEvent_nullsub
+  },
+  &cCtrl12::move,
+  &cCtrl::trans_nullsub
+};
+cCtrl14_vtbl cCtrl14::`vftable' =
+{
+  {
+    {
+      &cCtrl14::cCtrl14_dtor,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cCtrl14::move,
+    &cCtrl::trans_nullsub
+  },
+  &cCtrl14::getPos,
+  &cCtrl14::getBaseMtx,
+  &cCtrl14::getDir,
+  &cCtrl14::getDir2,
+  &cCtrl14::addWidth,
+  &cCtrl14::addHeight,
+  &cCtrl14::addDir,
+  &cCtrl14::setDir,
+  &cCtrl14::resetDir,
+  &cCtrl14::setFire,
+  &cCtrl14::ckHitFire,
+  &cCtrl14::ckHitFireBlocked
+};
+void *cDmg::`vftable' = &cDmg::cDmg_dtor_0; // weak
+void *cManager<cDmg>::`vftable' = &cManager_cDmg_::cManager_dtor_0; // weak
+void *cDmgMgr::`vftable' = &cDmgMgr::cDmgMgr_dtor; // weak
+void *cDmgCyl::`vftable' = &cDmgCyl::cDmgCyl_dtor_0; // weak
+void *cDmgP4::`vftable' = &cDmgP4::cDmgP4_dtor_0; // weak
+cCoord_vtbl cCoord::`vftable' =
+{
+  {
+    &cCoord::cCoord_dtor,
+    &cUnit::beginEvent_nullsub,
+    &cUnit::endEvent_nullsub
+  },
+  &cCoord::matUpdate
+};
+void *cManager<cEm>::`vftable' = &cManager_cEm_::cManager_dtor_0; // weak
+void *cEmMgr::`vftable' = &cEmMgr::cEmMgr_dtor; // weak
+cEm_vtbl cEm::`vftable' =
+{
+  {
+    {
+      {
+        &cEm::cEm_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEm::move_nullsub,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm_vtbl cEmObj::`vftable' =
+{
+  {
+    {
+      {
+        &cEmObj::cEmObj_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEm::move_nullsub,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm_vtbl cEmDoor::`vftable' =
+{
+  {
+    {
+      {
+        &cEmDoor::cEmDoor_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEmDoor::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm_vtbl cEmWep::`vftable' =
+{
+  {
+    {
+      {
+        &cEmWep::cEmWep_dtor,
+        &cEmWep::beginEvent,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEmWep::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm_vtbl cEmBox::`vftable' =
+{
+  {
+    {
+      {
+        &cEmBox::cEmBox_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEmBox::move,
+    &cModel::setNoSuspend
+  },
+  &cEmBox::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm_vtbl cEmRack::`vftable' =
+{
+  {
+    {
+      {
+        &cEmRack::cEmRack_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEmRack::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm_vtbl cEmWindow::`vftable' =
+{
+  {
+    {
+      {
+        &cEmWindow::cEmWindow_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEmWindow::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm_vtbl cEmTorch::`vftable' =
+{
+  {
+    {
+      {
+        &cEmTorch::cEmTorch_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEmTorch::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm_vtbl cEmBarrel::`vftable' =
+{
+  {
+    {
+      {
+        &cEmBarrel::cEmBarrel_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEmBarrel::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm_vtbl cEmTree::`vftable' =
+{
+  {
+    {
+      {
+        &cEmTree::cEmTree_dtor_0,
+        &cEmTree::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEmTree::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm_vtbl cEmRock::`vftable' =
+{
+  {
+    {
+      {
+        &cEmRock::cEmRock_dtor_0,
+        &cEmRock::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEmRock::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm_vtbl cEmSwitch::`vftable' =
+{
+  {
+    {
+      {
+        &cEmSwitch::cEmSwitch_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEmSwitch::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm_vtbl cEmItem::`vftable' =
+{
+  {
+    {
+      {
+        &cEmItem::cEmItem_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEmItem::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm_vtbl cEmHit::`vftable' =
+{
+  {
+    {
+      {
+        &cEmHit::cEmHit_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEmHit::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm_vtbl cEmBarred::`vftable' =
+{
+  {
+    {
+      {
+        &cEmBarred::cEmBarred_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEmBarred::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm_vtbl cEmMine::`vftable' =
+{
+  {
+    {
+      {
+        &cEmMine::cEmMine_dtor_0,
+        &cEmMine::beginEvent,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEmMine::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm_vtbl cEmShield::`vftable' =
+{
+  {
+    {
+      {
+        &cEmShield::cEmShield_dtor,
+        &cEmShield::beginEvent,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEmShield::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEm_vtbl cEmBar::`vftable' =
+{
+  {
+    {
+      {
+        &cEmBar::cEmBar_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cEmBar::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+cEsp_vtbl cEsp00::`vftable' =
+{
+  &cEsp00::cEsp00_dtor,
+  &cEsp00::move,
+  &cEsp::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp01::`vftable' =
+{
+  &cEsp01::cEsp01_dtor_0,
+  &cEsp01::move,
+  &cEsp01::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp02::`vftable' =
+{
+  &cEsp02::cEsp02_dtor_0,
+  &cEsp02::move,
+  &cEsp02::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp03::`vftable' =
+{
+  &cEsp03::cEsp03_dtor_0,
+  &cEsp03::move,
+  &cEsp03::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp04::`vftable' =
+{
+  &cEsp04::cEsp04_dtor_0,
+  &cEsp04::move,
+  &cEsp04::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp05::`vftable' =
+{
+  &cEsp05::cEsp05_dtor_0,
+  &cEsp05::move,
+  &cEsp05::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp06::`vftable' =
+{
+  &cEsp06::cEsp06_dtor_0,
+  &cEsp06::move,
+  &cEsp06::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp07::`vftable' =
+{
+  &cEsp07::cEsp07_dtor,
+  &cEsp07::move,
+  &cEsp07::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp08::`vftable' =
+{
+  &cEsp08::cEsp08_dtor,
+  &cEsp08::move,
+  &cEsp08::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp09::`vftable' =
+{
+  &cEsp09::cEsp09_dtor_0,
+  &cEsp09::move,
+  &cEsp09::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp0a::`vftable' =
+{
+  &cEsp0a::cEsp0a_dtor,
+  &cEsp0a::move,
+  &cEsp0a::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp0b::`vftable' =
+{
+  &cEsp0b::cEsp0b_dtor_0,
+  &cEsp0b::move,
+  &cEsp0b::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp0c::`vftable' =
+{
+  &cEsp0c::cEsp0c_dtor,
+  &cEsp0c::move,
+  &cEsp0c::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp0d::`vftable' =
+{
+  &cEsp0d::cEsp0d_dtor,
+  &cEsp0d::move,
+  &cEsp0d::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp0e::`vftable' =
+{
+  &cEsp0e::cEsp0e_dtor_0,
+  &cEsp0e::move,
+  &cEsp0e::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp0f::`vftable' =
+{
+  &cEsp0f::cEsp0f_dtor_0,
+  &cEsp0f::move,
+  &cEsp0f::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp10::`vftable' =
+{
+  &cEsp10::cEsp10_dtor,
+  &cEsp10::move,
+  &cEsp10::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp11::`vftable' =
+{
+  &cEsp11::cEsp11_dtor,
+  &cEsp11::move,
+  &cEsp11::SetFreeWork,
+  &cEsp11::Destruct
+};
+cEsp_vtbl cEsp12::`vftable' =
+{
+  &cEsp12::cEsp12_dtor,
+  &cEsp12::move,
+  &cEsp12::SetFreeWork,
+  &cEsp12::Destruct
+};
+cEsp_vtbl cEsp13::`vftable' =
+{
+  &cEsp13::cEsp13_dtor_0,
+  &cEsp13::move,
+  &cEsp13::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp14::`vftable' =
+{
+  &cEsp14::cEsp14_dtor_0,
+  &cEsp14::move,
+  &cEsp14::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp15::`vftable' =
+{
+  &cEsp15::cEsp15_dtor_0,
+  &cEsp15::move,
+  &cEsp15::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp16::`vftable' =
+{
+  &cEsp16::cEsp16_dtor,
+  &cEsp16::move,
+  &cEsp16::SetFreeWork,
+  &cEsp16::Destruct
+};
+cEsp_vtbl cEsp17::`vftable' =
+{
+  &cEsp17::cEsp17_dtor,
+  &cEsp17::move,
+  &cEsp17::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp18::`vftable' =
+{
+  &cEsp18::cEsp18_dtor,
+  &cEsp18::move,
+  &cEsp18::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp19::`vftable' =
+{
+  &cEsp19::cEsp19_dtor,
+  &cEsp19::move,
+  &cEsp19::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp1a::`vftable' =
+{
+  &cEsp1a::cEsp1a_dtor_0,
+  &cEsp1a::move,
+  &cEsp1a::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp1b::`vftable' =
+{
+  &cEsp1b::cEsp1b_dtor,
+  &cEsp1b::move,
+  &cEsp1b::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp3f::`vftable' =
+{
+  &cEsp3f::cEsp3f_dtor_0,
+  &cEsp3f::move_nullsub,
+  &cEsp3f::SetFreeWork,
+  &cEsp3f::Destruct
+};
+cEsp_vtbl cEsp40::`vftable' =
+{
+  &cEsp40::cEsp40_dtor,
+  &cEsp40::move,
+  &cEsp40::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp41::`vftable' =
+{
+  &cEsp41::cEsp41_dtor,
+  &cEsp41::move,
+  &cEsp41::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp42::`vftable' =
+{
+  &cEsp42::cEsp42_dtor_0,
+  &cEsp42::move,
+  &cEsp42::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp43::`vftable' =
+{
+  &cEsp43::cEsp43_dtor_0,
+  &cEsp43::move,
+  &cEsp43::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp44::`vftable' =
+{
+  &cEsp44::cEsp44_dtor_0,
+  &cEsp44::move_nullsub,
+  &cEsp44::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp45::`vftable' =
+{
+  &cEsp45::cEsp45_dtor_0,
+  &cEsp45::move,
+  &cEsp45::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp46::`vftable' =
+{
+  &cEsp46::cEsp46_dtor,
+  &cEsp46::move,
+  &cEsp46::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp47::`vftable' =
+{
+  &cEsp47::cEsp47_dtor,
+  &cEsp47::move,
+  &cEsp47::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp48::`vftable' =
+{
+  &cEsp48::cEsp48_dtor,
+  &cEsp48::move,
+  &cEsp48::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp49::`vftable' =
+{
+  &cEsp49::cEsp49_dtor_0,
+  &cEsp49::move,
+  &cEsp49::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp4a::`vftable' =
+{
+  &cEsp4a::cEsp4a_dtor,
+  &cEsp4a::move,
+  &cEsp4a::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp4b::`vftable' =
+{
+  &cEsp4b::cEsp4b_dtor,
+  &cEsp4b::move,
+  &cEsp4b::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp4c::`vftable' =
+{
+  &cEsp4c::cEsp4c_dtor,
+  &cEsp4c::move,
+  &cEsp4c::SetFreeWork,
+  &cEsp4c::Destruct_nullsub
+};
+cEsp_vtbl cEsp4d::`vftable' =
+{
+  &cEsp4d::cEsp4d_dtor_0,
+  &cEsp4d::move,
+  &cEsp4d::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp4e::`vftable' =
+{
+  &cEsp4e::cEsp4e_dtor,
+  &cEsp4e::move,
+  &cEsp4e::SetFreeWork,
+  &cEsp4e::Destruct
+};
+cEsp_vtbl cEsp4f::`vftable' =
+{
+  &cEsp4f::cEsp4f_dtor_0,
+  &cEsp4f::move,
+  &cEsp4f::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+cEsp_vtbl cEsp::`vftable' =
+{
+  &cEsp::cEsp_dtor,
+  &cEsp::move,
+  &cEsp::SetFreeWork,
+  &cEsp::Destruct_nullsub
+};
+void *cManager<Event>::`vftable' = &cManager_Event_::cManager_dtor_0; // weak
+Event_vtbl Event::`vftable' =
+{
+  &Event::Event_dtor_0,
+  &cUnit::beginEvent_nullsub,
+  &cUnit::endEvent_nullsub
+};
+void *EventMgr::`vftable' = &EventMgr::EventMgr_dtor_0; // weak
+cUnit_vtbl cLight::`vftable' =
+{
+  &cLight::cLight_dtor_0,
+  &cUnit::beginEvent_nullsub,
+  &cUnit::endEvent_nullsub
+};
+void *cManager<cLight>::`vftable' = &cManager_cLight_::cManager_dtor_0; // weak
+cUnit_vtbl cLight02::`vftable' =
+{
+  &cLight02::cLight02_dtor_0,
+  &cUnit::beginEvent_nullsub,
+  &cUnit::endEvent_nullsub
+};
+cUnit_vtbl cLight06::`vftable' =
+{
+  &cLight06::cLight06_dtor,
+  &cUnit::beginEvent_nullsub,
+  &cUnit::endEvent_nullsub
+};
+void *cLightMgr::`vftable' = &cLightMgr::cLightMgr_dtor_0; // weak
+cUnit_vtbl cLight01::`vftable' =
+{
+  &cLight01::cLight01_dtor_0,
+  &cUnit::beginEvent_nullsub,
+  &cUnit::endEvent_nullsub
+};
+cUnit_vtbl cLight07::`vftable' =
+{
+  &cLight07::cLight07_dtor,
+  &cUnit::beginEvent_nullsub,
+  &cUnit::endEvent_nullsub
+};
+cUnit_vtbl cLight08::`vftable' =
+{
+  &cLight08::cLight08_dtor,
+  &cUnit::beginEvent_nullsub,
+  &cUnit::endEvent_nullsub
+};
+cModel_vtbl cModel::`vftable' =
+{
+  {
+    {
+      &cModel::cModel_dtor,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cModel::move_nullsub,
+  &cModel::setNoSuspend
+};
+cUnit_vtbl cModelInfo::`vftable' =
+{
+  &cModelInfo::cModelInfo_dtor,
+  &cUnit::beginEvent_nullsub,
+  &cUnit::endEvent_nullsub
+};
+cCoord_vtbl cParts::`vftable' =
+{
+  {
+    &cParts::cParts_dtor,
+    &cUnit::beginEvent_nullsub,
+    &cUnit::endEvent_nullsub
+  },
+  &cCoord::matUpdate
+};
+void *cManager<cModelInfo>::`vftable' = &cManager_cModelInfo_::cManager_dtor_0; // weak
+void *cManager<cParts>::`vftable' = &cManager_cParts_::cManager_dtor; // weak
+void *cPartsMgr::`vftable' = &cPartsMgr::cPartsMgr_dtor_0; // weak
+void *cModInfoMgr::`vftable' = &cModInfoMgr::cModInfoMgr_dtor_0; // weak
+cModel_vtbl cObj::`vftable' =
+{
+  {
+    {
+      &cObj::cObj_dtor_0,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cModel::move_nullsub,
+  &cModel::setNoSuspend
+};
+void *cManager<cObj>::`vftable' = &cManager_cObj_::cManager_dtor; // weak
+void *cObjMgr::`vftable' = &cObjMgr::cObjMgr_dtor_0; // weak
+cModel_vtbl cObj00::`vftable' =
+{
+  {
+    {
+      &cObj00::cObj00_dtor_0,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cObj00::move,
+  &cModel::setNoSuspend
+};
+cModel_vtbl cObj01::`vftable' =
+{
+  {
+    {
+      &cObj01::cObj01_dtor_0,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cObj01::move,
+  &cModel::setNoSuspend
+};
+cModel_vtbl cObj04::`vftable' =
+{
+  {
+    {
+      &cObj04::cObj04_dtor_0,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cObj04::move,
+  &cModel::setNoSuspend
+};
+cModel_vtbl cObj05::`vftable' =
+{
+  {
+    {
+      &cObj05::cObj05_dtor,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cObj05::move,
+  &cModel::setNoSuspend
+};
+cModel_vtbl cObj08::`vftable' =
+{
+  {
+    {
+      &cObj08::cObj08_dtor_0,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cObj08::move,
+  &cModel::setNoSuspend
+};
+cModel_vtbl cObj09::`vftable' =
+{
+  {
+    {
+      &cObj09::cObj09_dtor,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cObj09::move,
+  &cModel::setNoSuspend
+};
+cModel_vtbl cWepItem::`vftable' =
+{
+  {
+    {
+      &cWepItem::cWepItem_dtor,
+      &cWepItem::beginEvent,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cWepItem::move,
+  &cModel::setNoSuspend
+};
+cModel_vtbl cObj12::`vftable' =
+{
+  {
+    {
+      &cObj12::cObj12_dtor_0,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cObj12::move,
+  &cModel::setNoSuspend
+};
+cModel_vtbl cObjLadder::`vftable' =
+{
+  {
+    {
+      &cObjLadder::cObjLadder_dtor_0,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cObjLadder::move,
+  &cModel::setNoSuspend
+};
+cModel_vtbl cObjBell::`vftable' =
+{
+  {
+    {
+      &cObjBell::cObjBell_dtor,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cObjBell::move,
+  &cModel::setNoSuspend
+};
+cModel_vtbl cObjGatling::`vftable' =
+{
+  {
+    {
+      &cObjGatling::cObjGatling_dtor_0,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cObjGatling::move,
+  &cModel::setNoSuspend
+};
+cModel_vtbl cObj16::`vftable' =
+{
+  {
+    {
+      &cObj16::cObj16_dtor_0,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cObj16::move,
+  &cModel::setNoSuspend
+};
+cModel_vtbl cObj18::`vftable' =
+{
+  {
+    {
+      &cObj18::cObj18_dtor_0,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cObj18::move,
+  &cModel::setNoSuspend
+};
+cModel_vtbl cObjSpear::`vftable' =
+{
+  {
+    {
+      &cObjSpear::cObjSpear_dtor_0,
+      &cObjSpear::beginEvent,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cObjSpear::move,
+  &cModel::setNoSuspend
+};
+cModel_vtbl cObj1c::`vftable' =
+{
+  {
+    {
+      &cObj1c::cObj1c_dtor_0,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cObj1c::move,
+  &cModel::setNoSuspend
+};
+cModel_vtbl cObjChain::`vftable' =
+{
+  {
+    {
+      &cObjChain::cObjChain_dtor,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cObjChain::move,
+  &cModel::setNoSuspend
+};
+cModel_vtbl cObjObaModel::`vftable' =
+{
+  {
+    {
+      &cObjObaModel::cObjObaModel_dtor_0,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cObjObaModel::move,
+  &cModel::setNoSuspend
+};
+cModel_vtbl cObj26::`vftable' =
+{
+  {
+    {
+      &cObj26::cObj26_dtor_0,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cObj26::move,
+  &cModel::setNoSuspend
+};
+cModel_vtbl cObjGondola::`vftable' =
+{
+  {
+    {
+      &cObjGondola::cObjGondola_dtor_0,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cObjGondola::move,
+  &cModel::setNoSuspend
+};
+cModel_vtbl cObjRobo::`vftable' =
+{
+  {
+    {
+      &cObjRobo::cObjRobo_dtor_0,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cObjRobo::move,
+  &cModel::setNoSuspend
+};
+cModel_vtbl cObjMissile::`vftable' =
+{
+  {
+    {
+      &cObjMissile::cObjMissile_dtor_0,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cObjMissile::move,
+  &cModel::setNoSuspend
+};
+cModel_vtbl cObjYagura::`vftable' =
+{
+  {
+    {
+      &cObjYagura::cObjYagura_dtor_0,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cObjYagura::move,
+  &cModel::setNoSuspend
+};
+cModel_vtbl cObjTrolley::`vftable' =
+{
+  {
+    {
+      &cObjTrolley::cObjTrolley_dtor_0,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cObjTrolley::move,
+  &cModel::setNoSuspend
+};
+cModel_vtbl cObjBull::`vftable' =
+{
+  {
+    {
+      &cObjBull::cObjBull_dtor_0,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cObjBull::move,
+  &cModel::setNoSuspend
+};
+cModel_vtbl cObjPillar::`vftable' =
+{
+  {
+    {
+      &cObjPillar::cObjPillar_dtor_0,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cObjPillar::move,
+  &cModel::setNoSuspend
+};
+cModel_vtbl cObjGon::`vftable' =
+{
+  {
+    {
+      &cObjGon::cObjGon_dtor_0,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cObjGon::move,
+  &cModel::setNoSuspend
+};
+cModel_vtbl cObj41::`vftable' =
+{
+  {
+    {
+      &cObj41::cObj41_dtor,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cObj41::move,
+  &cModel::setNoSuspend
+};
+cModel_vtbl cObjBattery::`vftable' =
+{
+  {
+    {
+      &cObjBattery::cObjBattery_dtor,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cObjBattery::move,
+  &cModel::setNoSuspend
+};
+cModel_vtbl cObjRocket::`vftable' =
+{
+  {
+    {
+      &cObjRocket::cObjRocket_dtor_0,
+      &cObjRocket::beginEvent,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cObjRocket::move,
+  &cModel::setNoSuspend
+};
+cModel_vtbl cObjScr::`vftable' =
+{
+  {
+    {
+      &cObjScr::cObjScr_dtor_0,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cObjScr::move,
+  &cModel::setNoSuspend
+};
+cModel_vtbl cObj03::`vftable' =
+{
+  {
+    {
+      &cObj03::cObj03_dtor,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cObj03::move,
+  &cModel::setNoSuspend
+};
+cModel_vtbl cObjBox::`vftable' =
+{
+  {
+    {
+      &cObjBox::cObjBox_dtor_0,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cObjBox::move,
+  &cModel::setNoSuspend
+};
+void *std::ostream::`vftable' = &std::ostream::`vector deleting destructor'; // weak
+void *std::ofstream::`vftable' = &std::ofstream::`vector deleting destructor'; // weak
+_UNKNOWN std::fstream::`vbtable'{for `std::ostream'}; // weak
+void *CCallbackBase::`vftable' = &_purecall; // weak
+void *CCallResult<QSteamLeaderboard,LeaderboardFindResult_t>::`vftable' = &InvokeCallbackIfMatch; // weak
+void *CCallResult<QSteamLeaderboard,LeaderboardScoresDownloaded_t>::`vftable' = &ExecuteCallback; // weak
+void *CCallResult<QSteamLeaderboard,LeaderboardScoreUploaded_t>::`vftable' = &CheckCoordinatesAndCallback; // weak
+void *CCallback<QSteamService,GameOverlayActivated_t,0>::`vftable' = &CallFunctionPointer; // weak
+void *Asynchronizer::`vftable' = &Asynchronizer::Asynchronizer_dtor_0; // weak
+void *AsyncDecoder::`vftable' = &AsyncDecoder::AsyncDecoder_dtor; // weak
+void *cManager<cMap>::`vftable' = &cManager_cMap_::cManager_dtor_0; // weak
+void *cMapMgr::`vftable' = &cMapMgr::cMapMgr_dtor; // weak
+cModel_vtbl cMap::`vftable' =
+{
+  {
+    {
+      &cMap::cMap_dtor_0,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cMap::move,
+  &cModel::setNoSuspend
+};
+void *Message::`vftable' = &Message::Message_dtor; // weak
+void *MessageControl::`vftable' = &MessageControl::MessageControl_dtor; // weak
+cModel_vtbl cItemObj::`vftable' =
+{
+  {
+    {
+      &cItemObj::cItemObj_dtor,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cItemObj::move,
+  &cModel::setNoSuspend
+};
+cObjWep_vtbl cObjLauncher::`vftable' =
+{
+  {
+    {
+      {
+        &cObjLauncher::cObjLauncher_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cObjLauncher::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjLauncher::moveFire,
+  &cObjWep::moveDown_nullsub,
+  &cObjWep::moveReload_nullsub,
+  &cObjLauncher::moveDrop,
+  &cObjLauncher::init,
+  &cObjLauncher::setMotion,
+  &cObjLauncher::setHand,
+  &cObjLauncher::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjLauncher::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+void *cSubWep::`vftable' = &cSubWep::cSubWep_dtor; // weak
+void *cObjGrenade::`vftable' = &cObjGrenade::cObjGrenade_dtor; // weak
+void *cObjGreFire::`vftable' = &cObjGreFire::cObjGreFire_dtor_0; // weak
+void *cObjGreLight::`vftable' = &cObjGreLight::cObjGreLight_dtor_0; // weak
+void *cObjEgg::`vftable' = &cObjEgg::cObjEgg_dtor; // weak
+cObjWep_vtbl cObjWep::`vftable' =
+{
+  {
+    {
+      {
+        &cObjWep::cObjWep_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjWep::moveFire_nullsub,
+  &cObjWep::moveDown_nullsub,
+  &cObjWep::moveReload_nullsub,
+  &cObjWep::moveDrop_nullsub,
+  &cObjWep::init,
+  &cObjWep::setMotion_nullsub,
+  &cObjWep::setHand_nullsub,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+void *cPlAshley::`vftable' = &cPlAshley::cPlAshley_dtor_0; // weak
+void *cPlLeon::`vftable' = &cPlLeon::cPlLeon_dtor; // weak
+Vec cSubChar::atckPos = { -100.0, 0.0, -500.0 };
+Vec cSubChar::atckPos2 = { 300.0, 0.0, -500.0 };
+void *cSubChar::`vftable' = &cSubChar::cSubChar_dtor_1; // weak
+void *cPlayer::`vftable' = &cPlayer::cPlayer_dtor; // weak
+void *Widget<SUB_SCREEN>::`vftable' = &Widget_SUB_SCREEN_::Widget_dtor_0; // weak
+void *SWidget::`vftable' = &SWidget::SWidget_dtor; // weak
+void *SsItemExamine::`vftable' = &SsItemExamine::SsItemExamine_dtor; // weak
+void *CapSelect::`vftable' = &CapSelect::CapSelect_dtor; // weak
+void *FileSelect::`vftable' = &FileSelect::FileSelect_dtor_0; // weak
+void *MessageDisplay::`vftable' = &MessageDisplay::MessageDisplay_dtor; // weak
+void *ItemSelect::`vftable' = &ItemSelect::ItemSelect_dtor_0; // weak
+void *ItemCommand::`vftable' = &ItemCommand::ItemCommand_dtor_0; // weak
+void *ItemCombine::`vftable' = &ItemCombine::ItemCombine_dtor_0; // weak
+void *SsExitInit::`vftable' = &SsExitInit::SsExitInit_dtor_0; // weak
+void *SsExitMain::`vftable' = &SsExitMain::SsExitMain_dtor_0; // weak
+void *SsPzzlInit::`vftable' = &SsPzzlInit::SsPzzlInit_dtor_0; // weak
+void *SsPzzlMain::`vftable' = &SsPzzlMain::SsPzzlMain_dtor; // weak
+void *SsItemInit::`vftable' = &SsItemInit::SsItemInit_dtor; // weak
+void *SsItemMain::`vftable' = &SsItemMain::SsItemMain_dtor; // weak
+void *SsTermInit::`vftable' = &SsTermInit::SsTermInit_dtor; // weak
+void *SsTermMain::`vftable' = &SsTermMain::SsTermMain_dtor_0; // weak
+void *SsMapInit::`vftable' = &SsMapInit::SsMapInit_dtor_0; // weak
+void *SsMapMain::`vftable' = &SsMapMain::SsMapMain_dtor_0; // weak
+void *SsFileInit::`vftable' = &SsFileInit::SsFileInit_dtor; // weak
+void *SsFileMain::`vftable' = &SsFileMain::SsFileMain_dtor_0; // weak
+void *SsShopInit::`vftable' = &SsShopInit::SsShopInit_dtor_0; // weak
+void *SsShopMain::`vftable' = &SsShopMain::SsShopMain_dtor; // weak
+void *SsCapInit::`vftable' = &SsCapInit::SsCapInit_dtor; // weak
+void *SsCapMain::`vftable' = &SsCapMain::SsCapMain_dtor_0; // weak
+float zoomOutLimit::perAreaVal_mb[207] =
+{
+  100000.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  10.0,
+  27650.0,
+  602550.0,
+  6990.0,
+  27650.0,
+  0.0,
+  6990.0,
+  0.0,
+  10.0,
+  -425.0,
+  671040.0,
+  -6590.0,
+  -425.0,
+  0.0,
+  -6590.0,
+  0.0,
+  10.0,
+  -425.0,
+  226620.0,
+  -270.0,
+  -425.0,
+  0.0,
+  -270.0,
+  0.0,
+  10.0,
+  3725.0,
+  468300.0,
+  -395.0,
+  3725.0,
+  0.0,
+  -395.0,
+  0.0,
+  10.0,
+  -7765.0,
+  78390.0,
+  600.0,
+  -7765.0,
+  0.0,
+  600.0,
+  0.0,
+  10.0,
+  -5040.0,
+  98010.0,
+  -2050.0,
+  -5040.0,
+  0.0,
+  -2050.0,
+  0.0,
+  10.0,
+  -890.0,
+  79380.0,
+  -470.0,
+  -890.0,
+  0.0,
+  -470.0,
+  0.0,
+  10.0,
+  -610.0,
+  187440.0,
+  -2680.0,
+  -610.0,
+  0.0,
+  -2680.0,
+  0.0,
+  10.0,
+  -8030.0,
+  308370.0,
+  105.0,
+  -8030.0,
+  0.0,
+  105.0,
+  0.0,
+  10.0,
+  565.0,
+  93810.0,
+  -8300.0,
+  565.0,
+  0.0,
+  -8300.0,
+  0.0,
+  10.0,
+  -280.0,
+  57870.0,
+  605.0,
+  -280.0,
+  0.0,
+  605.0,
+  0.0,
+  10.0,
+  0.0,
+  53460.0,
+  -4065.0,
+  0.0,
+  0.0,
+  -4065.0,
+  0.0,
+  10.0,
+  5550.0,
+  62160.0,
+  1180.0,
+  5550.0,
+  0.0,
+  1180.0,
+  0.0,
+  10.0,
+  0.0,
+  53460.0,
+  -4065.0,
+  0.0,
+  0.0,
+  -4065.0,
+  0.0,
+  10.0,
+  -7765.0,
+  78390.0,
+  600.0,
+  -7765.0,
+  0.0,
+  600.0,
+  0.0,
+  10.0,
+  -6505.0,
+  63780.0,
+  -3770.0,
+  -6505.0,
+  0.0,
+  -3770.0,
+  0.0,
+  10.0,
+  -55.0,
+  80430.0,
+  -540.0,
+  -55.0,
+  0.0,
+  -540.0,
+  0.0,
+  10.0,
+  6500.0,
+  180000.0,
+  3500.0,
+  6500.0,
+  0.0,
+  3500.0,
+  0.0,
+  10.0,
+  2500.0,
+  400000.0,
+  -4500.0,
+  2500.0,
+  0.0,
+  -4500.0,
+  0.0,
+  10.0,
+  -2800.0,
+  170000.0,
+  -12500.0,
+  -2800.0,
+  0.0,
+  -12500.0,
+  0.0,
+  10.0,
+  0.0,
+  125000.0,
+  -4300.0,
+  0.0,
+  0.0,
+  -4300.0,
+  0.0,
+  10.0,
+  -1000.0,
+  82000.0,
+  -1200.0,
+  -1000.0,
+  0.0,
+  -1200.0,
+  0.0,
+  10.0,
+  -24000.0,
+  82000.0,
+  12000.0,
+  -24000.0,
+  0.0,
+  12000.0,
+  0.0,
+  10.0,
+  7500.0,
+  160000.0,
+  -8300.0,
+  7500.0,
+  0.0,
+  -8300.0,
+  0.0,
+  10.0,
+  1700.0,
+  115000.0,
+  -8500.0,
+  1700.0,
+  0.0,
+  -8500.0,
+  0.0,
+  10.0
+}; // weak
+void *MapFocus::`vftable' = &MapFocus::MapFocus_dtor; // weak
+void *MapEntire::`vftable' = &MapEntire::MapEntire_dtor_0; // weak
+void *MapZoomIn::`vftable' = &MapZoomIn::MapZoomIn_dtor_0; // weak
+void *MapZoomOut::`vftable' = &MapZoomOut::MapZoomOut_dtor; // weak
+void *MapRead::`vftable' = &MapRead::MapRead_dtor_0; // weak
+void *MapModeSelect::`vftable' = &MapModeSelect::MapModeSelect_dtor; // weak
+void *PiecePopUp::`vftable' = &PiecePopUp::PiecePopUp_dtor_0; // weak
+void *PiecePopDown::`vftable' = &PiecePopDown::PiecePopDown_dtor_0; // weak
+void *PzzlThinking::`vftable' = &PzzlThinking::PzzlThinking_dtor_0; // weak
+void *PieceSelect::`vftable' = &PieceSelect::PieceSelect_dtor; // weak
+void *PieceCommand::`vftable' = &PieceCommand::PieceCommand_dtor; // weak
+void *PieceCombine::`vftable' = &PieceCombine::PieceCombine_dtor; // weak
+void *CaseChange::`vftable' = &CaseChange::CaseChange_dtor_0; // weak
+void *ShopTopMenu::`vftable' = &ShopTopMenu::ShopTopMenu_dtor; // weak
+void *SellMenuSelect::`vftable' = &SellMenuSelect::SellMenuSelect_dtor_0; // weak
+void *SellItemNum::`vftable' = &SellItemNum::SellItemNum_dtor_0; // weak
+void *SellConfirm::`vftable' = &SellConfirm::SellConfirm_dtor; // weak
+void *BuyMenuSelect::`vftable' = &BuyMenuSelect::BuyMenuSelect_dtor; // weak
+void *BuyItemNum::`vftable' = &BuyItemNum::BuyItemNum_dtor_0; // weak
+void *BuyConfirm::`vftable' = &BuyConfirm::BuyConfirm_dtor_0; // weak
+void *BuyPuzzleEnd::`vftable' = &BuyPuzzleEnd::BuyPuzzleEnd_dtor; // weak
+void *LvUpMenuSelect::`vftable' = &LvUpMenuSelect::LvUpMenuSelect_dtor; // weak
+void *LvUpItemSelect::`vftable' = &LvUpItemSelect::LvUpItemSelect_dtor; // weak
+void *LvUpConfirm::`vftable' = &LvUpConfirm::LvUpConfirm_dtor_0; // weak
+cSubSubLeon_vtbl cSubSubLeon::`vftable' =
+{
+  {
+    {
+      {
+        {
+          &cSubSubLeon::cSubSubLeon_dtor_0,
+          &cUnit::beginEvent_nullsub,
+          &cUnit::endEvent_nullsub
+        },
+        &cModel::matUpdate
+      },
+      &cSubSubLeon::move,
+      &cModel::setNoSuspend
+    },
+    &cEm::setItem,
+    &cEm::setNoItem,
+    &cEm::checkThrow
+  },
+  &cSubSubLeon::endDamage
+};
+cSubLuis_vtbl cSubLuis::`vftable' =
+{
+  {
+    {
+      {
+        {
+          &cSubLuis::cSubLuis_dtor_0,
+          &cUnit::beginEvent_nullsub,
+          &cUnit::endEvent_nullsub
+        },
+        &cModel::matUpdate
+      },
+      &cSubLuis::move,
+      &cModel::setNoSuspend
+    },
+    &cEm::setItem,
+    &cEm::setNoItem,
+    &cEm::checkThrow
+  },
+  &cSubLuis::endDamage
+};
+cModel_vtbl cObjLuisItem::`vftable' =
+{
+  {
+    {
+      &cObjLuisItem::cObjLuisItem_dtor,
+      &cUnit::beginEvent_nullsub,
+      &cUnit::endEvent_nullsub
+    },
+    &cModel::matUpdate
+  },
+  &cObjLuisItem::move,
+  &cModel::setNoSuspend
+};
+void *cSubAda::`vftable' = &cSubAda::cSubAda_dtor_0; // weak
+void *cSubAshley::`vftable' = &cSubAshley::cSubAshley_dtor_0; // weak
+void *cSubLeon::`vftable' = &cSubLeon::cSubLeon_dtor; // weak
+cPl0f_vtbl cPl0f::`vftable' =
+{
+  {
+    {
+      {
+        {
+          &cPl0f::cPl0f_dtor_0,
+          &cUnit::beginEvent_nullsub,
+          &cUnit::endEvent_nullsub
+        },
+        &cModel::matUpdate
+      },
+      &cPl0f::move,
+      &cModel::setNoSuspend
+    },
+    &cEm::setItem,
+    &cEm::setNoItem,
+    &cEm::checkThrow
+  },
+  &cPl0f::setPos,
+  &cPl0f::setBossStart,
+  &cPl0f::stopEngine
+};
+cPl0e_vtbl cPl0e::`vftable' =
+{
+  {
+    {
+      {
+        {
+          &cPl0e::cPl0e_dtor,
+          &cUnit::beginEvent_nullsub,
+          &cUnit::endEvent_nullsub
+        },
+        &cModel::matUpdate
+      },
+      &cPl0e::move,
+      &cModel::setNoSuspend
+    },
+    &cEm::setItem,
+    &cEm::setNoItem,
+    &cEm::checkThrow
+  },
+  &cPl0e::setPos,
+  &cPl0e::stopEngine,
+  &cPl0e::setRail,
+  &cPl0e::set2ndRail,
+  &cPl0e::setRide
+};
+cObjWep_vtbl cObjRuger::`vftable' =
+{
+  {
+    {
+      {
+        &cObjRuger::cObjRuger_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjRuger::moveFire,
+  &cObjWep::moveDown_nullsub,
+  &cObjRuger::moveReload,
+  &cObjWep::moveDrop_nullsub,
+  &cObjRuger::init,
+  &cObjRuger::setMotion,
+  &cObjRuger::setHand,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+void *cPlWesker::`vftable' = &cPlWesker::cPlWesker_dtor_0; // weak
+void *cPlKlauser::`vftable' = &cPlKlauser::cPlKlauser_dtor_0; // weak
+void *cPlHunk::`vftable' = &cPlHunk::cPlHunk_dtor; // weak
+cEm_vtbl cPl03::`vftable' =
+{
+  {
+    {
+      {
+        &cPl03::cPl03_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cPl03::move,
+    &cModel::setNoSuspend
+  },
+  &cEm::setItem,
+  &cEm::setNoItem,
+  &cEm::checkThrow
+};
+void *cPlAda::`vftable' = &cPlAda::cPlAda_dtor_0; // weak
+cObjWep_vtbl cObjXd9::`vftable' =
+{
+  {
+    {
+      {
+        &cObjXd9::cObjXd9_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjXd9::moveFire_nullsub,
+  &cObjWep::moveDown_nullsub,
+  &cObjXd9::moveReload_nullsub,
+  &cObjWep::moveDrop_nullsub,
+  &cObjXd9::init_nullsub,
+  &cObjXd9::setMotion_nullsub,
+  &cObjXd9::setHand_nullsub,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjXd9Wep54::`vftable' =
+{
+  {
+    {
+      {
+        &cObjXd9Wep54::cObjXd9Wep54_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjXd9Wep54::moveFire,
+  &cObjWep::moveDown_nullsub,
+  &cObjXd9Wep54::moveReload,
+  &cObjWep::moveDrop_nullsub,
+  &cObjXd9Wep54::init,
+  &cObjXd9Wep54::setMotion,
+  &cObjXd9Wep54::setHand,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjLaser::`vftable' =
+{
+  {
+    {
+      {
+        &cObjLaser::cObjLaser_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjLaser::moveAll,
+  &cObjWep::moveStay_nullsub,
+  &cObjLaser::moveReady,
+  &cObjLaser::moveSet,
+  &cObjLaser::moveFire,
+  &cObjLaser::moveDown,
+  &cObjWep::moveReload_nullsub,
+  &cObjWep::moveDrop_nullsub,
+  &cObjLaser::init,
+  &cObjLaser::setMotion,
+  &cObjLaser::setHand,
+  &cObjLaser::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjAdaBow::`vftable' =
+{
+  {
+    {
+      {
+        &cObjAdaBow::cObjAdaBow_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjAdaBow::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjAdaBow::moveFire,
+  &cObjAdaBow::moveDown,
+  &cObjAdaBow::moveReload,
+  &cObjWep::moveDrop_nullsub,
+  &cObjAdaBow::init,
+  &cObjAdaBow::setMotion,
+  &cObjAdaBow::setHand,
+  &cObjAdaBow::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjAdaAllow::`vftable' =
+{
+  {
+    {
+      {
+        &cObjAdaAllow::cObjAdaAllow_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjAdaAllow::moveFire_nullsub,
+  &cObjWep::moveDown_nullsub,
+  &cObjWep::moveReload_nullsub,
+  &cObjWep::moveDrop_nullsub,
+  &cObjAdaAllow::init,
+  &cObjAdaAllow::setMotion_nullsub,
+  &cObjWep::setHand_nullsub,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjTompsonAda::`vftable' =
+{
+  {
+    {
+      {
+        &cObjTompsonAda::cObjTompsonAda_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjTompsonAda::moveFire,
+  &cObjWep::moveDown_nullsub,
+  &cObjTompsonAda::moveReload,
+  &cObjWep::moveDrop_nullsub,
+  &cObjTompsonAda::init,
+  &cObjTompsonAda::setMotion,
+  &cObjWep::setHand_nullsub,
+  &cObjTompsonAda::interrupt,
+  &cObjWep::endReload,
+  &cObjTompsonAda::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjShotgun::`vftable' =
+{
+  {
+    {
+      {
+        &cObjShotgun::cObjShotgun_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjShotgun::moveFire_nullsub,
+  &cObjWep::moveDown_nullsub,
+  &cObjShotgun::moveReload_nullsub,
+  &cObjWep::moveDrop_nullsub,
+  &cObjShotgun::init_nullsub,
+  &cObjShotgun::setMotion_nullsub,
+  &cObjShotgun::setHand_nullsub,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjShotgunWep48::`vftable' =
+{
+  {
+    {
+      {
+        &cObjShotgunWep48::cObjShotgunWep48_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjShotgunWep48::moveFire,
+  &cObjWep::moveDown_nullsub,
+  &cObjShotgunWep48::moveReload,
+  &cObjWep::moveDrop_nullsub,
+  &cObjShotgunWep48::init,
+  &cObjShotgunWep48::setMotion,
+  &cObjShotgunWep48::setHand,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjHkSniper::`vftable' =
+{
+  {
+    {
+      {
+        &cObjHkSniper::cObjHkSniper_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjHkSniper::moveFire,
+  &cObjWep::moveDown_nullsub,
+  &cObjHkSniper::moveReload,
+  &cObjWep::moveDrop_nullsub,
+  &cObjHkSniper::init,
+  &cObjHkSniper::setMotion,
+  &cObjHkSniper::setHand,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjHkSniperWep47::`vftable' =
+{
+  {
+    {
+      {
+        &cObjHkSniperWep47::cObjHkSniperWep47_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjHkSniperWep47::moveFire,
+  &cObjWep::moveDown_nullsub,
+  &cObjHkSniperWep47::moveReload,
+  &cObjWep::moveDrop_nullsub,
+  &cObjHkSniperWep47::init,
+  &cObjHkSniperWep47::setMotion,
+  &cObjHkSniperWep47::setHand,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjHandGre::`vftable' =
+{
+  {
+    {
+      {
+        &cObjHandGre::cObjHandGre_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjWep::moveFire_nullsub,
+  &cObjWep::moveDown_nullsub,
+  &cObjWep::moveReload_nullsub,
+  &cObjWep::moveDrop_nullsub,
+  &cObjHandGre::init_nullsub,
+  &cObjHandGre::setMotion_nullsub,
+  &cObjHandGre::setHand_nullsub,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjHandGre::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjHandGreWep45::`vftable' =
+{
+  {
+    {
+      {
+        &cObjHandGreWep45::cObjHandGreWep45_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjWep::moveFire_nullsub,
+  &cObjWep::moveDown_nullsub,
+  &cObjWep::moveReload_nullsub,
+  &cObjWep::moveDrop_nullsub,
+  &cObjHandGreWep45::init,
+  &cObjHandGreWep45::setMotion,
+  &cObjHandGreWep45::setHand,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjHandGreWep45::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjGovernment::`vftable' =
+{
+  {
+    {
+      {
+        &cObjGovernment::cObjGovernment_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjGovernment::moveFire_nullsub,
+  &cObjWep::moveDown_nullsub,
+  &cObjGovernment::moveReload_nullsub,
+  &cObjWep::moveDrop_nullsub,
+  &cObjGovernment::init_nullsub,
+  &cObjGovernment::setMotion_nullsub,
+  &cObjGovernment::setHand_nullsub,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjGovernmentWep44::`vftable' =
+{
+  {
+    {
+      {
+        &cObjGovernmentWep44::cObjGovernmentWep44_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjGovernmentWep44::moveFire,
+  &cObjWep::moveDown_nullsub,
+  &cObjGovernmentWep44::moveReload,
+  &cObjWep::moveDrop_nullsub,
+  &cObjGovernmentWep44::init,
+  &cObjGovernmentWep44::setMotion,
+  &cObjGovernmentWep44::setHand,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjHandGreWep42::`vftable' =
+{
+  {
+    {
+      {
+        &cObjHandGreWep42::cObjHandGreWep42_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjWep::moveFire_nullsub,
+  &cObjWep::moveDown_nullsub,
+  &cObjWep::moveReload_nullsub,
+  &cObjWep::moveDrop_nullsub,
+  &cObjHandGreWep42::init,
+  &cObjHandGreWep42::setMotion,
+  &cObjHandGreWep42::setHand,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjHandGreWep42::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjHandGreWep41::`vftable' =
+{
+  {
+    {
+      {
+        &cObjHandGreWep41::cObjHandGreWep41_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjWep::moveFire_nullsub,
+  &cObjWep::moveDown_nullsub,
+  &cObjWep::moveReload_nullsub,
+  &cObjWep::moveDrop_nullsub,
+  &cObjHandGreWep41::init,
+  &cObjHandGreWep41::setMotion,
+  &cObjHandGreWep41::setHand,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjHandGreWep41::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjHkSniperWep40::`vftable' =
+{
+  {
+    {
+      {
+        &cObjHkSniperWep40::cObjHkSniperWep40_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjHkSniperWep40::moveFire,
+  &cObjWep::moveDown_nullsub,
+  &cObjHkSniperWep40::moveReload,
+  &cObjWep::moveDrop_nullsub,
+  &cObjHkSniperWep40::init,
+  &cObjHkSniperWep40::setMotion,
+  &cObjHkSniperWep40::setHand,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjMachinegun::`vftable' =
+{
+  {
+    {
+      {
+        &cObjMachinegun::cObjMachinegun_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjMachinegun::moveFire,
+  &cObjWep::moveDown_nullsub,
+  &cObjMachinegun::moveReload,
+  &cObjWep::moveDrop_nullsub,
+  &cObjMachinegun::init,
+  &cObjMachinegun::setMotion,
+  &cObjMachinegun::setHand,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjMachinegunWep39::`vftable' =
+{
+  {
+    {
+      {
+        &cObjMachinegunWep39::cObjMachinegunWep39_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjMachinegunWep39::moveFire,
+  &cObjWep::moveDown_nullsub,
+  &cObjMachinegunWep39::moveReload,
+  &cObjWep::moveDrop_nullsub,
+  &cObjMachinegunWep39::init,
+  &cObjMachinegunWep39::setMotion,
+  &cObjMachinegunWep39::setHand,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjRugerWep38::`vftable' =
+{
+  {
+    {
+      {
+        &cObjRugerWep38::cObjRugerWep38_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjRugerWep38::moveFire,
+  &cObjWep::moveDown_nullsub,
+  &cObjRugerWep38::moveReload,
+  &cObjWep::moveDrop_nullsub,
+  &cObjRugerWep38::init,
+  &cObjRugerWep38::setMotion,
+  &cObjRugerWep38::setHand,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjHand::`vftable' =
+{
+  {
+    {
+      {
+        &cObjHand::cObjHand_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjWep::moveFire_nullsub,
+  &cObjWep::moveDown_nullsub,
+  &cObjWep::moveReload_nullsub,
+  &cObjWep::moveDrop_nullsub,
+  &cObjWep::init,
+  &cObjHand::setMotion,
+  &cObjHand::setHand,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjHand::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjHandWep37::`vftable' =
+{
+  {
+    {
+      {
+        &cObjHandWep37::cObjHandWep37_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjWep::moveFire_nullsub,
+  &cObjWep::moveDown_nullsub,
+  &cObjWep::moveReload_nullsub,
+  &cObjWep::moveDrop_nullsub,
+  &cObjWep::init,
+  &cObjHandWep37::setMotion,
+  &cObjHandWep37::setHand,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjHand::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjHandWep36::`vftable' =
+{
+  {
+    {
+      {
+        &cObjHandWep36::cObjHandWep36_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjWep::moveFire_nullsub,
+  &cObjWep::moveDown_nullsub,
+  &cObjWep::moveReload_nullsub,
+  &cObjWep::moveDrop_nullsub,
+  &cObjWep::init,
+  &cObjHandWep36::setMotion,
+  &cObjHandWep36::setHand,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjHand::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjHandWep35::`vftable' =
+{
+  {
+    {
+      {
+        &cObjHandWep35::cObjHandWep35_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjWep::moveFire_nullsub,
+  &cObjWep::moveDown_nullsub,
+  &cObjWep::moveReload_nullsub,
+  &cObjWep::moveDrop_nullsub,
+  &cObjWep::init,
+  &cObjHandWep35::setMotion,
+  &cObjHandWep35::setHand,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjHand::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjHandWep34::`vftable' =
+{
+  {
+    {
+      {
+        &cObjHandWep34::cObjHandWep34_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjWep::moveFire_nullsub,
+  &cObjWep::moveDown_nullsub,
+  &cObjWep::moveReload_nullsub,
+  &cObjWep::moveDrop_nullsub,
+  &cObjWep::init,
+  &cObjHandWep34::setMotion,
+  &cObjHandWep34::setHand,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjHand::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjShotgunWep33::`vftable' =
+{
+  {
+    {
+      {
+        &cObjShotgunWep33::cObjShotgunWep33_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjShotgunWep33::moveFire,
+  &cObjWep::moveDown_nullsub,
+  &cObjShotgunWep33::moveReload,
+  &cObjWep::moveDrop_nullsub,
+  &cObjShotgunWep33::init,
+  &cObjShotgunWep33::setMotion,
+  &cObjShotgunWep33::setHand,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjHandGreWep30::`vftable' =
+{
+  {
+    {
+      {
+        &cObjHandGreWep30::cObjHandGreWep30_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjWep::moveFire_nullsub,
+  &cObjWep::moveDown_nullsub,
+  &cObjWep::moveReload_nullsub,
+  &cObjWep::moveDrop_nullsub,
+  &cObjHandGreWep30::init,
+  &cObjHandGreWep30::setMotion,
+  &cObjHandGreWep30::setHand,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjHandGreWep30::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjBow::`vftable' =
+{
+  {
+    {
+      {
+        &cObjBow::cObjBow_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjBow::moveReady,
+  &cObjWep::moveSet_nullsub,
+  &cObjBow::moveFire,
+  &cObjBow::moveDown,
+  &cObjWep::moveReload_nullsub,
+  &cObjWep::moveDrop_nullsub,
+  &cObjBow::init,
+  &cObjBow::setMotion,
+  &cObjBow::setHand,
+  &cObjBow::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjBow::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjAllow::`vftable' =
+{
+  {
+    {
+      {
+        &cObjAllow::cObjAllow_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjAllow::moveFire_nullsub,
+  &cObjWep::moveDown_nullsub,
+  &cObjWep::moveReload_nullsub,
+  &cObjWep::moveDrop_nullsub,
+  &cObjAllow::init,
+  &cObjAllow::setMotion_nullsub,
+  &cObjWep::setHand_nullsub,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjMachinegunWep27::`vftable' =
+{
+  {
+    {
+      {
+        &cObjMachinegunWep27::cObjMachinegunWep27_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjMachinegunWep27::moveFire,
+  &cObjWep::moveDown_nullsub,
+  &cObjMachinegunWep27::moveReload,
+  &cObjWep::moveDrop_nullsub,
+  &cObjMachinegunWep27::init,
+  &cObjMachinegunWep27::setMotion,
+  &cObjMachinegun::setHand,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjKnife::`vftable' =
+{
+  {
+    {
+      {
+        &cObjKnife::cObjKnife_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjWep::moveFire_nullsub,
+  &cObjWep::moveDown_nullsub,
+  &cObjWep::moveReload_nullsub,
+  &cObjWep::moveDrop_nullsub,
+  &cObjKnife::init_nullsub,
+  &cObjKnife::setMotion_nullsub,
+  &cObjKnife::setHand_nullsub,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjKnifeWep26::`vftable' =
+{
+  {
+    {
+      {
+        &cObjKnifeWep26::cObjKnifeWep26_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjWep::moveFire_nullsub,
+  &cObjWep::moveDown_nullsub,
+  &cObjWep::moveReload_nullsub,
+  &cObjWep::moveDrop_nullsub,
+  &cObjKnifeWep26::init,
+  &cObjKnifeWep26::setMotion,
+  &cObjKnife::setHand_nullsub,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjHandGreWep19::`vftable' =
+{
+  {
+    {
+      {
+        &cObjHandGreWep19::cObjHandGreWep19_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjWep::moveFire_nullsub,
+  &cObjWep::moveDown_nullsub,
+  &cObjWep::moveReload_nullsub,
+  &cObjWep::moveDrop_nullsub,
+  &cObjHandGreWep19::init,
+  &cObjHandGreWep19::setMotion,
+  &cObjHandGreWep19::setHand,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjHandGreWep19::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjVp70::`vftable' =
+{
+  {
+    {
+      {
+        &cObjVp70::cObjVp70_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjVp70::moveReady,
+  &cObjWep::moveSet_nullsub,
+  &cObjVp70::moveFire,
+  &cObjWep::moveDown_nullsub,
+  &cObjVp70::moveReload,
+  &cObjWep::moveDrop_nullsub,
+  &cObjVp70::init,
+  &cObjVp70::setMotion,
+  &cObjVp70::setHand,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjKnifeWep16::`vftable' =
+{
+  {
+    {
+      {
+        &cObjKnifeWep16::cObjKnifeWep16_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjWep::moveFire_nullsub,
+  &cObjWep::moveDown_nullsub,
+  &cObjWep::moveReload_nullsub,
+  &cObjWep::moveDrop_nullsub,
+  &cObjKnifeWep16::init,
+  &cObjKnifeWep16::setMotion,
+  &cObjKnifeWep16::setHand,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjMagnum::`vftable' =
+{
+  {
+    {
+      {
+        &cObjMagnum::cObjMagnum_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjMagnum::moveFire,
+  &cObjWep::moveDown_nullsub,
+  &cObjMagnum::moveReload,
+  &cObjWep::moveDrop_nullsub,
+  &cObjMagnum::init,
+  &cObjMagnum::setMotion,
+  &cObjMagnum::setHand,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjMine::`vftable' =
+{
+  {
+    {
+      {
+        &cObjMine::cObjMine_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjMine::moveReady,
+  &cObjWep::moveSet_nullsub,
+  &cObjMine::moveFire,
+  &cObjMine::moveDown,
+  &cObjMine::moveReload,
+  &cObjWep::moveDrop_nullsub,
+  &cObjMine::init,
+  &cObjMine::setMotion,
+  &cObjMine::setHand,
+  &cObjMine::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjTompson::`vftable' =
+{
+  {
+    {
+      {
+        &cObjTompson::cObjTompson_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjTompson::moveFire,
+  &cObjWep::moveDown_nullsub,
+  &cObjTompson::moveReload,
+  &cObjWep::moveDrop_nullsub,
+  &cObjTompson::init,
+  &cObjTompson::setMotion,
+  &cObjWep::setHand_nullsub,
+  &cObjTompson::interrupt,
+  &cObjWep::endReload,
+  &cObjTompson::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjSniper::`vftable' =
+{
+  {
+    {
+      {
+        &cObjSniper::cObjSniper_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjSniper::moveFire,
+  &cObjWep::moveDown_nullsub,
+  &cObjSniper::moveReload,
+  &cObjWep::moveDrop_nullsub,
+  &cObjSniper::init,
+  &cObjSniper::setMotion,
+  &cObjWep::setHand_nullsub,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjStriker::`vftable' =
+{
+  {
+    {
+      {
+        &cObjStriker::cObjStriker_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjStriker::moveFire,
+  &cObjWep::moveDown_nullsub,
+  &cObjStriker::moveReload,
+  &cObjWep::moveDrop_nullsub,
+  &cObjStriker::init,
+  &cObjStriker::setMotion,
+  &cObjStriker::setHand,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjShotgunWep07::`vftable' =
+{
+  {
+    {
+      {
+        &cObjShotgunWep07::cObjShotgunWep07_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjShotgunWep07::moveFire,
+  &cObjWep::moveDown_nullsub,
+  &cObjShotgunWep07::moveReload,
+  &cObjWep::moveDrop_nullsub,
+  &cObjShotgunWep07::init,
+  &cObjShotgunWep07::setMotion,
+  &cObjShotgunWep07::setHand,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjGovernmentWep06::`vftable' =
+{
+  {
+    {
+      {
+        &cObjGovernmentWep06::cObjGovernmentWep06_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjGovernmentWep06::moveFire,
+  &cObjWep::moveDown_nullsub,
+  &cObjGovernmentWep06::moveReload,
+  &cObjWep::moveDrop_nullsub,
+  &cObjGovernmentWep06::init,
+  &cObjGovernmentWep06::setMotion,
+  &cObjGovernmentWep06::setHand,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjCivilian::`vftable' =
+{
+  {
+    {
+      {
+        &cObjCivilian::cObjCivilian_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjCivilian::moveFire,
+  &cObjWep::moveDown_nullsub,
+  &cObjCivilian::moveReload,
+  &cObjWep::moveDrop_nullsub,
+  &cObjCivilian::init,
+  &cObjCivilian::setMotion,
+  &cObjCivilian::setHand,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjXd9Wep04::`vftable' =
+{
+  {
+    {
+      {
+        &cObjXd9Wep04::cObjXd9Wep04_dtor_0,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjXd9Wep04::moveFire,
+  &cObjWep::moveDown_nullsub,
+  &cObjXd9Wep04::moveReload,
+  &cObjWep::moveDrop_nullsub,
+  &cObjXd9Wep04::init,
+  &cObjXd9Wep04::setMotion,
+  &cObjXd9Wep04::setHand,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjMauser::`vftable' =
+{
+  {
+    {
+      {
+        &cObjMauser::cObjMauser_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjMauser::moveReady,
+  &cObjWep::moveSet_nullsub,
+  &cObjMauser::moveFire,
+  &cObjMauser::moveDown,
+  &cObjMauser::moveReload,
+  &cObjWep::moveDrop_nullsub,
+  &cObjMauser::init,
+  &cObjMauser::setMotion,
+  &cObjMauser::setHand,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+cObjWep_vtbl cObjFn57::`vftable' =
+{
+  {
+    {
+      {
+        &cObjFn57::cObjFn57_dtor,
+        &cUnit::beginEvent_nullsub,
+        &cUnit::endEvent_nullsub
+      },
+      &cModel::matUpdate
+    },
+    &cObjWep::move,
+    &cModel::setNoSuspend
+  },
+  &cObjWep::moveAll_nullsub,
+  &cObjWep::moveStay_nullsub,
+  &cObjWep::moveReady_nullsub,
+  &cObjWep::moveSet_nullsub,
+  &cObjFn57::moveFire,
+  &cObjWep::moveDown_nullsub,
+  &cObjFn57::moveReload,
+  &cObjWep::moveDrop_nullsub,
+  &cObjFn57::init,
+  &cObjFn57::setMotion,
+  &cObjWep::setHand_nullsub,
+  &cObjWep::interrupt,
+  &cObjWep::endReload,
+  &cObjWep::reloadable,
+  &cObjWep::keyKamae,
+  &cObjWep::fire_nullsub,
+  &cObjWep::beginReload_nullsub
+};
+void *std::error_category::`vftable' = &std_error_category_vf0_66A759; // weak
+void *std::bad_alloc::`vftable' = &std_bad_alloc_vf0_66A84D; // weak
+const __int64 std::_BADOFF = -1LL;
+void *std::logic_error::`vftable' = &std_logic_error_vf0_66ACE1; // weak
+void *std::invalid_argument::`vftable' = &std_invalid_argument_vf0_66AD02; // weak
+void *std::length_error::`vftable' = &std_length_error_vf0_66AD23; // weak
+void *std::out_of_range::`vftable' = &std_out_of_range_vf0_66AD44; // weak
+void *std::overflow_error::`vftable' = &std_overflow_error_vf0_66AD65; // weak
+const int `std::_Xfiopen<char>'::`2'::valid[15] = { 1, 2, 18, 10, 33, 34, 50, 42, 3, 19, 11, 35, 51, 43, 0 };
+void *type_info::`vftable' = &type_info_vf0_66B21B; // weak
+void *std::exception::`vftable' = &std_exception_vf0_6742F2; // weak
+void *std::bad_cast::`vftable' = &std_bad_cast_vf0_67433E; // weak
+void *std::bad_typeid::`vftable' = &std_bad_typeid_vf0_674382; // weak
+void *std::__non_rtti_object::`vftable' = &std___non_rtti_object_vf0_6743C6; // weak
+void *std::bad_exception::`vftable' = &std_bad_exception_vf0_6871E7; // weak
+cModInfoMgr *cModel::mm = &ModInfoMgr;
+cPartsMgr *cModel::pm = &PartsMgr;
+GXTevStageID cTevStage::getID::tbl[16] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 };
+float zoomInLimit::val_mb = 3000.0; // weak
+int `std::filebuf::_Init'::`2'::_Stinit; // weak
+WRAP_MODE IDSystem::m_wrap_mode;
+Mtx IDSystem::m_scrn_mat;
+float cPlayer::SPEED_RUN_TURN;
+float cPlayer::SPEED_WALK_TURN;
+float pzlBoard::m_grid_size; // weak
+Vec pAng; // idb
+char R117S0_WhiteFade::isActive; // weak
+int (__cdecl *std::_Raise_handler)(_DWORD); // weak

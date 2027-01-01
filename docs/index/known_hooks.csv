@@ -1,0 +1,972 @@
+﻿re4_tweaks_file,line,function,file,offset_in_function,FO_1_0_6,FO_1_1_0,comment
+AspectRatioTweaks.cpp,94,messageTrans_messageCamera,src/game/mes.cpp,0x42,003160A2,00316DE2,messageTrans_messageCamera -> Used in most (all?) text drawn in the user interface
+AspectRatioTweaks.cpp,97,GX_SetOrthoMatrix,src/Hap/cQlocMouse.cpp,0x42,002A5272,002A5592,messageTrans_messageCamera -> Used in most (all?) text drawn in the user interface
+AspectRatioTweaks.cpp,101,uses_C_MTXOrtho_GXSetProjection_5E3830,src/Hap/Ranking/cQlocLeaderboards.cpp,0x77,005E2CA7,005E40C7,sub_1484C50 -> Used to scale some textures that are drawn in the user interface (main menu only?)
+AspectRatioTweaks.cpp,105,DrawTexture,src/game/main_sub.cpp,0xF9,00256329,00256499,"DrawTexture -> Used for fullscreen images, such as those that show up when you're reading Files"
+AspectRatioTweaks.cpp,109,cSofdec::setCamera,src/game/sofdec.cpp,0x73,002CBB53,002CC203,cSofdec::setCamera -> Used for Sofdec videos
+AspectRatioTweaks.cpp,128,bio4_AddBgColor,src/game/gx_sub.cpp,0xD3,0023FEE3,00240013,"Hook function that sets the BG color (bio4_AddBgColor), so we can make sure it is black when playing videos"
+AspectRatioTweaks.cpp,128,bio4_AddBgColor,src/game/gx_sub.cpp,0xDA,0023FEEA,0024001A,"Hook function that sets the BG color (bio4_AddBgColor), so we can make sure it is black when playing videos"
+AspectRatioTweaks.cpp,132,D3D_Shader4,src/Hap/gx_shaders.cpp,0x15C,0053EB8C,0053FDFC,Game was originally checking for this flag
+AspectRatioTweaks.cpp,135,VIEW::gameInit,src/game/view.cpp,0x25,002EEAF5,002EF455,Game was originally checking for this flag
+AspectRatioTweaks.cpp,138,Esp18_Trans,src/game/esp18.cpp,0xC53,001F8613,001F8743,Game was originally checking for this flag
+AspectRatioTweaks.cpp,144,D3D_SetupPresentationGlobals,src/Hap/gx.cpp,0x90,00538540,005397B0,Hook D3D_SetupPresentationGlobals so we can calculate and write the new aspect ratio values
+AspectRatioTweaks.cpp,212,D3D_SetupPresentationGlobals,src/Hap/gx.cpp,0x8F,0053853F,005397AF,Hook D3D_SetupPresentationGlobals so we can calculate and write the new aspect ratio values
+AspectRatioTweaks.cpp,212,D3D_SetupPresentationGlobals,src/Hap/gx.cpp,0x93,00538543,005397B3,Hook D3D_SetupPresentationGlobals so we can calculate and write the new aspect ratio values
+AudioTweaks.cpp,265,XAudio2_XACTCUE_GetState,src/Hap/nySnd/SndXact.cpp,0x10,00578860,00579C40,Get g_xact_cue_mb from XAudio2_XACTCUE_GetState
+AudioTweaks.cpp,269,SndSePlay,src/Hap/nySnd/SndXact.cpp,0x1D,0057556D,0057690D,Get the SE block table from SndSePlay
+AudioTweaks.cpp,273,SndFileToLoad,src/Hap/nySnd/SndXact.cpp,0x31,00575EB1,00577291,Get bank release funcs from SndFileToLoad
+AudioTweaks.cpp,275,SndFileToLoad,src/Hap/nySnd/SndXact.cpp,0x37,00575EB7,00577297,Get bank release funcs from SndFileToLoad
+AudioTweaks.cpp,287,SndEndCheck_0,src/game/snd/snd.cpp,0x7,0056A0E7,0056B477,Get XAudio2_XACTCUE_GetState_0 from SndEndCheck_0.
+AudioTweaks.cpp,292,SndEndCheck,src/game/snd/snd.cpp,0xB,0056A10B,0056B49B,Get XAudio2_XACTCUE_GetState_1 from SndEndCheck.
+AudioTweaks.cpp,297,se_ctrl_pause_on2,src/game/snd/snd_iss2.cpp,0x74,0057ABA4,0057BF84,Get XAudio2_XACTCUE_IsEnded from se_ctrl_pause_on2.
+AudioTweaks.cpp,302,SndAllStopMovie,src/game/snd/snd.cpp,0x153,0056D1C3,0056E553,Get Snd_str_req from SndAllStopMovie.
+AudioTweaks.cpp,312,SndSetMasterVol,src/game/snd/snd.cpp,0x70,0056A9C0,0056BD50,Hook Snd_set_system_vol so we can override volume values with our own after game updates them
+AudioTweaks.cpp,317,cSofdec::startApp,src/game/sofdec.cpp,0xAA,002CC05A,002CC7A7,"Hook mwPlySetOutVol so we can override FMV volume, and store mwply handle to allow updating volume during runtime"
+AudioTweaks.cpp,322,Snd_search_str_work_snd_id,src/game/snd/snd_str4.cpp,0x30,005774A0,00578880,Fetch addr of SND_STR structs
+AudioTweaks.cpp,326,noxref_5798A0,src/game/snd/snd_str1.cpp,0x12,005778D2,00578CB2,Find Snd_str_work_calc_ax_vol so we can update volume of SND_STR correctly
+AudioTweaks.cpp,330,SndSeqPlay,src/Hap/nySnd/SndXact.cpp,0xAD,00575E3D,0057721D,Find SYNSetMasterVolume so we can tell XAudio to update volume
+AudioTweaks.cpp,334,Snd_findSeqBySndId_576E20,src/game/snd/snd_sub1.cpp,0x14,00576234,00577614,Find Snd_search_seq_work_seq_no
+AudioTweaks.cpp,338,seq_play_update,src/game/snd/snd_seq1.cpp,0x7,0057BC67,0057D047,Find Snd_seq_work_calc_ax_vol
+AudioTweaks.cpp,342,knife_r3_fire10,src/game/pl_knife.cpp,0xAD,0035181D,0035274D,Hook SndCall call inside knife_r3_fire10 to allow restoring original GC knife sound effect
+AudioTweaks.cpp,357,cb_audio_frame,src/Hap/nySnd/SndXact.cpp,0x35,00579835,0057AC15,(@QLOC may want to take notice of C4700 warnings in future!)
+AudioTweaks.cpp,396,cSubChar::seqSeCtrl,src/game/pl_npc.cpp,0xAF,0035553F,0035646F,Silence armored Ashley
+AudioTweaks.cpp,396,cSubChar::seqSeCtrl,src/game/pl_npc.cpp,0xB6,00355546,00356476,Silence armored Ashley
+CameraTweaks.cpp,95,PlSetLockPitch,src/game/pl_wep.cpp,0x84,00285A84,00285D04,"MakeInline apparently can't change regs.esp, so we need to hook this differently."
+CameraTweaks.cpp,98,CameraQuasiFPS::calcDepressionRatio,src/game/cam_qfps.cpp,0x109,0019ABB9,0019AC99,"MakeInline apparently can't change regs.esp, so we need to hook this differently."
+CameraTweaks.cpp,101,CameraControl::Move,src/game/cam_ctrl.cpp,0x11C,002F5AAC,002F640C,"MakeInline apparently can't change regs.esp, so we need to hook this differently."
+CameraTweaks.cpp,104,CameraControl::resetCameraAngle,src/game/cam_ctrl.cpp,0x4,002F2504,002F2E64,"MakeInline apparently can't change regs.esp, so we need to hook this differently."
+CameraTweaks.cpp,108,pl_wep_move_neck,src/game/pl_wep.cpp,0x22,00285B52,00285DD2,"MakeInline apparently can't change regs.esp, so we need to hook this differently."
+CameraTweaks.cpp,111,PadRead,src/game/pad.cpp,0x128E,0056665E,005679EE,"MakeInline apparently can't change regs.esp, so we need to hook this differently."
+CameraTweaks.cpp,115,PadRead,src/game/pad.cpp,0x1EA0,00567270,00568600,"MakeInline apparently can't change regs.esp, so we need to hook this differently."
+CameraTweaks.cpp,136,PadRead,src/game/pad.cpp,0x1254,00566624,005679B4,Hook PadRead to change the camera sensitivity
+CameraTweaks.cpp,136,PadRead,src/game/pad.cpp,0x1264,00566634,005679C4,Hook PadRead to change the camera sensitivity
+CameraTweaks.cpp,154,CameraSmooth::move,src/game/cam_ctrl.cpp,0xAE,002F18EE,002F224E,Hook CameraSmooth::move to make the camera a bit more responsive
+CameraTweaks.cpp,154,CameraSmooth::move,src/game/cam_ctrl.cpp,0xB7,002F18F7,002F2257,Hook CameraSmooth::move to make the camera a bit more responsive
+CameraTweaks.cpp,167,CameraQuasiFPS::checkCameraType,src/game/cam_qfps.cpp,0x5C,0019B31C,0019B3FC,"Hook CameraQuasiFPS::checkCameraType to store m_trans_type_1B4, so we can check it inside getCameraPitch"
+CameraTweaks.cpp,167,CameraQuasiFPS::checkCameraType,src/game/cam_qfps.cpp,0x63,0019B323,0019B403,"Hook CameraQuasiFPS::checkCameraType to store m_trans_type_1B4, so we can check it inside getCameraPitch"
+CameraTweaks.cpp,196,PadRead,src/game/pad.cpp,0x1CAC,0056707C,0056840C,Keeping the value from being changed at all doesn't seem to have any side-effects.
+CameraTweaks.cpp,196,PadRead,src/game/pad.cpp,0x1CB8,00567088,00568418,Keeping the value from being changed at all doesn't seem to have any side-effects.
+CameraTweaks.cpp,210,PadRead,src/game/pad.cpp,0x1CCF,0056709F,0056842F,Same thing happens here.
+CameraTweaks.cpp,210,PadRead,src/game/pad.cpp,0x1CE7,005670B7,00568447,Same thing happens here.
+CameraTweaks.cpp,240,CameraQuasiFPS::calcDepressionRatio,src/game/cam_qfps.cpp,0xA0,0019AB50,0019AC30,when using the camera's full range (tweaked C_RANGE_1097 value).
+CameraTweaks.cpp,240,CameraQuasiFPS::calcDepressionRatio,src/game/cam_qfps.cpp,0xA6,0019AB56,0019AC36,when using the camera's full range (tweaked C_RANGE_1097 value).
+CameraTweaks.cpp,262,CameraQuasiFPS::calcDepressionRatio,src/game/cam_qfps.cpp,0x104,0019ABB4,0019AC94,"Same as before, but for the Y"
+CameraTweaks.cpp,262,CameraQuasiFPS::calcDepressionRatio,src/game/cam_qfps.cpp,0x10D,0019ABBD,0019AC9D,"Same as before, but for the Y"
+CameraTweaks.cpp,287,CameraQuasiFPS::calcDepressionRatio,src/game/cam_qfps.cpp,0x59,0019AB09,0019ABE9,Keep fMousePosX at 0 while aiming to avoid possible weirdness.
+CameraTweaks.cpp,287,CameraQuasiFPS::calcDepressionRatio,src/game/cam_qfps.cpp,0x5F,0019AB0F,0019ABEF,Keep fMousePosX at 0 while aiming to avoid possible weirdness.
+CameraTweaks.cpp,304,CameraControl::Move,src/game/cam_ctrl.cpp,0x11A,002F5AAA,002F640A,Hook CameraControl::Move to freeze fMousePosY/X when needed.
+CameraTweaks.cpp,304,CameraControl::Move,src/game/cam_ctrl.cpp,0x120,002F5AB0,002F6410,Hook CameraControl::Move to freeze fMousePosY/X when needed.
+CameraTweaks.cpp,327,pl_R1_Walk,src/game/player.cpp,0x17E,0036196E,003628AE,"Only relevant if MouseTurning is off, really."
+CameraTweaks.cpp,327,pl_R1_Walk,src/game/player.cpp,0x188,00361978,003628B8,"Only relevant if MouseTurning is off, really."
+CameraTweaks.cpp,351,CamCtrlShoulderSetAim,src/game/cam_ctrl.cpp,0x1,002F24C1,002F2E21,Reset AnalogRX_8 and fMousePosX when aiming begins
+CameraTweaks.cpp,351,CamCtrlShoulderSetAim,src/game/cam_ctrl.cpp,0x6,002F24C6,002F2E26,Reset AnalogRX_8 and fMousePosX when aiming begins
+CameraTweaks.cpp,369,PadRead,src/game/pad.cpp,0x17EE,00566BBE,00567F4E,"Maybe useful for controllers(?), but it is getting in our way for KB/M."
+CameraTweaks.cpp,369,PadRead,src/game/pad.cpp,0x17F4,00566BC4,00567F54,"Maybe useful for controllers(?), but it is getting in our way for KB/M."
+CameraTweaks.cpp,385,PadRead,src/game/pad.cpp,0x17FA,00566BCA,00567F5A,"Maybe useful for controllers(?), but it is getting in our way for KB/M."
+CameraTweaks.cpp,399,PadRead,src/game/pad.cpp,0x1AB5,00566E85,00568215,Same deal as before.
+CameraTweaks.cpp,399,PadRead,src/game/pad.cpp,0x1ABB,00566E8B,0056821B,Same deal as before.
+CameraTweaks.cpp,421,PlWepLockCtrl,src/game/pl_wep.cpp,0x621,00287831,00287AB1,This is just easier.
+CameraTweaks.cpp,421,PlWepLockCtrl,src/game/pl_wep.cpp,0x627,00287837,00287AB7,This is just easier.
+CameraTweaks.cpp,425,PlSetLockPitch,src/game/pl_wep.cpp,0xC7,00285AC7,00285D47,"Clamp in PlSetLockPitch as well, just to be safe"
+CameraTweaks.cpp,425,PlSetLockPitch,src/game/pl_wep.cpp,0xCD,00285ACD,00285D4D,"Clamp in PlSetLockPitch as well, just to be safe"
+CameraTweaks.cpp,449,CameraQuasiFPS::calcDepressionRatio,src/game/cam_qfps.cpp,0x11D,0019ABCD,0019ACAD,Customize the camera Y clamping code
+CameraTweaks.cpp,449,CameraQuasiFPS::calcDepressionRatio,src/game/cam_qfps.cpp,0x143,0019ABF3,0019ACD3,Customize the camera Y clamping code
+CameraTweaks.cpp,472,wep02_r3_ready00,src/wep01/pl_handgun.cpp,0xC5,004FACF5,004FBF65,wep02_r3_ready00 -> Handguns
+CameraTweaks.cpp,472,wep02_r3_ready00,src/wep01/pl_handgun.cpp,0xCC,004FACFC,004FBF6C,wep02_r3_ready00 -> Handguns
+CameraTweaks.cpp,476,wep07_r3_ready00,src/wep07/pl_shotgun.cpp,0x10B,00522B8B,00523DFB,wep07_r3_ready00 -> Shotguns
+CameraTweaks.cpp,476,wep07_r3_ready00,src/wep07/pl_shotgun.cpp,0x111,00522B91,00523E01,wep07_r3_ready00 -> Shotguns
+CameraTweaks.cpp,480,wep11_r3_ready00,src/wep11/pl_machine.cpp,0x123,0051DDF3,0051F063,wep11_r3_ready00 -> Machine guns
+CameraTweaks.cpp,480,wep11_r3_ready00,src/wep11/pl_machine.cpp,0x129,0051DDF9,0051F069,wep11_r3_ready00 -> Machine guns
+CameraTweaks.cpp,494,wep14_r3_ready00,src/wep14/wep14.cpp,0x1CB,00519DEB,0051B05B,This one is a bit different. We just need to not let the function set wepPitch to 0.
+CameraTweaks.cpp,494,wep14_r3_ready00,src/wep14/wep14.cpp,0x1D1,00519DF1,0051B061,This one is a bit different. We just need to not let the function set wepPitch to 0.
+CameraTweaks.cpp,498,wep51_r3_ready00,src/wep51/wep51.cpp,0x49,00503999,00504C09,wep51_r3_ready00 -> PRL 412
+CameraTweaks.cpp,498,wep51_r3_ready00,src/wep51/wep51.cpp,0x50,005039A0,00504C10,wep51_r3_ready00 -> PRL 412
+CameraTweaks.cpp,501,wep51_r3_ready00,src/wep51/wep51.cpp,0xE4,00503A34,00504CA4,wep51_r3_ready00 -> PRL 412
+CameraTweaks.cpp,501,wep51_r3_ready00,src/wep51/wep51.cpp,0xEB,00503A3B,00504CAB,wep51_r3_ready00 -> PRL 412
+CameraTweaks.cpp,513,wep51_r3_ready00,src/wep51/wep51.cpp,0x1D1,00503B21,00504D91,wep51_r3_ready00 -> PRL 412
+CameraTweaks.cpp,513,wep51_r3_ready00,src/wep51/wep51.cpp,0x1D8,00503B28,00504D98,wep51_r3_ready00 -> PRL 412
+CameraTweaks.cpp,517,wep28_r3_ready00,src/wep28/pl_bow.cpp,0xC7,00510717,00511987,wep28_r3_ready00 -> Krauser's bow
+CameraTweaks.cpp,517,wep28_r3_ready00,src/wep28/pl_bow.cpp,0xCD,0051071D,0051198D,wep28_r3_ready00 -> Krauser's bow
+CameraTweaks.cpp,532,wep50_r3_ready00,src/wep50/wep50.cpp,0xB6,00504D96,00506006,"is necessary to avoid a small glitch in the animation. Adding the flag causes even more glitches in the animation, sadly."
+CameraTweaks.cpp,532,wep50_r3_ready00,src/wep50/wep50.cpp,0xBD,00504D9D,0050600D,"is necessary to avoid a small glitch in the animation. Adding the flag causes even more glitches in the animation, sadly."
+CameraTweaks.cpp,551,wep50_r3_ready10,src/wep50/wep50.cpp,0x90,00504FD0,00506240,"As a workaround to the bowgun issue above, we just skip the bowgun's initial animation."
+CameraTweaks.cpp,551,wep50_r3_ready10,src/wep50/wep50.cpp,0x9C,00504FDC,0050624C,"As a workaround to the bowgun issue above, we just skip the bowgun's initial animation."
+CameraTweaks.cpp,563,wep19_r3_ready00,src/wep19/pl_grenade.cpp,0xF7,00513547,005147B7,Stop it from reseting the Y pos.
+CameraTweaks.cpp,563,wep19_r3_ready00,src/wep19/pl_grenade.cpp,0xFD,0051354D,005147BD,Stop it from reseting the Y pos.
+CameraTweaks.cpp,568,knife_r3_set40,src/game/pl_knife.cpp,0xF,003513EF,0035231F,"The knife doesn't have the alternate Wii path, so we do someting similar to Ada's bowgun workaround from earlier."
+CameraTweaks.cpp,569,knife_r3_set40,src/game/pl_knife.cpp,0x14,003513F4,00352324,"The knife doesn't have the alternate Wii path, so we do someting similar to Ada's bowgun workaround from earlier."
+CameraTweaks.cpp,589,knife_r3_ready00,src/game/pl_knife.cpp,0x8E,00351BBE,00352AEE,Implement quickturning with the knife. Not sure why this isn't a vanilla feature.
+CameraTweaks.cpp,589,knife_r3_ready00,src/game/pl_knife.cpp,0x94,00351BC4,00352AF4,Implement quickturning with the knife. Not sure why this isn't a vanilla feature.
+CameraTweaks.cpp,604,knife_r3_down00,src/game/pl_knife.cpp,0x48,00352228,00353158,Hook knife_r3_down00 to make m_Work0_428 0 instead of 1. Keeps the camera/aim position from being reset in certain situations.
+CameraTweaks.cpp,604,knife_r3_down00,src/game/pl_knife.cpp,0x52,00352232,00353162,Hook knife_r3_down00 to make m_Work0_428 0 instead of 1. Keeps the camera/aim position from being reset in certain situations.
+CameraTweaks.cpp,617,PadRead,src/game/pad.cpp,0x1769,00566B39,00567EC9,Keep the knife from writing 0 to Stick*Float when the animation ends
+CameraTweaks.cpp,617,PadRead,src/game/pad.cpp,0x176F,00566B3F,00567ECF,Keep the knife from writing 0 to Stick*Float when the animation ends
+CameraTweaks.cpp,629,PadRead,src/game/pad.cpp,0x1775,00566B45,00567ED5,Keep the knife from writing 0 to Stick*Float when the animation ends
+CameraTweaks.cpp,629,PadRead,src/game/pad.cpp,0x177B,00566B4B,00567EDB,Keep the knife from writing 0 to Stick*Float when the animation ends
+CommandLine.cpp,384,DVDConvertPathToEntrynum,src/Hap/Hap.cpp,0xA6,00558DB6,0055A026,Or reimplement DVDConvertPathToEntrynum entirely?
+CommandLine.cpp,386,DVDConvertPathToEntrynum,src/Hap/Hap.cpp,0xFE,00558E0E,0055A07E,Or reimplement DVDConvertPathToEntrynum entirely?
+CommandLine.cpp,433,LoadRoomSoundFile,src/Hap/nySnd/SndXact.cpp,0x1F4,005752D4,00576674,"We can patch the size to fix it, but that again limits us to path size ~256..."
+CommandLine.cpp,466,Title_task,src/game/title.cpp,0x48,002E02B8,002E0C18,Hook titleMain so we can areaJump once title screen starts running it
+CommandLine.cpp,475,cCard::MainLoop,src/Hap/HapCard.cpp,0x12C,00561F9C,0056332C,cCard::dataSelect hook so we can make it load directly into the save
+ConsoleWnd.cpp,321,WinMain,src/game/main.cpp,0xCEF,0025442F,0025459F,"May be useful for modders, or just interesting for people like me."
+ConsoleWnd.cpp,324,SndFileToLoad,src/Hap/nySnd/SndXact.cpp,0xAD,00575F2D,0057730D,"May be useful for modders, or just interesting for people like me."
+ConsoleWnd.cpp,327,cBlock::roomInit,src/game/block.cpp,0x61,001963E1,001964C1,"May be useful for modders, or just interesting for people like me."
+ConsoleWnd.cpp,330,EventMgr::DelEvd,src/game/event.cpp,0x35,00221795,002218C5,"May be useful for modders, or just interesting for people like me."
+ControllerTweaks.cpp,26,PlWepLockCtrl,src/game/pl_wep.cpp,0x28A,0028749A,0028771A,Aiming speed
+ControllerTweaks.cpp,38,PlWepLockCtrl,src/game/pl_wep.cpp,0x288,00287498,00287718,Aiming speed
+ControllerTweaks.cpp,38,PlWepLockCtrl,src/game/pl_wep.cpp,0x28E,0028749E,0028771E,Aiming speed
+ControllerTweaks.cpp,41,PlWepLockCtrl,src/game/pl_wep.cpp,0x211,00287421,002876A1,Aiming speed
+ControllerTweaks.cpp,41,PlWepLockCtrl,src/game/pl_wep.cpp,0x217,00287427,002876A7,Aiming speed
+ControllerTweaks.cpp,54,PadRead,src/game/pad.cpp,0xAD6,00565EA6,00567236,No idea why this even exists since PadXinputRead also has deadzones for both sticks already. Oh well.
+ControllerTweaks.cpp,57,PadRead,src/game/pad.cpp,0xAFB,00565ECB,0056725B,No idea why this even exists since PadXinputRead also has deadzones for both sticks already. Oh well.
+ControllerTweaks.cpp,62,PadXInputRead,src/game/pad.cpp,0x1E4,00565274,00566604,Get deadzone pointers from PadXinputRead
+ControllerTweaks.cpp,65,PadXInputRead,src/game/pad.cpp,0x1F9,00565289,00566619,Get deadzone pointers from PadXinputRead
+ControllerTweaks.cpp,80,PadXInputRead,src/game/pad.cpp,0x1C8,00565258,005665E8,Capture the pre-deadzone values of the joystick inputs
+ControllerTweaks.cpp,80,PadXInputRead,src/game/pad.cpp,0x1CF,0056525F,005665EF,Capture the pre-deadzone values of the joystick inputs
+ControllerTweaks.cpp,85,cQloc::a_964490,src/Hap/cQloc.cpp,0xEF,005625EF,0056397F,(Are these the origins of the AnalogR*_ and AnalogL*_ values?)
+ControllerTweaks.cpp,110,PadXInputRead,src/game/pad.cpp,0x10E,0056519E,0056652E,Write new deadzone value right before they're loaded.
+ControllerTweaks.cpp,110,PadXInputRead,src/game/pad.cpp,0x114,005651A4,00566534,Write new deadzone value right before they're loaded.
+ControllerTweaks.cpp,136,cQloc::a_964490,src/Hap/cQloc.cpp,0xED,005625ED,0056397D,"We add a bit of tolerance here to, hopefully, get rid of any false positives."
+ControllerTweaks.cpp,136,cQloc::a_964490,src/Hap/cQloc.cpp,0x13F,0056263F,005639CF,"We add a bit of tolerance here to, hopefully, get rid of any false positives."
+ControllerTweaks.cpp,175,pl_R1_Walk,src/game/player.cpp,0x1E1,003619D1,00362911,pl_R1_Walk
+ControllerTweaks.cpp,175,pl_R1_Walk,src/game/player.cpp,0x233,00361A23,00362963,pl_R1_Walk
+ControllerTweaks.cpp,207,pl_R1_Run,src/game/player.cpp,0x2EA,00361F1A,00362E5A,pl_R1_Run
+ControllerTweaks.cpp,207,pl_R1_Run,src/game/player.cpp,0x33D,00361F6D,00362EAD,pl_R1_Run
+ControllerTweaks.cpp,237,pl_R1_Back,src/game/player.cpp,0xA8,00361B88,00362AC8,FrameRateFixes: Fix character backwards turning speed
+ControllerTweaks.cpp,237,pl_R1_Back,src/game/player.cpp,0xE6,00361BC6,00362B06,FrameRateFixes: Fix character backwards turning speed
+ControllerTweaks.cpp,241,pl_R1_KlauserAttack,src/pl0a/pl_klauser.cpp,0x16A,004FE31A,004FF58A,pl_R1_KlauserAttack
+ControllerTweaks.cpp,241,pl_R1_KlauserAttack,src/pl0a/pl_klauser.cpp,0x1B2,004FE362,004FF5D2,pl_R1_KlauserAttack
+ControllerTweaks.cpp,258,joyFireOn,src/game/pl_sub.cpp,0x83,00280AA3,00280D23,We just need to update joyFireOn's existing check for type II controls to check for type III controls as well
+ControllerTweaks.cpp,258,joyFireOn,src/game/pl_sub.cpp,0x8C,00280AAC,00280D2C,We just need to update joyFireOn's existing check for type II controls to check for type III controls as well
+D3D9hook.cpp,21,GXInit_Impl,src/Hap/gx.cpp,0x14D,005497FD,0054AA6D,
+DebugDisplay.cpp,324,blkPolySphereCkCore,src/game/atari.cpp,0xC9,00190369,00190449,blkPolySphereCkCore: reimplement call to cSat::disp when polygon is collided with
+DebugDisplay.cpp,324,blkPolySphereCkCore,src/game/atari.cpp,0xD0,00190370,00190450,blkPolySphereCkCore: reimplement call to cSat::disp when polygon is collided with
+DebugDisplay.cpp,332,gameMainLoop,src/game/game.cpp,0x2DB,0023DB8B,0023DCBB,dbg version includes some extra code after SubScreenCall that we need to change pattern for...
+DisplayModeFix.cpp,152,OptionScreen::init,src/game/option.cpp,0x2EB,0034228B,003431BB,"Using EnumDisplaySettings is what DXVK does as well, so this should hopefully be fine."
+DisplayModeFix.cpp,157,D3D_FillDisplayModeVector,src/Hap/gx.cpp,0xEF,005516FF,0055296F,"Use the game's own std::vector<D3D_DisplayMode>::push_back function to push values to its display vector, othewise issue can happen."
+DisplayModeFix.cpp,171,D3D_GetDisplayModeForWidthHeight,src/Hap/gx.cpp,0x6C,005373DC,0053864C,"This function was originally only capable of returning 60 Hz resolutions, which is quite an oversight on QLOC's part."
+DisplayModeFix.cpp,171,D3D_GetDisplayModeForWidthHeight,src/Hap/gx.cpp,0x72,005373E2,00538652,"This function was originally only capable of returning 60 Hz resolutions, which is quite an oversight on QLOC's part."
+DisplayModeFix.cpp,263,GXInit_Impl,src/Hap/gx.cpp,0x10F,005497BF,0054AA2F,use on startup based on what is stored in it's config.ini.
+DisplayModeFix.cpp,263,GXInit_Impl,src/Hap/gx.cpp,0x115,005497C5,0054AA35,use on startup based on what is stored in it's config.ini.
+DisplayModeFix.cpp,276,D3D_SetupPresentationGlobals,src/Hap/gx.cpp,0x58,00538508,00539778,Hook D3D_SetupPresentationGlobals
+DisplayModeFix.cpp,276,D3D_SetupPresentationGlobals,src/Hap/gx.cpp,0x5E,0053850E,0053977E,Hook D3D_SetupPresentationGlobals
+DisplayModeFix.cpp,291,OptionScreen::init,src/game/option.cpp,0x4A5,00342445,00343375,Hook OptionScreen::init to also take g_D3D_RefreshRate into consideration when initiating g_GfxSettings_ResolutionIdx
+DisplayModeFix.cpp,291,OptionScreen::init,src/game/option.cpp,0x4AB,0034244B,0034337B,Hook OptionScreen::init to also take g_D3D_RefreshRate into consideration when initiating g_GfxSettings_ResolutionIdx
+DisplayModeFix.cpp,295,graphics_menu,src/game/option.cpp,0x1AB,003432AB,003441DB,Hook sprinf_1 call inside graphics_menu so we can also display the refresh rate next to the resolution
+DisplayModeFix.cpp,310,graphics_menu,src/game/option.cpp,0x19A,0034329A,003441CA,Hook just before the previous sprinf_1 call to store the refresh rate of the currently shown/selected resolution
+DisplayModeFix.cpp,310,graphics_menu,src/game/option.cpp,0x19F,0034329F,003441CF,Hook just before the previous sprinf_1 call to store the refresh rate of the currently shown/selected resolution
+DisplayModeFix.cpp,322,undecompiled_54ACD0,src/Hap/gx.cpp,0x91,00548EF1,0054A161,Hook ConfigWriteINI to make sure the current resolution is being saved correctly
+DisplayModeFix.cpp,322,undecompiled_54ACD0,src/Hap/gx.cpp,0x99,00548EF9,0054A169,Hook ConfigWriteINI to make sure the current resolution is being saved correctly
+DisplayTweaks.cpp,211,GXInit_Impl,src/Hap/gx.cpp,0x395,00549A45,0054ACB5,Clear D3DCREATE_MULTITHREADED flag from D3D CreateDevice call for slight FPS improvement
+DisplayTweaks.cpp,218,GX_RenderThread,src/Hap/gx_queue.cpp,0x257,005535E7,00554857,Restore these so that flag removal above can be made more stable
+DisplayTweaks.cpp,222,GX_RenderThread,src/Hap/gx_queue.cpp,0x394,00553724,00554994,Restore these so that flag removal above can be made more stable
+DisplayTweaks.cpp,231,D3D_createTextureFromMemory_57EC70,src/game/snd/snd_sub3.cpp,0x4D,0057E0BD,0057F49D,"maybe UnlockMutex should be after it's finished with that ptr, would be harder to patch in tho...)"
+DisplayTweaks.cpp,236,Sound_System_580100,src/game/snd/snd_sub3.cpp,0x134,0057E254,0057F634,"maybe UnlockMutex should be after it's finished with that ptr, would be harder to patch in tho...)"
+DisplayTweaks.cpp,237,LoadTextureFromFile,src/game/snd/snd_sub3.cpp,0x149,0057F039,00580449,"maybe UnlockMutex should be after it's finished with that ptr, would be harder to patch in tho...)"
+DisplayTweaks.cpp,243,D3DTextureLoadFromMemory_mb,src/Hap/Ranking/cQlocLeaderboards.cpp,0x99,005E45F9,005E5A19,"maybe UnlockMutex should be after it's finished with that ptr, would be harder to patch in tho...)"
+DisplayTweaks.cpp,248,D3D_InitEvents,src/Hap/gx_queue.cpp,0xC2,00553922,00554B92,"this would cause game crash on startup, and skipping it caused game crash on exit - nopping it instead seems to fix both"
+DisplayTweaks.cpp,262,WinMain,src/game/main.cpp,0x513,00253C53,00253DC3,nop beginning of framelimiter code (sets up thread affinity to core 0)
+DisplayTweaks.cpp,264,WinMain,src/game/main.cpp,0x529,00253C69,00253DD9,nop beginning of framelimiter code (sets up thread affinity to core 0)
+DisplayTweaks.cpp,268,WinMain,src/game/main.cpp,0x56E,00253CAE,00253E1E,nop beginning of framelimiter code (sets up thread affinity to core 0)
+DisplayTweaks.cpp,270,WinMain,src/game/main.cpp,0x65A,00253D9A,00253F0A,nop beginning of framelimiter code (sets up thread affinity to core 0)
+DisplayTweaks.cpp,306,CameraQuasiFPS::calcOffset,src/game/cam_qfps.cpp,0x41F,0019B9AF,0019BA8F,Hook function that loads the FOV
+DisplayTweaks.cpp,306,CameraQuasiFPS::calcOffset,src/game/cam_qfps.cpp,0x425,0019B9B5,0019BA95,Hook function that loads the FOV
+DisplayTweaks.cpp,326,undecompiled_54ACD0,src/Hap/gx.cpp,0xAD,00548F0D,0054A17D,See D3D9Hook.cpp -> hook_Direct3D9::CreateDevice and hook_Direct3D9::Reset
+DisplayTweaks.cpp,326,undecompiled_54ACD0,src/Hap/gx.cpp,0xB6,00548F16,0054A186,See D3D9Hook.cpp -> hook_Direct3D9::CreateDevice and hook_Direct3D9::Reset
+DisplayTweaks.cpp,335,ItemExamine::Ot::gxDraw,src/game/examine.cpp,0x1D,002298DD,00229A0D,removing a call to GXCopyTex inside ItemExamine::gxDraw
+DisplayTweaks.cpp,336,ItemExamine::Ot::gxDraw,src/game/examine.cpp,0x22,002298E2,00229A12,removing a call to GXCopyTex inside ItemExamine::gxDraw
+DisplayTweaks.cpp,347,drawPoint,src/game/objWep.cpp,0x15D,0033C0BD,0033CFAD,Override laser sight colors
+DisplayTweaks.cpp,348,drawPoint,src/game/objWep.cpp,0x16C,0033C0CC,0033CFBC,Override laser sight colors
+DisplayTweaks.cpp,349,drawPoint,src/game/objWep.cpp,0x17B,0033C0DB,0033CFCB,Override laser sight colors
+DisplayTweaks.cpp,350,drawPoint,src/game/objWep.cpp,0x18A,0033C0EA,0033CFDA,Override laser sight colors
+DisplayTweaks.cpp,396,cObjWep::drawLaserSight,src/game/objWep.cpp,0x259,0033D1C9,0033E0B9,Forcing 220 makes it look okay-ish.
+DisplayTweaks.cpp,396,cObjWep::drawLaserSight,src/game/objWep.cpp,0x25E,0033D1CE,0033E0BE,Forcing 220 makes it look okay-ish.
+DisplayTweaks.cpp,399,cObjWep::drawLaserSight,src/game/objWep.cpp,0x3A1,0033D311,0033E201,Forcing 220 makes it look okay-ish.
+DisplayTweaks.cpp,399,cObjWep::drawLaserSight,src/game/objWep.cpp,0x3A6,0033D316,0033E206,Forcing 220 makes it look okay-ish.
+DisplayTweaks.cpp,405,Filter03Render,src/game/filter03.cpp,0x59,00231E39,00231F69,"Disable Filter03 for now, as we have yet to find a way to actually fix it"
+DisplayTweaks.cpp,413,Filter03Render,src/game/filter03.cpp,0x5E,00231E3E,00231F6E,"Disable Filter03 for now, as we have yet to find a way to actually fix it"
+DisplayTweaks.cpp,421,DrawColorModification,src/Hap/gx.cpp,0xE4,00548934,00549BA4,Fix a problem related to a vertex buffer that caused the image to be slightly blurred
+DisplayTweaks.cpp,437,_GXDrawScreenQuad,src/Hap/gx.cpp,0x5,005353D5,00536645,First buffer
+DisplayTweaks.cpp,438,_GXDrawScreenQuad,src/Hap/gx.cpp,0x3,005353D3,00536643,First buffer
+DisplayTweaks.cpp,438,_GXDrawScreenQuad,src/Hap/gx.cpp,0x9,005353D9,00536649,First buffer
+DisplayTweaks.cpp,442,GX_drawBloomPass_547CC0,src/Hap/gx.cpp,0x360,00547420,00548690,Second buffer
+DisplayTweaks.cpp,442,GX_drawBloomPass_547CC0,src/Hap/gx.cpp,0x366,00547426,00548696,Second buffer
+DisplayTweaks.cpp,451,Esp04_Trans,src/game/esp04.cpp,0x6,001E9176,001E92A6,Disable film grain (Esp04)
+DisplayTweaks.cpp,452,Esp04_Trans,src/game/esp04.cpp,0x0,001E9170,001E92A0,Disable film grain (Esp04)
+DisplayTweaks.cpp,473,Espgen45_Move00,src/game/espgen45.cpp,0x65E,00210BAE,00210CDE,Improve Water
+DisplayTweaks.cpp,473,Espgen45_Move00,src/game/espgen45.cpp,0x664,00210BB4,00210CE4,Improve Water
+FilterXXFixes.cpp,452,Esp08_TransShimmer,src/game/esp08.cpp,0x58D,001EB30D,001EB43D,GC blur fix
+FilterXXFixes.cpp,456,Esp0f_Trans,src/game/esp0f.cpp,0x5B6,001F3C06,001F3D36,GC blur fix
+FilterXXFixes.cpp,460,Filter01Render,src/game/filter01.cpp,0x186,0022E1D6,0022E306,GC blur fix
+FilterXXFixes.cpp,463,Filter01Render,src/game/filter01.cpp,0x4B1,0022E501,0022E631,GC blur fix
+FilterXXFixes.cpp,466,Filter01Render,src/game/filter01.cpp,0x4B7,0022E507,0022E637,GC blur fix
+FilterXXFixes.cpp,470,Filter0aDrawBuffer,src/game/filter0a.cpp,0x124,00237564,00237694,GC blur fix
+FilterXXFixes.cpp,473,Filter0aDrawBuffer,src/game/filter0a.cpp,0x25A,0023769A,002377CA,GC blur fix
+FilterXXFixes.cpp,476,Filter0aDrawBuffer,src/game/filter0a.cpp,0x2D2,00237712,00237842,GC blur fix
+FilterXXFixes.cpp,479,Filter0aDrawBuffer,src/game/filter0a.cpp,0x280,002376C0,002377F0,GC blur fix
+FilterXXFixes.cpp,482,filter0a_mask_tex,src/game/filter0a.cpp,0x40,00236AF0,00236C20,GC blur fix
+FilterXXFixes.cpp,494,Filter01Render,src/game/filter01.cpp,0x826,0022E876,0022E9A6,"Hook Filter01Render, first block (loop that's ran 4 times + 0.25 pass)"
+FilterXXFixes.cpp,497,Filter01Render,src/game/filter01.cpp,0x82A,0022E87A,0022E9AA,"Hook Filter01Render, first block (loop that's ran 4 times + 0.25 pass)"
+FilterXXFixes.cpp,498,Filter01Render,src/game/filter01.cpp,0x82B,0022E87B,0022E9AB,"Hook Filter01Render, first block (loop that's ran 4 times + 0.25 pass)"
+FilterXXFixes.cpp,499,Filter01Render,src/game/filter01.cpp,0x830,0022E880,0022E9B0,"Hook Filter01Render, first block (loop that's ran 4 times + 0.25 pass)"
+FilterXXFixes.cpp,500,Filter01Render,src/game/filter01.cpp,0x831,0022E881,0022E9B1,"Hook Filter01Render, first block (loop that's ran 4 times + 0.25 pass)"
+FilterXXFixes.cpp,505,Filter01Render,src/game/filter01.cpp,0x4FC,0022E54C,0022E67C,Hook Filter01Render second block (loop ran N times depending on AlphaLevel)
+FilterXXFixes.cpp,506,Filter01Render,src/game/filter01.cpp,0x4FD,0022E54D,0022E67D,Hook Filter01Render second block (loop ran N times depending on AlphaLevel)
+FilterXXFixes.cpp,507,Filter01Render,src/game/filter01.cpp,0x502,0022E552,0022E682,Hook Filter01Render second block (loop ran N times depending on AlphaLevel)
+FilterXXFixes.cpp,508,Filter01Render,src/game/filter01.cpp,0x503,0022E553,0022E683,Hook Filter01Render second block (loop ran N times depending on AlphaLevel)
+FilterXXFixes.cpp,517,Filter0aGXDraw,src/game/filter0a.cpp,0x28D,0023709D,002371CD,Short-circuit Filter0aGXDraw to skip over the GXPosition etc things that we reimplement ourselves
+FrameRateFixes.cpp,94,emItem_R1_Drop,src/game/emitem.cpp,0x8C,001CDB1C,001CDC4C,Treasure (emItem_R1_Drop) (Items from bird nests are handled by another function that already has deltaTime_70 applied to it)
+FrameRateFixes.cpp,94,emItem_R1_Drop,src/game/emitem.cpp,0x92,001CDB22,001CDC52,Treasure (emItem_R1_Drop) (Items from bird nests are handled by another function that already has deltaTime_70 applied to it)
+FrameRateFixes.cpp,128,cObj12::fallMove,src/game/obj12.cpp,0x325,0026E445,0026E6C5,Ajust the speed of the Y axis
+FrameRateFixes.cpp,128,cObj12::fallMove,src/game/obj12.cpp,0x32B,0026E44B,0026E6CB,Ajust the speed of the Y axis
+FrameRateFixes.cpp,163,cObj12::setFall,src/game/obj12.cpp,0x10C,0026DF9C,0026E21C,Last
+FrameRateFixes.cpp,163,cObj12::setFall,src/game/obj12.cpp,0x112,0026DFA2,0026E222,Last
+FrameRateFixes.cpp,302,r20d_openShelf_main,src/st2/r20d.cpp,0x9E,00489CBE,0048AF2E,r20d_openShelf_main
+FrameRateFixes.cpp,302,r20d_openShelf_main,src/st2/r20d.cpp,0xA4,00489CC4,0048AF34,r20d_openShelf_main
+FrameRateFixes.cpp,320,r20d_openShelf_main,src/st2/r20d.cpp,0xB6,00489CD6,0048AF46,r20d_openShelf_main
+FrameRateFixes.cpp,320,r20d_openShelf_main,src/st2/r20d.cpp,0xBC,00489CDC,0048AF4C,r20d_openShelf_main
+FrameRateFixes.cpp,347,r20d_openShelf_main,src/st2/r20d.cpp,0xC2,00489CE2,0048AF52,r20d_openShelf_main
+FrameRateFixes.cpp,347,r20d_openShelf_main,src/st2/r20d.cpp,0xC7,00489CE7,0048AF57,r20d_openShelf_main
+FrameRateFixes.cpp,367,r20e_openShelf_main,src/st2/r20e.cpp,0xA6,00490296,00491506,r20e_openShelf_main
+FrameRateFixes.cpp,367,r20e_openShelf_main,src/st2/r20e.cpp,0xAC,0049029C,0049150C,r20e_openShelf_main
+FrameRateFixes.cpp,394,r20e_openShelf_main,src/st2/r20e.cpp,0xCE,004902BE,0049152E,r20e_openShelf_main
+FrameRateFixes.cpp,394,r20e_openShelf_main,src/st2/r20e.cpp,0xD3,004902C3,00491533,r20e_openShelf_main
+FrameRateFixes.cpp,466,r202_openBox_main,src/st2/r202.cpp,0xA4,004984D4,00499744,"r202_openBox_main, r20e_openBox_main"
+FrameRateFixes.cpp,466,r202_openBox_main,src/st2/r202.cpp,0xAA,004984DA,0049974A,"r202_openBox_main, r20e_openBox_main"
+FrameRateFixes.cpp,469,r20e_openBox_main,src/st2/r20e.cpp,0x9C,004900FC,0049136C,"r202_openBox_main, r20e_openBox_main"
+FrameRateFixes.cpp,469,r20e_openBox_main,src/st2/r20e.cpp,0xA2,00490102,00491372,"r202_openBox_main, r20e_openBox_main"
+FrameRateFixes.cpp,578,r20d_openDrawer_main,src/st2/r20d.cpp,0xEC,00489E5C,0048B0CC,r20d_openDrawer_main
+FrameRateFixes.cpp,578,r20d_openDrawer_main,src/st2/r20d.cpp,0xF2,00489E62,0048B0D2,r20d_openDrawer_main
+FrameRateFixes.cpp,606,r20d_openDrawer_main,src/st2/r20d.cpp,0x14B,00489EBB,0048B12B,r20d_openDrawer_main
+FrameRateFixes.cpp,606,r20d_openDrawer_main,src/st2/r20d.cpp,0x150,00489EC0,0048B130,r20d_openDrawer_main
+FrameRateFixes.cpp,626,r104_openShelf_main,src/st1/r104.cpp,0x74,004C9D44,004CAFB4,r107_openKiln_main
+FrameRateFixes.cpp,626,r104_openShelf_main,src/st1/r104.cpp,0x7A,004C9D4A,004CAFBA,r107_openKiln_main
+FrameRateFixes.cpp,654,r104_openKiln_main,src/st1/r104.cpp,0xFB,004D041B,004D168B,r107_openKiln_main
+FrameRateFixes.cpp,654,r104_openKiln_main,src/st1/r104.cpp,0x100,004D0420,004D1690,r107_openKiln_main
+FrameRateFixes.cpp,749,R50a_Event_Function_49E0,src/st5/r50f.cpp,0x4A,003B2D0A,003B3E2A,sub_7B49E0 (secret compartment in r50f's box)
+FrameRateFixes.cpp,749,R50a_Event_Function_49E0,src/st5/r50f.cpp,0x50,003B2D10,003B3E30,sub_7B49E0 (secret compartment in r50f's box)
+FrameRateFixes.cpp,776,R50a_Event_Function_49E0,src/st5/r50f.cpp,0x58,003B2D18,003B3E38,sub_7B49E0 (secret compartment in r50f's box)
+FrameRateFixes.cpp,776,R50a_Event_Function_49E0,src/st5/r50f.cpp,0x5D,003B2D1D,003B3E3D,sub_7B49E0 (secret compartment in r50f's box)
+FrameRateFixes.cpp,780,r506_movedShelf_mb,src/st5/r506.cpp,0x19,003A9149,003AA269,OpenBoxMain
+FrameRateFixes.cpp,804,r20d_moveWall,src/st2/r20d.cpp,0xA8,0048A408,0048B678,r20d_moveWall
+FrameRateFixes.cpp,804,r20d_moveWall,src/st2/r20d.cpp,0xAE,0048A40E,0048B67E,r20d_moveWall
+FrameRateFixes.cpp,831,r20d_moveWall,src/st2/r20d.cpp,0xD3,0048A433,0048B6A3,r20d_moveWall
+FrameRateFixes.cpp,831,r20d_moveWall,src/st2/r20d.cpp,0xD8,0048A438,0048B6A8,r20d_moveWall
+FrameRateFixes.cpp,851,r20e_moveCrestDoor,src/st2/r20e.cpp,0xD8,0048F338,004905A8,r20e_moveCrestDoor
+FrameRateFixes.cpp,851,r20e_moveCrestDoor,src/st2/r20e.cpp,0xDE,0048F33E,004905AE,r20e_moveCrestDoor
+FrameRateFixes.cpp,878,r20e_moveCrestDoor,src/st2/r20e.cpp,0xE4,0048F344,004905B4,r20e_moveCrestDoor
+FrameRateFixes.cpp,878,r20e_moveCrestDoor,src/st2/r20e.cpp,0xE9,0048F349,004905B9,r20e_moveCrestDoor
+FrameRateFixes.cpp,901,r20e_moveCrestDoor,src/st2/r20e.cpp,0x19E,0048F3FE,0049066E,Set up new timer
+FrameRateFixes.cpp,901,r20e_moveCrestDoor,src/st2/r20e.cpp,0x1A4,0048F404,00490674,Set up new timer
+FrameRateFixes.cpp,904,r20e_moveCrestDoor,src/st2/r20e.cpp,0x1DB,0048F43B,004906AB,Applying deltaTime twice was the only way I managed to make the 240fps speed match the 30fps one. Not sure why.
+FrameRateFixes.cpp,904,r20e_moveCrestDoor,src/st2/r20e.cpp,0x1E1,0048F441,004906B1,Applying deltaTime twice was the only way I managed to make the 240fps speed match the 30fps one. Not sure why.
+FrameRateFixes.cpp,924,r20d_moveArmorStatue,src/st2/r20e.cpp,0x36,0048F546,004907B6,r20e_moveArmorStatue
+FrameRateFixes.cpp,924,r20d_moveArmorStatue,src/st2/r20e.cpp,0x3C,0048F54C,004907BC,r20e_moveArmorStatue
+FrameRateFixes.cpp,952,r20d_moveArmorStatue,src/st2/r20e.cpp,0xEB,0048F5FB,0049086B,r20e_moveArmorStatue
+FrameRateFixes.cpp,952,r20d_moveArmorStatue,src/st2/r20e.cpp,0xF0,0048F600,00490870,r20e_moveArmorStatue
+FrameRateFixes.cpp,973,r21b_DoorOpen,src/st2/r21b.cpp,0x49,00446739,004479A9,r21b_DoorOpen
+FrameRateFixes.cpp,973,r21b_DoorOpen,src/st2/r21b.cpp,0x4F,0044673F,004479AF,r21b_DoorOpen
+FrameRateFixes.cpp,994,r21b_GetDragonBall,src/st2/r21b.cpp,0xC0,004469A0,00447C10,r21b_GetDragonBall
+FrameRateFixes.cpp,994,r21b_GetDragonBall,src/st2/r21b.cpp,0xC6,004469A6,00447C16,r21b_GetDragonBall
+FrameRateFixes.cpp,1012,R31bExecFallRoom,src/st3/r31b.cpp,0xB,0040768B,004088AB,R31bExecFallRoom
+FrameRateFixes.cpp,1012,R31bExecFallRoom,src/st3/r31b.cpp,0x10,00407690,004088B0,R31bExecFallRoom
+FrameRateFixes.cpp,1032,cR31CDoor::close,src/st3/r31c.cpp,0x6B,004118EB,00412B0B,cR31CDoor::close
+FrameRateFixes.cpp,1032,cR31CDoor::close,src/st3/r31c.cpp,0x71,004118F1,00412B11,cR31CDoor::close
+FrameRateFixes.cpp,1052,r327_DoorOpen,src/st3/r327.cpp,0x7B,003F177B,003F291B,r327_DoorOpen
+FrameRateFixes.cpp,1052,r327_DoorOpen,src/st3/r327.cpp,0x81,003F1781,003F2921,r327_DoorOpen
+FrameRateFixes.cpp,1072,r501_openCover_mb,src/st5/r501.cpp,0x74,0039F4C4,003A05E4,r501_openCover_mb
+FrameRateFixes.cpp,1072,r501_openCover_mb,src/st5/r501.cpp,0x7A,0039F4CA,003A05EA,r501_openCover_mb
+FrameRateFixes.cpp,1100,r501_openCover_mb,src/st5/r501.cpp,0xE7,0039F537,003A0657,r501_openCover_mb
+FrameRateFixes.cpp,1100,r501_openCover_mb,src/st5/r501.cpp,0xEC,0039F53C,003A065C,r501_openCover_mb
+FrameRateFixes.cpp,1120,cR50fDoor::open,src/st5/r50f.cpp,0xBD,003B2A4D,003B3B6D,cR50fDoor::open
+FrameRateFixes.cpp,1120,cR50fDoor::open,src/st5/r50f.cpp,0xC3,003B2A53,003B3B73,cR50fDoor::open
+FrameRateFixes.cpp,1140,cR50fDoor::close,src/st5/r50f.cpp,0x55,003B2B15,003B3C35,cR50fDoor::close
+FrameRateFixes.cpp,1140,cR50fDoor::close,src/st5/r50f.cpp,0x5B,003B2B1B,003B3C3B,cR50fDoor::close
+FrameRateFixes.cpp,1170,cR50fDoor::close,src/st5/r50f.cpp,0x85,003B2B45,003B3C65,cR50fDoor::close
+FrameRateFixes.cpp,1170,cR50fDoor::close,src/st5/r50f.cpp,0x8B,003B2B4B,003B3C6B,cR50fDoor::close
+FrameRateFixes.cpp,1192,R50fExecCageMain_mb,src/st5/r50f.cpp,0x37D,003B3D5D,003B4E7D,R50fExecCageMain_mb
+FrameRateFixes.cpp,1192,R50fExecCageMain_mb,src/st5/r50f.cpp,0x383,003B3D63,003B4E83,R50fExecCageMain_mb
+FrameRateFixes.cpp,1193,R50fExecCageMain_mb,src/st5/r50f.cpp,0x3C5,003B3DA5,003B4EC5,R50fExecCageMain_mb
+FrameRateFixes.cpp,1193,R50fExecCageMain_mb,src/st5/r50f.cpp,0x3CB,003B3DAB,003B4ECB,R50fExecCageMain_mb
+FrameRateFixes.cpp,1194,R50fExecCageMain_mb,src/st5/r50f.cpp,0x434,003B3E14,003B4F34,R50fExecCageMain_mb
+FrameRateFixes.cpp,1194,R50fExecCageMain_mb,src/st5/r50f.cpp,0x43A,003B3E1A,003B4F3A,R50fExecCageMain_mb
+FrameRateFixes.cpp,1225,R50fExecCageMain_mb,src/st5/r50f.cpp,0x483,003B3E63,003B4F83,R50fExecCageMain_mb
+FrameRateFixes.cpp,1225,R50fExecCageMain_mb,src/st5/r50f.cpp,0x489,003B3E69,003B4F89,R50fExecCageMain_mb
+FrameRateFixes.cpp,1245,r405_em_set,src/st4/r405.cpp,0x18D,003DF74D,003E08ED,r405_em_set (Door opening)
+FrameRateFixes.cpp,1245,r405_em_set,src/st4/r405.cpp,0x193,003DF753,003E08F3,r405_em_set (Door opening)
+FrameRateFixes.cpp,1272,r405_em_set,src/st4/r405.cpp,0x19B,003DF75B,003E08FB,r405_em_set (Door opening)
+FrameRateFixes.cpp,1272,r405_em_set,src/st4/r405.cpp,0x1A0,003DF760,003E0900,r405_em_set (Door opening)
+FrameRateFixes.cpp,1317,R502_ElevatorAnimation,src/st5/r502.cpp,0x1D4,003A1764,003A2884,sub_7A32B0 (r502's gate)
+FrameRateFixes.cpp,1317,R502_ElevatorAnimation,src/st5/r502.cpp,0x1DA,003A176A,003A288A,sub_7A32B0 (r502's gate)
+FrameRateFixes.cpp,1336,R502_ElevatorAnimation,src/st5/r502.cpp,0x280,003A1810,003A2930,sub_7A32B0 (r502's gate)
+FrameRateFixes.cpp,1336,R502_ElevatorAnimation,src/st5/r502.cpp,0x286,003A1816,003A2936,sub_7A32B0 (r502's gate)
+FrameRateFixes.cpp,1389,r305_ShutterCtrl,src/st3/r305.cpp,0x112,00434A12,00435C32,r305_ShutterCtrl
+FrameRateFixes.cpp,1389,r305_ShutterCtrl,src/st3/r305.cpp,0x117,00434A17,00435C37,r305_ShutterCtrl
+FrameRateFixes.cpp,1409,r305_ShutterCtrl,src/st3/r305.cpp,0x120,00434A20,00435C40,r305_ShutterCtrl
+FrameRateFixes.cpp,1409,r305_ShutterCtrl,src/st3/r305.cpp,0x126,00434A26,00435C46,r305_ShutterCtrl
+FrameRateFixes.cpp,1430,cR305Shutter::open,src/st3/r305.cpp,0xFF,00434FBF,004361DF,cR305Shutter::open
+FrameRateFixes.cpp,1430,cR305Shutter::open,src/st3/r305.cpp,0x105,00434FC5,004361E5,cR305Shutter::open
+FrameRateFixes.cpp,1451,cR305Shutter::close,src/st3/r305.cpp,0x32,004350D2,004362F2,cR305Shutter::close
+FrameRateFixes.cpp,1451,cR305Shutter::close,src/st3/r305.cpp,0x38,004350D8,004362F8,cR305Shutter::close
+FrameRateFixes.cpp,1481,cR305Shutter::close,src/st3/r305.cpp,0x7C,0043511C,0043633C,cR305Shutter::close
+FrameRateFixes.cpp,1481,cR305Shutter::close,src/st3/r305.cpp,0x82,00435122,00436342,cR305Shutter::close
+FrameRateFixes.cpp,1553,R400Main,src/st4/r400.cpp,0x70,003D1DD0,003D2F70,Mercenaries: fix doubling of the village stage's passive difficulty gain in 60fps NTSC mode
+FrameRateFixes.cpp,1553,R400Main,src/st4/r400.cpp,0x79,003D1DD9,003D2F79,Mercenaries: fix doubling of the village stage's passive difficulty gain in 60fps NTSC mode
+FrameRateFixes.cpp,1578,cPlAshley::moveBust,src/game/pl_ashley.cpp,0x156,0034F626,00350556,Seems to make Ashley bust physics speed match between 30 & 60FPS
+FrameRateFixes.cpp,1578,cPlAshley::moveBust,src/game/pl_ashley.cpp,0x15B,0034F62B,0035055B,Seems to make Ashley bust physics speed match between 30 & 60FPS
+FrameRateFixes.cpp,1585,AddOtModelPosRadius,src/game/trans_ot.cpp,0x5B,002ECA3B,002ED39B,allowing game to process/cache whatever data was causing lag spike
+FrameRateFixes.cpp,1590,gameStageInit,src/game/game.cpp,0xCB,0023B8EB,0023BA1B,allowing game to process/cache whatever data was causing lag spike
+FrameRateFixes.cpp,1613,AddOtModelPosRadius,src/game/trans_ot.cpp,0xB0,002ECA90,002ED3F0,allowing game to process/cache whatever data was causing lag spike
+FrameRateFixes.cpp,1613,AddOtModelPosRadius,src/game/trans_ot.cpp,0xB6,002ECA96,002ED3F6,allowing game to process/cache whatever data was causing lag spike
+Game.cpp,905,titleStart,src/game/title.cpp,0x8A,002DE93A,002DF27F,Try to get the version string that the game displays in the titleMenu
+Game.cpp,952,ConfigReadINI,src/Hap/gx.cpp,0x325,00549545,0054A7B5,Pointer to users variableframerate setting value
+Game.cpp,965,ConfigReadINI,src/Hap/gx.cpp,0x2A6,005494C6,0054A736,Get pointer to QLOC's INIConfig
+Game.cpp,965,ConfigReadINI,src/Hap/gx.cpp,0x2AC,005494CC,0054A73C,Get pointer to QLOC's INIConfig
+Game.cpp,969,DrawTexture,src/game/main_sub.cpp,0x40A,0025663A,00256886,LastUsedDevice pointer
+Game.cpp,973,PadRead,src/game/pad.cpp,0xCED,005660BD,0056744D,g_MOUSE_SENS pointer
+Game.cpp,977,PadRead,src/game/pad.cpp,0xCE5,005660B5,00567445,Mouse aiming mode pointer
+Game.cpp,981,cPlayer::keyReload,src/game/pl_class.cpp,0x1,0027BB21,0027BDA1,Pointer to Key_btn_on
+Game.cpp,985,cPlayer::keyReload,src/game/pl_class.cpp,0x18,0027BB38,0027BDB8,Pointer to Key_btn_trg
+Game.cpp,989,CameraScope::move,src/game/cam_extra.cpp,0x4E,00196FEE,001970CE,Pointer to Joy[4] array
+Game.cpp,993,FlagEdit_die,src/game/t_flag.cpp,0x1,002D0671,002D0DD1,Grab pointer to pG (pointer to games Global struct)
+Game.cpp,997,GetWepDmVal,src/game/em_dm_val.cpp,0x91,001B0DF1,001B0F21,pDamage pointer
+Game.cpp,1001,titleInit,src/game/title.cpp,0x6E,002D470E,002D4E6E,pSys pointer
+Game.cpp,1005,CameraScope::move,src/game/cam_extra.cpp,0x3F5,00197395,00197475,pPL pointer
+Game.cpp,1009,em10CsawHitCk,src/em10/em10.cpp,0x24C,0002B64C,0002B71C,pAS pointer
+Game.cpp,1013,snd_work_clear,src/game/snd/snd_main.cpp,0x8,0056B868,0056CBF8,Pointer to Snd_ctrl_work struct
+Game.cpp,1017,cCard::saveFileCheck,src/Hap/HapCard.cpp,0x5D,0055E28D,0055F52D,g_GameSave_BufPtr pointer (not actual name)
+Game.cpp,1021,WinMain,src/game/main.cpp,0xCCA,0025440A,0025457A,GPU/CPU usage values
+Game.cpp,1022,WinMain,src/game/main.cpp,0xCDF,0025441F,0025458F,GPU/CPU usage values
+Game.cpp,1026,cPlayer::actionSelect,src/game/pl_class.cpp,0xF3,0027C493,0027C713,Pointer to KeyOnCheck_0
+Game.cpp,1030,SceEventStart,src/game/sce_com.cpp,0xE4,002C02F4,002C0954,Pointer to KeyStop
+Game.cpp,1034,titleLoop,src/game/title.cpp,0x17,002D5A07,002D6197,IDSystem ptrs
+Game.cpp,1036,ItemExamine::idSet,src/game/examine.cpp,0x24,0022A144,0022A274,IDSystem ptrs
+Game.cpp,1038,SubScreenExec,src/game/sscrn.cpp,0x64B,0036674B,003676E5,IDSystem ptrs
+Game.cpp,1040,MercSysInitRoom,src/game/mercenaries.cpp,0x2D7,00311037,00311AC7,IDSystem ptrs
+Game.cpp,1042,titleLevelInit,src/game/title.cpp,0x48,002D8F18,002D9718,IDSystem ptrs
+Game.cpp,1044,titleLoop,src/game/title.cpp,0x1B,002D5A0B,002D619B,IDSystem ptrs
+Game.cpp,1046,titleSet,src/game/title.cpp,0xC5,002D7E15,002D85DD,IDSystem ptrs
+Game.cpp,1048,titleLevelInit,src/game/title.cpp,0x14,002D8EE4,002D96E4,IDSystem ptrs
+Game.cpp,1050,titleAda,src/game/title.cpp,0x2D1,002DB0A1,002DB8F1,IDSystem ptrs
+Game.cpp,1054,dispFileList,src/Sscrn/ss_file.cpp,0x2B2,00369F72,0036AF72,MessageControl ptrs
+Game.cpp,1055,dispFileList,src/Sscrn/ss_file.cpp,0x2B8,00369F78,0036AF78,MessageControl ptrs
+Game.cpp,1057,r51e_EyeOfAdaResult_maybe,src/st5/r51e.cpp,0x27A,003C94BA,003CA5F8,MessageControl ptrs
+Game.cpp,1061,cEm10::cEm10_dtor,src/em10/em10.cpp,0x27,0004AC07,0004ACC7,pointer to EmMgr (instance of cManager<cEm>)
+Game.cpp,1066,Title_task,src/game/title.cpp,0x38,002E02A8,002E0C08,"(game doesn't store this in a global, so we need to capture it...)"
+Game.cpp,1071,FadeInit,src/game/fade.cpp,0x5,0022B885,0022B9B5,pointer to FadeWork
+Game.cpp,1075,titleExit,src/game/title.cpp,0x4FE,002D684E,002D6FDE,"Mem_free call for TITLE_WORK, so we can set to nullptr once game frees it"
+Game.cpp,1080,ItemExamine::init,src/game/examine.cpp,0x43F,0022AA4F,0022AB7F,LightMgr pointer
+Game.cpp,1084,Filter00CommonInit,src/game/filter00.cpp,0xB,0022C1DB,0022C30B,Filter00Params ptrs
+Game.cpp,1087,Filter00CommonInit,src/game/filter00.cpp,0x16,0022C1E6,0022C316,Filter00Params ptrs
+Game.cpp,1092,cLightMgr::setEnv,src/game/light.cpp,0x0,0024E2C0,0024E3F0,cLightMgr::setEnv ptr
+Game.cpp,1096,em10HeadLockCk,src/em10/em10.cpp,0xF0,0002F1E0,0002F2B0,ItemMgr
+Game.cpp,1098,BulletInfo::move,src/game/cockpit.cpp,0xE7,001A3977,001A3A57,ItemMgr
+Game.cpp,1100,cItemMgr::erase,src/game/item.cpp,0x5C,0030719C,00307BBC,ItemMgr
+Game.cpp,1102,PutInCase,src/game/puzzle.cpp,0x30F,0028B95F,0028BBDF,ItemMgr
+Game.cpp,1104,cItemMgr::combine,src/game/item.cpp,0x138,003074B8,00307ED8,ItemMgr
+Game.cpp,1106,R21aDoorCheck,src/st2/r21a.cpp,0x27,00444197,00445407,ItemMgr
+Game.cpp,1108,GetBulletPoint,src/game/em_sub.cpp,0xA,001B622A,001B635A,ItemMgr
+Game.cpp,1112,CameraMove,src/game/camera.cpp,0xC2,0019E7F2,0019E8D2,EvtMgr
+Game.cpp,1113,CameraMove,src/game/camera.cpp,0xC6,0019E7F6,0019E8D6,EvtMgr
+Game.cpp,1117,pzzlCursorDisp,src/Sscrn/ss_pzzl.cpp,0x21B,00389ADB,0038AB9B,g_p_Item_piece ptr (not actual name)
+Game.cpp,1121,ScenarioMove,src/game/sce_sys.cpp,0x8D,002C408D,002C473D,"Hook call to cSceSys::scheduler, so we can run code inside the main thread before other things update"
+Game.cpp,1127,SubScreenExit,src/game/sscrn.cpp,0x3A,003678EA,003688AA,WeaponChange funcptr
+Game.cpp,1131,titleStart,src/game/title.cpp,0x763,002DF013,002DF966,Card related funcptrs
+Game.cpp,1133,SceChapterEnd,src/game/sce_com.cpp,0x5B3,002C1F73,002C25D3,Card related funcptrs
+Game.cpp,1135,titleAda,src/game/title.cpp,0x5D8,002DB3A8,002DBBF8,Card related funcptrs
+Game.cpp,1139,pzlPlayer::movePiece,src/game/puzzle.cpp,0x3CB,0028A7CB,0028AA4B,pzlPiece_rotate funcptr
+Game.cpp,1143,plem10_ClawCriHit,src/em10/em10.cpp,0xDA,0002868A,0002875A,SndCall funcptr
+Game.cpp,1147,AdaMissionStart::move,src/game/AdaMissionStart.cpp,0xB2,00303CC2,003046E2,SndStrReq_0 funcptr
+Game.cpp,1151,em2bQuakeSet,src/em2b/em2b.cpp,0xA9,000ACD09,000ACDC9,QuakeExec ptr
+Game.cpp,1155,sceAtGetItem,src/game/sce_at.cpp,0x5CF,002BAA8F,002BB0EF,PutInCase funcptr
+Game.cpp,1159,j_j_itemInfo_0,src/game/cMotBase.cpp,0xE,001A120E,001A12EE,itemInfo funcptr
+Game.cpp,1163,Merchant::specialTunable,src/game/merchant.cpp,0x28,00312168,00312BF8,WeaponId2MaxLevel funcptr
+Game.cpp,1167,BulletInfo::move,src/game/cockpit.cpp,0x18,001A38A8,001A3988,WeaponId2WeaponNo funcptr
+Game.cpp,1171,cItemMgr::trigger_0,src/game/item.cpp,0x3F,00307B0F,0030852F,WeaponId2ChargeNum funcptr
+Game.cpp,1175,SsItemExamine::move,src/Sscrn/ss_main.cpp,0x553,00373D23,00374DB3,cItem::specialTuned funcptr
+Game.cpp,1179,MerchantRoomInit,src/game/merchant.cpp,0x224,00313AE4,00314574,levelDataAdd funcptr
+Game.cpp,1183,retry_load_menu,src/game/option.cpp,0xE7E,0034A26E,0034B19E,OptionOpenFlag <- Maybe should be somewhere else in the SDK/Game.cpp?
+Game.cpp,1187,SubScreenExit,src/game/sscrn.cpp,0x1E6,00367A96,00368A56,PlChangeData funcptr
+Game.cpp,1191,wep50_r2_set,src/wep50/wep50.cpp,0x7F,00505E6F,005070DF,joyFireTrg ptr
+Game.cpp,1195,wep17_r2_set,src/wep17/wep17.cpp,0x109,00517809,00518A79,joyFireOn ptr
+Game.cpp,1199,IdBinocular::quit,src/game/cam_extra.cpp,0x5F,0019911F,001991FF,Cockpit ptr
+Game.cpp,1202,Cockpit::roomInit,src/game/cockpit.cpp,0xBB,001A41EB,001A42DB,Lifemeter::RoomInit
+Game.cpp,1204,Cockpit::roomInit,src/game/cockpit.cpp,0xC3,001A41F3,001A42E3,Lifemeter::RoomInit
+Game.cpp,1208,SubScreenOpen,src/game/sscrn.cpp,0x0,00365FD0,00366F50,SubScreenOpen funcptr
+Game.cpp,1212,systemSoftReset,src/game/main.cpp,0x1C,0025248C,002525FC,SubScreenWk ptr
+Game.cpp,1216,wrap_pzlPlayer_ptrPiece_386F20,src/Sscrn/ss_pzzl.cpp,0x4,00386324,003873E4,pzlPlayer::ptrPiece
+Game.cpp,1220,titleMain,src/game/title.cpp,0x2C1,002DF571,002DFED1,j_j_j_FadeSet (kept the werid j_j_j to make clear this is the simplified version of FadeSet that takes less params)
+Game.cpp,1224,cPlayer::subScrCheck,src/game/pl_class.cpp,0x0,0027B020,0027B2A0,cPlayer::subScrCheck
+Game.cpp,1228,CameraControl::Move,src/game/cam_ctrl.cpp,0x202,002F5B92,002F64F2,CamSmth ptr
+Game.cpp,1232,em32_R1_Die_Normal,src/em32/em32.cpp,0x6A,000FE9CA,000FEA8A,CamCtrl ptr
+Game.cpp,1236,CameraQuasiFPS::init,src/game/cam_qfps.cpp,0x2,0019D392,0019D472,Patch CameraQuasiFPS::init to use our CamSmoothRatioNew value
+Game.cpp,1240,em3f_act_R51dMovie_1759A0,src/em3f/em3f.cpp,0x37,00174DD7,00174EB7,Sofdec ptr
+Game.cpp,1244,cEm09::move,src/em09/em09.cpp,0x54,00027134,00027204,SatMgr/EatMgr ptrs
+Game.cpp,1246,GetWepTargetList2,src/game/em_sub.cpp,0x55,001BA6E5,001BA815,SatMgr/EatMgr ptrs
+Game.cpp,1250,GetEtcFlgPtr,src/game/EtcModel.cpp,0x2A,0021B3DA,0021B50A,RoomData ptrs
+Game.cpp,1251,GetEtcFlgPtr,src/game/EtcModel.cpp,0x2E,0021B3DE,0021B50E,RoomData ptrs
+Game.cpp,1255,Draw_cinesco,src/game/cinesco.cpp,0x2B,0019F2AB,0019F38B,GX function ptrs
+Game.cpp,1258,Draw_cinesco,src/game/cinesco.cpp,0xD1,0019F351,0019F431,GX function ptrs
+Game.cpp,1259,Draw_cinesco,src/game/cinesco.cpp,0xDB,0019F35B,0019F43B,GX function ptrs
+Game.cpp,1260,Draw_cinesco,src/game/cinesco.cpp,0xE1,0019F361,0019F441,GX function ptrs
+Game.cpp,1261,Draw_cinesco,src/game/cinesco.cpp,0xE8,0019F368,0019F448,GX function ptrs
+Game.cpp,1262,Draw_cinesco,src/game/cinesco.cpp,0xF0,0019F370,0019F450,GX function ptrs
+Game.cpp,1263,Draw_cinesco,src/game/cinesco.cpp,0x102,0019F382,0019F462,GX function ptrs
+Game.cpp,1266,Draw_cinesco,src/game/cinesco.cpp,0x10C,0019F38C,0019F46C,GX function ptrs
+Game.cpp,1269,Draw_cinesco,src/game/cinesco.cpp,0x11C,0019F39C,0019F47C,GX function ptrs
+Game.cpp,1270,Draw_cinesco,src/game/cinesco.cpp,0x121,0019F3A1,0019F481,GX function ptrs
+Game.cpp,1271,Draw_cinesco,src/game/cinesco.cpp,0x12A,0019F3AA,0019F48A,GX function ptrs
+Game.cpp,1272,Draw_cinesco,src/game/cinesco.cpp,0x140,0019F3C0,0019F4A0,GX function ptrs
+Game.cpp,1275,Draw_cinesco,src/game/cinesco.cpp,0x96,0019F316,0019F3F6,GX function ptrs
+Game.cpp,1276,Draw_cinesco,src/game/cinesco.cpp,0x9C,0019F31C,0019F3FC,GX function ptrs
+Game.cpp,1279,Draw_cinesco,src/game/cinesco.cpp,0x15D,0019F3DD,0019F4BD,GX function ptrs
+Game.cpp,1282,Draw_cinesco,src/game/cinesco.cpp,0x27D,0019F4FD,0019F5DD,GX function ptrs
+Game.cpp,1283,Draw_cinesco,src/game/cinesco.cpp,0x283,0019F503,0019F5E3,GX function ptrs
+Game.cpp,1286,clothTrans,src/game/cloth.cpp,0x406,001A0B36,001A0C16,GX function ptrs
+Game.cpp,1289,Filter06Render,src/game/filter06.cpp,0x1F4,00233684,002337B4,GX function ptrs
+Game.cpp,1292,CopyTexRenderMgr,src/game/TexRender.cpp,0xE8,002D2838,002D2F98,GX function ptrs
+Game.cpp,1295,Filter0bGetEFB,src/game/filter0b.cpp,0xC2,00237A92,00237BC2,GX function ptrs
+Game.cpp,1298,ItemExamine::Ot::gxDraw,src/game/examine.cpp,0x1D,002298DD,00229A0D,GX function ptrs
+Game.cpp,1301,Filter07GXDraw,src/game/filter07.cpp,0x425,00233FB5,002340E5,GX function ptrs
+Game.cpp,1304,EspStrip01_setup,src/game/esp01.cpp,0x10,001E63E0,001E6510,GX function ptrs
+Game.cpp,1307,uses_C_MTXOrtho_GXSetProjection_5E3830,src/Hap/Ranking/cQlocLeaderboards.cpp,0x77,005E2CA7,005E40C7,GX function ptrs
+Game.cpp,1310,R502_ElevatorAnimation,src/st5/r502.cpp,0x1F8,003A1788,003A28A8,GX function ptrs
+Game.cpp,1314,D3D_SetupPresentationGlobals,src/Hap/gx.cpp,0x5A,0053850A,0053977A,Get pointer to some D3D globals
+Game.cpp,1317,OptionScreen::init,src/game/option.cpp,0x4A7,00342447,00343377,Get pointer to some D3D globals
+Game.cpp,1321,HandleD3DDeviceReset,src/Hap/gx.cpp,0x13E,0053837E,005395EE,Get pointer to some D3D globals
+Game.cpp,1325,graphics_menu,src/game/option.cpp,0x1731,00344831,00345761,Pointer to D3D_SetupResolution
+Game.cpp,1328,graphics_menu,src/game/option.cpp,0x1740,00344840,00345770,Pointer to D3D_SetupResolution
+Game.cpp,1344,GameTask,src/game/game.cpp,0x4D,0023DD3D,0023DE6D,Store current game time that's being calculated inside GetGameTime
+Game.cpp,1344,GameTask,src/game/game.cpp,0x53,0023DD43,0023DE73,Store current game time that's being calculated inside GetGameTime
+Gameplay.cpp,159,GetDropBullet,src/game/em_sub.cpp,0x9C1,001B7441,001B7571,Hook GetDropBullet to make the game drop the unused Chicago Typewriter ammo
+Gameplay.cpp,160,GetDropBullet,src/game/em_sub.cpp,0x9C7,001B7447,001B7577,Hook GetDropBullet to make the game drop the unused Chicago Typewriter ammo
+Gameplay.cpp,167,GetWepDmVal,src/game/em_dm_val.cpp,0xBE,001B0E1E,001B0F4E,the max upgrade level bringing it to the vanilla firepower of 10.0f.
+Gameplay.cpp,186,dispBuyItemList,src/Sscrn/ss_shop.cpp,0x377,00391857,00392917,Nop special case inside dispBuyItemList that makes the weapon stats be shown as fully upgraded
+Gameplay.cpp,190,cItemMgr::construct,src/game/item.cpp,0x95,003061F5,00306C15,Prevent cItemMgr::construct from forcefully applying upgrades the chicago when bought
+Gameplay.cpp,195,cItemMgr::construct,src/game/item.cpp,0xF3,00306253,00306C73,Get ada_weapon_level to change Ada's Chicago Typewriter fire power stats.
+Gameplay.cpp,206,MerchantRoomInit,src/game/merchant.cpp,0xDE,0031399E,0031442E,Add chicago to the Merchant's upgrade list
+Gameplay.cpp,222,MerchantRoomInit,src/game/merchant.cpp,0x569,00313E29,003148B9,Add chicago to the Merchant's upgrade list
+Gameplay.cpp,222,MerchantRoomInit,src/game/merchant.cpp,0x56F,00313E2F,003148BF,Add chicago to the Merchant's upgrade list
+Gameplay.cpp,228,MerchantRoomInit,src/game/merchant.cpp,0x37,003138F7,00314387,Add new value to level_price
+Gameplay.cpp,248,MerchantRoomInit,src/game/merchant.cpp,0x3D,003138FD,0031438D,Add new value to level_price
+Gameplay.cpp,273,CameraControl::areaHitCheck,src/game/cam_ctrl.cpp,0xCA,002F3FBA,002F491A,"set zero-flag if we're unlocking the camera, for the jz game uses after this hook"
+Gameplay.cpp,275,CameraControl::areaHitCheck,src/game/cam_ctrl.cpp,0xC8,002F3FB8,002F4918,"set zero-flag if we're unlocking the camera, for the jz game uses after this hook"
+Gameplay.cpp,275,CameraControl::areaHitCheck,src/game/cam_ctrl.cpp,0xD2,002F3FC2,002F4922,"set zero-flag if we're unlocking the camera, for the jz game uses after this hook"
+Gameplay.cpp,294,GamePointInit,src/game/game.cpp,0x4B,0023AC9B,0023ADCB,Normal mode and Separate Ways: increased starting difficulty (3500->5500)
+Gameplay.cpp,294,GamePointInit,src/game/game.cpp,0x51,0023ACA1,0023ADD1,Normal mode and Separate Ways: increased starting difficulty (3500->5500)
+Gameplay.cpp,307,GameAddPoint,src/game/game.cpp,0x207,0023A477,0023A5A7,Assignment Ada: increased difficulty (4500->6500)
+Gameplay.cpp,307,GameAddPoint,src/game/game.cpp,0x211,0023A481,0023A5B1,Assignment Ada: increased difficulty (4500->6500)
+Gameplay.cpp,311,cCap::check,src/st2/r22c.cpp,0x10,00441C40,00442EB0,Shooting range: increased bottle cap score requirements (1000->3000)
+Gameplay.cpp,316,cCap::check,src/st2/r22c.cpp,0xE,00441C3E,00442EAE,Shooting range: increased bottle cap score requirements (1000->3000)
+Gameplay.cpp,329,R22cInit,src/st2/r22c.cpp,0x78,00443768,004449D8,update the note's message index whenever we load into r22c
+Gameplay.cpp,329,R22cInit,src/st2/r22c.cpp,0x7E,0044376E,004449DE,update the note's message index whenever we load into r22c
+Gameplay.cpp,333,shootResult,src/st2/r22c.cpp,0xF2,00442302,00443572,Shooting range: only check for bottle cap reward once per results screen
+Gameplay.cpp,336,GameAddPoint,src/game/game.cpp,0x2F9,0023A569,0023A699,Shooting range: only check for bottle cap reward once per results screen
+Gameplay.cpp,340,titleLevelInit,src/game/title.cpp,0x128,002D8FF8,002D97F8,remove Easy mode from the difficulty menu
+Gameplay.cpp,383,titleMenuInit,src/game/title.cpp,0x4B2,002D8532,002D8D0A,Swap NEW GAME texture for START on a fresh system save
+Gameplay.cpp,383,titleMenuInit,src/game/title.cpp,0x4B8,002D8538,002D8D10,Swap NEW GAME texture for START on a fresh system save
+Gameplay.cpp,389,titleLevelInit,src/game/title.cpp,0x15E,002D902E,002D982E,repurpose the hide Professional mode block to hide Amateur mode instead
+Gameplay.cpp,390,titleLevelInit,src/game/title.cpp,0x167,002D9037,002D9837,repurpose the hide Professional mode block to hide Amateur mode instead
+Gameplay.cpp,391,titleLevelInit,src/game/title.cpp,0x16C,002D903C,002D983C,repurpose the hide Professional mode block to hide Amateur mode instead
+Gameplay.cpp,392,titleLevelInit,src/game/title.cpp,0x17D,002D904D,002D984D,repurpose the hide Professional mode block to hide Amateur mode instead
+Gameplay.cpp,395,titleLevelInit,src/game/title.cpp,0x18B,002D905B,002D985B,erase the rest of the block
+Gameplay.cpp,399,titleMain,src/game/title.cpp,0x325,002DF5D5,002DFF35,disable JP difficulty select confirmation prompts
+Gameplay.cpp,403,LifeDownSet2,src/game/em_sub.cpp,0xA3,001B4E63,001B4F93,remove JP only 20% damage armor from Mercenaries mode
+Gameplay.cpp,418,em10ActEvtSetFS,src/em10/em10.cpp,0x2A,0005685A,0005691A,Remove player-type check from em10ActEvtSetFS
+Gameplay.cpp,438,em10_R1_Dm_Small,src/em10/em10.cpp,0x1122,00075C62,00075D22,Remove player-type check from em10ActEvtSetFS
+Gameplay.cpp,438,em10_R1_Dm_Small,src/em10/em10.cpp,0x112C,00075C6C,00075D2C,Remove player-type check from em10ActEvtSetFS
+Gameplay.cpp,446,wep02_r2_ready,src/wep01/pl_handgun.cpp,0x1F,004FBF9F,004FD20F,Get pointer to wep02_r2_ready func table
+Gameplay.cpp,452,wep17_r2_ready,src/wep17/wep17.cpp,0x8A,0051753A,005187AA,Get pointer to wep17_r2_ready (mathilda) func table
+Gameplay.cpp,463,wep02_r3_ready00,src/wep01/pl_handgun.cpp,0x94,004FACC4,004FBF34,Fetch CameraControl::getCameraDirection addr
+Gameplay.cpp,470,PlChangeData,src/game/pl_sub.cpp,0x8E,00281DDE,0028205E,Hook cPlayer::weaponInit so we can add code to fix ditman glitch
+Gameplay.cpp,488,wep02_r2_set,src/wep01/pl_handgun.cpp,0xB2,004FC1F2,004FD462,Disable Automatic Reload
+Gameplay.cpp,488,wep02_r2_set,src/wep01/pl_handgun.cpp,0xC4,004FC204,004FD474,Disable Automatic Reload
+Gameplay.cpp,489,wep17_r2_set,src/wep17/wep17.cpp,0xB9,005177B9,00518A29,Disable Automatic Reload
+Gameplay.cpp,489,wep17_r2_set,src/wep17/wep17.cpp,0xCB,005177CB,00518A3B,Disable Automatic Reload
+Gameplay.cpp,490,wep11_r2_set,src/wep11/pl_machine.cpp,0xBA,0051F50A,0052077A,Disable Automatic Reload
+Gameplay.cpp,490,wep11_r2_set,src/wep11/pl_machine.cpp,0xCC,0051F51C,0052078C,Disable Automatic Reload
+Gameplay.cpp,491,wep07_r2_set,src/wep07/pl_shotgun.cpp,0xA1,00524061,005252D1,Disable Automatic Reload
+Gameplay.cpp,491,wep07_r2_set,src/wep07/pl_shotgun.cpp,0xB3,00524073,005252E3,Disable Automatic Reload
+Gameplay.cpp,494,wep14_r2_set,src/wep14/wep14.cpp,0xAB,0051ADFB,0051C06B,"for Rifles, Mine Thrower"
+Gameplay.cpp,494,wep14_r2_set,src/wep14/wep14.cpp,0xBD,0051AE0D,0051C07D,"for Rifles, Mine Thrower"
+Gameplay.cpp,495,wep09_r2_set,src/wep09/pl_rifle.cpp,0x173,00521A23,00522C93,"for Rifles, Mine Thrower"
+Gameplay.cpp,495,wep09_r2_set,src/wep09/pl_rifle.cpp,0x185,00521A35,00522CA5,"for Rifles, Mine Thrower"
+Gameplay.cpp,513,wep17_r2_set,src/wep17/wep17.cpp,0x87,00517787,005189F7,Limit the Matilda to one three round burst per trigger pull
+Gameplay.cpp,513,wep17_r2_set,src/wep17/wep17.cpp,0x8E,0051778E,005189FE,Limit the Matilda to one three round burst per trigger pull
+Gameplay.cpp,528,wep17_r2_set,src/wep17/wep17.cpp,0x109,00517809,00518A79,Limit the Matilda to one three round burst per trigger pull
+Gameplay.cpp,528,wep17_r2_set,src/wep17/wep17.cpp,0x110,00517810,00518A80,Limit the Matilda to one three round burst per trigger pull
+Gameplay.cpp,542,Wep17_move,src/wep17/wep17.cpp,0x7,00517907,00518B77,Limit the Matilda to one three round burst per trigger pull
+Gameplay.cpp,542,Wep17_move,src/wep17/wep17.cpp,0xE,0051790E,00518B7E,Limit the Matilda to one three round burst per trigger pull
+HDProject.cpp,25,RenderUISprite,src/game/snd/snd_sub3.cpp,0x40,0057E490,0057F870,We just divide the original value by how many times it was upscled (eg: 2x)
+HDProject.cpp,28,RenderUISprite,src/game/snd/snd_sub3.cpp,0x74,0057E4C4,0057F8A4,We just divide the original value by how many times it was upscled (eg: 2x)
+HDProject.cpp,63,D3DTextureLoadFromMemory_mb,src/Hap/Ranking/cQlocLeaderboards.cpp,0xBC,005E461C,005E5A3C,BIO4\Title\xxx_press_Start.fix
+HDProject.cpp,63,D3DTextureLoadFromMemory_mb,src/Hap/Ranking/cQlocLeaderboards.cpp,0xC2,005E4622,005E5A42,BIO4\Title\xxx_press_Start.fix
+HUDTweaks.cpp,183,BulletInfo::roomInit,src/game/cockpit.cpp,0x61,001A24F1,001A25D1,Life meter HUD tweaks
+HUDTweaks.cpp,183,BulletInfo::roomInit,src/game/cockpit.cpp,0x66,001A24F6,001A25D6,Life meter HUD tweaks
+HUDTweaks.cpp,196,BulletInfo::move,src/game/cockpit.cpp,0x237,001A3AC7,001A3BA7,Code we overwrote
+HUDTweaks.cpp,196,BulletInfo::move,src/game/cockpit.cpp,0x23C,001A3ACC,001A3BAC,Code we overwrote
+HUDTweaks.cpp,202,ActionButton::move,src/game/cockpit.cpp,0x123,001A2413,001A24F3,Shrink action button prompts
+HUDTweaks.cpp,221,ActionButton::move,src/game/cockpit.cpp,0x121,001A2411,001A24F1,Shrink action button prompts
+HUDTweaks.cpp,221,ActionButton::move,src/game/cockpit.cpp,0x12B,001A241B,001A24FB,Shrink action button prompts
+HUDTweaks.cpp,234,cActionButton::disp,src/game/act_btn.cpp,0x14A,0018956A,0018964A,Code we overwrote
+HUDTweaks.cpp,234,cActionButton::disp,src/game/act_btn.cpp,0x14F,0018956F,0018964F,Code we overwrote
+HUDTweaks.cpp,259,IdScope::move,src/game/cam_extra.cpp,0x9,001979A9,00197A89,Hide zoom control hints from the weapon scope and binocular HUDs
+HUDTweaks.cpp,259,IdScope::move,src/game/cam_extra.cpp,0x10,001979B0,00197A90,Hide zoom control hints from the weapon scope and binocular HUDs
+HUDTweaks.cpp,280,IdBinocular::move,src/game/cam_extra.cpp,0x292,00198C02,00198CE2,Code we overwrote
+HUDTweaks.cpp,280,IdBinocular::move,src/game/cam_extra.cpp,0x29C,00198C0C,00198CEC,Code we overwrote
+HandleLimits.cpp,16,GXInit,src/Hap/gx.cpp,0xD1,00538031,005392A1,vertex buffers
+HandleLimits.cpp,17,GXInit_Impl,src/Hap/gx.cpp,0x993,0054A043,0054B2B3,vertex buffers
+HandleLimits.cpp,20,GXInit,src/Hap/gx.cpp,0xA6,00538006,00539276,vertex buffers
+HandleLimits.cpp,21,GXInit_Impl,src/Hap/gx.cpp,0x969,0054A019,0054B289,vertex buffers
+HandleLimits.cpp,24,GXInit,src/Hap/gx.cpp,0x7C,00537FDC,0053924C,vertex buffers
+HandleLimits.cpp,25,GXInit_Impl,src/Hap/gx.cpp,0x93C,00549FEC,0054B25C,vertex buffers
+HandleLimits.cpp,28,GXInit,src/Hap/gx.cpp,0x28,00537F88,005391F8,vertex buffers
+HandleLimits.cpp,29,GXInit,src/Hap/gx.cpp,0x52,00537FB2,00539222,vertex buffers
+HandleLimits.cpp,30,GXInit_Impl,src/Hap/gx.cpp,0x6F1,00549DA1,0054B011,vertex buffers
+HandleLimits.cpp,31,GXInit_Impl,src/Hap/gx.cpp,0x90F,00549FBF,0054B22F,vertex buffers
+HandleLimits.cpp,35,gameRoomInit,src/game/game.cpp,0x54F,0023C04F,0023C17F,Make it so models don't disappear when a certain polygon limit is reached
+HandleLimits.cpp,53,SubScreenExec,src/game/sscrn.cpp,0x53E,0036663E,003675D7,"(SubScreenExec) Not sure what this is, changes offset into SS memory depending on 0x20 flag"
+HandleLimits.cpp,58,SubScreenExec,src/game/sscrn.cpp,0x47C,0036657C,003674FC,and change size of pzzl data to new size
+HandleLimits.cpp,59,SubScreenExec,src/game/sscrn.cpp,0x482,00366582,00367502,and change size of pzzl data to new size
+HandleLimits.cpp,63,SubScreenExec,src/game/sscrn.cpp,0x552,00366652,003675EB,"(SubScreenExec) update pzzl data end size (used for ss-wep.dat load?), and skip pointless check"
+HandleLimits.cpp,64,SubScreenExec,src/game/sscrn.cpp,0x556,00366656,003675EF,"(SubScreenExec) update pzzl data end size (used for ss-wep.dat load?), and skip pointless check"
+HandleLimits.cpp,68,SubScreenAramRead,src/game/sscrn.cpp,0x1D,0036724D,003681ED,(SubScreenAramRead) Change offset to pzzl data inside mem2 to end of original mem2 space
+HandleLimits.cpp,70,SubScreenAramRead,src/game/sscrn.cpp,0xA8,003672D8,00368278,(SubScreenAramRead) Change offset to pzzl data inside mem2 to end of original mem2 space
+HandleLimits.cpp,72,SubScreenAramRead,src/game/sscrn.cpp,0x1C2,003673F2,003683B2,(SubScreenAramRead) Change offset to pzzl data inside mem2 to end of original mem2 space
+HandleLimits.cpp,76,SubScreenExitCore,src/game/sscrn.cpp,0x6B,003677CB,0036878B,(SubScreenExitCore) Change offset to pzzl data inside mem2...
+HandleLimits.cpp,80,SubScreenExit,src/game/sscrn.cpp,0x143,003679F3,003689B3,(SubScreenExit) Change offset to pzzl data inside mem2...
+HandleLimits.cpp,84,SubScreenTask,src/Sscrn/ss_main.cpp,0x3D0,00373190,00374220,(SubScreenTask) Change offset to ss_wep data inside mem2 (end of pzzl data)
+HandleLimits.cpp,88,MemAlloc,src/Hap/HapOS.cpp,0x6F,005728CF,00573C5F,(MemAlloc) Increase mem2 size to include space for our SSNewSize
+HandleLimits.cpp,92,MemAlloc,src/Hap/HapOS.cpp,0x4A,005728AA,00573C3A,(MemAlloc) Increase mem1 area size
+HandleLimits.cpp,93,MemAlloc,src/Hap/HapOS.cpp,0x5E,005728BE,00573C4E,(MemAlloc) Increase mem1 area size
+HandleLimits.cpp,94,MemAlloc,src/Hap/HapOS.cpp,0x7F,005728DF,00573C6F,(MemAlloc) Increase mem1 area size
+HandleLimits.cpp,98,SystemMemInit,src/game/main_mem.cpp,0x1D,0025555D,002556CD,(SystemMemInit) Increase heap 0 end ptr offset
+HandleLimits.cpp,102,MessageControl::stageInit,src/game/mes.cpp,0xE7,00317E37,00318C17,(MessageControl::stageInit) Increase size given to mem_alloc for pG+0x3C buffer
+KeyboardMouseTweaks.cpp,307,WinMain,src/game/main.cpp,0x6D0,00253E10,00253F80,"Wrap PadRead() so raw mouse delta is latched exactly once per game tick, right before the game reads input."
+KeyboardMouseTweaks.cpp,323,PadRead,src/game/pad.cpp,0x1D30,00567100,00568490,X mouse delta adjustments
+KeyboardMouseTweaks.cpp,346,PadRead,src/game/pad.cpp,0x1D2F,005670FF,0056848F,X mouse delta adjustments
+KeyboardMouseTweaks.cpp,346,PadRead,src/game/pad.cpp,0x1D34,00567104,00568494,X mouse delta adjustments
+KeyboardMouseTweaks.cpp,352,PadRead,src/game/pad.cpp,0x1DE1,005671B1,00568541,Y mouse delta adjustments
+KeyboardMouseTweaks.cpp,375,PadRead,src/game/pad.cpp,0x1DE0,005671B0,00568540,Y mouse delta adjustments
+KeyboardMouseTweaks.cpp,375,PadRead,src/game/pad.cpp,0x1DE5,005671B5,00568545,Y mouse delta adjustments
+KeyboardMouseTweaks.cpp,427,PlWepLockCtrlUsePoint,src/game/pl_wep.cpp,0xCB,00286A9B,00286D1B,Clear both flags so we skip the section that does the actual negative acceleration
+KeyboardMouseTweaks.cpp,427,PlWepLockCtrlUsePoint,src/game/pl_wep.cpp,0xD2,00286AA2,00286D22,Clear both flags so we skip the section that does the actual negative acceleration
+KeyboardMouseTweaks.cpp,428,PlWepLockCtrl,src/game/pl_wep.cpp,0x12E,0028733E,002875BE,Clear both flags so we skip the section that does the actual negative acceleration
+KeyboardMouseTweaks.cpp,428,PlWepLockCtrl,src/game/pl_wep.cpp,0x135,00287345,002875C5,Clear both flags so we skip the section that does the actual negative acceleration
+KeyboardMouseTweaks.cpp,461,cPlWaist::set,src/game/pl_class.cpp,0x4,0027BE84,0027C104,"Make the game think the aiming mode is ""Classic"""
+KeyboardMouseTweaks.cpp,461,cPlWaist::set,src/game/pl_class.cpp,0xB,0027BE8B,0027C10B,"Make the game think the aiming mode is ""Classic"""
+KeyboardMouseTweaks.cpp,464,PlWepLockCtrl,src/game/pl_wep.cpp,0x3D1,002875E1,00287861,"Make the game think the aiming mode is ""Classic"""
+KeyboardMouseTweaks.cpp,464,PlWepLockCtrl,src/game/pl_wep.cpp,0x3D8,002875E8,00287868,"Make the game think the aiming mode is ""Classic"""
+KeyboardMouseTweaks.cpp,467,PlWepLockCtrl,src/game/pl_wep.cpp,0x6AE,002878BE,00287B3E,"Make the game think the aiming mode is ""Classic"""
+KeyboardMouseTweaks.cpp,467,PlWepLockCtrl,src/game/pl_wep.cpp,0x6B5,002878C5,00287B45,"Make the game think the aiming mode is ""Classic"""
+KeyboardMouseTweaks.cpp,476,pzlPlayer::movePiece,src/game/puzzle.cpp,0x3E2,0028A7E2,0028AA62,Inventory item flip binding
+KeyboardMouseTweaks.cpp,499,pzlPlayer::movePiece,src/game/puzzle.cpp,0x3E1,0028A7E1,0028AA61,Inventory item flip binding
+KeyboardMouseTweaks.cpp,499,pzlPlayer::movePiece,src/game/puzzle.cpp,0x3E6,0028A7E6,0028AA66,Inventory item flip binding
+KeyboardMouseTweaks.cpp,515,OptionScreen::init,src/game/option.cpp,0x184,00342124,00343054,Get pointer for the state. Only reliable way I found to achieve this.
+KeyboardMouseTweaks.cpp,515,OptionScreen::init,src/game/option.cpp,0x18A,0034212A,0034305A,Get pointer for the state. Only reliable way I found to achieve this.
+KeyboardMouseTweaks.cpp,535,Menu_ProcessInput,src/game/title.cpp,0x5BE,002DE28E,002DEBCE,"Check if the ""yes/no"" prompt is open before sending any index updates"
+KeyboardMouseTweaks.cpp,535,Menu_ProcessInput,src/game/title.cpp,0x5C4,002DE294,002DEBD4,"Check if the ""yes/no"" prompt is open before sending any index updates"
+KeyboardMouseTweaks.cpp,544,PadRead,src/game/pad.cpp,0x1F56,00567326,005686B6,Fix camera after zooming with the sniper
+KeyboardMouseTweaks.cpp,552,PadRead,src/game/pad.cpp,0x1F55,00567325,005686B5,Fix camera after zooming with the sniper
+KeyboardMouseTweaks.cpp,552,PadRead,src/game/pad.cpp,0x1F5A,0056732A,005686BA,Fix camera after zooming with the sniper
+KeyboardMouseTweaks.cpp,587,FocusAnimation::move,src/game/cam_extra.cpp,0x11,00196CC1,00196DA1,"Fix the ""focus animation"" not looking as strong as when triggered with a controller"
+KeyboardMouseTweaks.cpp,587,FocusAnimation::move,src/game/cam_extra.cpp,0x16,00196CC6,00196DA6,"Fix the ""focus animation"" not looking as strong as when triggered with a controller"
+KeyboardMouseTweaks.cpp,591,FocusAnimation::move,src/game/cam_extra.cpp,0x63,00196D13,00196DF3,This jl instruction makes the focus animation stop almost immediately when using the mouse. Noping it doesn't seem to affect the controller at all.
+KeyboardMouseTweaks.cpp,609,pl_R1_Run,src/game/player.cpp,0x27B,00361EAB,00362DEB,pl_R1_Run first KEY_RUN check
+KeyboardMouseTweaks.cpp,609,pl_R1_Run,src/game/player.cpp,0x280,00361EB0,00362DF0,pl_R1_Run first KEY_RUN check
+KeyboardMouseTweaks.cpp,622,pl_R1_Run,src/game/player.cpp,0x378,00361FA8,00362EE8,pl_R1_Run second KEY_RUN check
+KeyboardMouseTweaks.cpp,622,pl_R1_Run,src/game/player.cpp,0x37D,00361FAD,00362EED,pl_R1_Run second KEY_RUN check
+KeyboardMouseTweaks.cpp,644,pl0e_R1_Jump,src/pl0e/pl0e.cpp,0x22,004F93A2,004FA612,Hook pl0e_R1_Jump to allow jet-ski tricks to be performed with keyboard+mouse combos
+KeyboardMouseTweaks.cpp,644,pl0e_R1_Jump,src/pl0e/pl0e.cpp,0x28,004F93A8,004FA618,Hook pl0e_R1_Jump to allow jet-ski tricks to be performed with keyboard+mouse combos
+KeyboardMouseTweaks.cpp,651,Init_KeyIconMapping,src/Hap/KeyIcon.cpp,0x1E,0001D4FE,0001D50E,Get pointer to key icon data buffer
+KeyboardMouseTweaks.cpp,656,WinMain,src/game/main.cpp,0x75,002537B5,00253925,Hook Init_KeyIconMapping so we can replace key data if needed
+MathReimpl.cpp,482,em09_R1_Dash_L,src/em09/em09.cpp,0xEA,000268FA,000269CA,VECAdd
+MathReimpl.cpp,486,InterVectorXYZ,src/game/at_sub.cpp,0x4C,0018E0DC,0018E1BC,alternate version
+MathReimpl.cpp,495,penClothAtCkParallel,src/game/pendulum.cpp,0x5B,002735DB,0027385B,VECSubtract
+MathReimpl.cpp,499,At_poly_point_rel,src/game/at_sub.cpp,0x60,0018D330,0018D410,alternate version
+MathReimpl.cpp,508,em10CamMove,src/em10/em10.cpp,0xBC,000301EC,000302BC,VECScale
+MathReimpl.cpp,512,InterVectorXYZ,src/game/at_sub.cpp,0x27,0018E0B7,0018E197,alternate version
+MathReimpl.cpp,521,penClothAtCkParallel,src/game/pendulum.cpp,0xBB,0027363B,002738BB,VECNormalize
+MathReimpl.cpp,533,em2cSetWallMatrix2,src/em2c/em2c.cpp,0x3BF,000C048F,000C054F,VECDotProduct
+MathReimpl.cpp,537,At_poly_point_rel,src/game/at_sub.cpp,0x8C,0018D35C,0018D43C,alternate version
+MathReimpl.cpp,546,em2cSetWallMatrix2,src/em2c/em2c.cpp,0x408,000C04D8,000C0598,VECCrossProduct
+MathReimpl.cpp,550,At_poly_point_rel,src/game/at_sub.cpp,0x7F,0018D34F,0018D42F,alternate version
+MathReimpl.cpp,571,ObaLineHitChk,src/game/at_mod.cpp,0x2A6,0018BCD6,0018BDB6,VECSquareDistance
+MathReimpl.cpp,575,At_poly_sphere_ck2,src/game/at_sub.cpp,0x260,0018F450,0018F530,alternate version
+MathReimpl.cpp,584,emmark_move,src/em3e/em3e.cpp,0x5C,0018892C,00188A0C,GetDistance (VECSquareDistance with reversed params...)
+MathReimpl.cpp,589,sphereRectCk,src/game/at_mod.cpp,0x113,0018AF73,0018B053,alternate version
+MathReimpl.cpp,598,ObaLineHitChk,src/game/at_mod.cpp,0xEB,0018BB1B,0018BBFB,VECSquareMag
+MathReimpl.cpp,602,At_poly_sphere_ck2,src/game/at_sub.cpp,0x1E9,0018F3D9,0018F4B9,alt ver
+MathReimpl.cpp,611,CameraQuasiFPS::hitCheck,src/game/cam_qfps.cpp,0x384,0019BF24,0019C004,VECDistance
+MathReimpl.cpp,623,em39_R1_SuperDash,src/em39/em39.cpp,0xAD,0014AA6D,0014AB2D,GetDistance3 (VECDistance with reversed params...)
+MathReimpl.cpp,635,penClothAtCkParallel,src/game/pendulum.cpp,0x35F,002738DF,00273B5F,MTXMultVec
+MathReimpl.cpp,644,em10SlopeMove,src/em10/em10.cpp,0x376,00030006,000300D6,MTXMultVecSR
+MathReimpl.cpp,653,penClothAtCkParallel,src/game/pendulum.cpp,0x2A8,00273828,00273AA8,SQRTF - replacing this seems to fix the low-fps r104s00 cutscene issue?
+MathReimpl.cpp,662,em10NeckMove,src/em10/em10.cpp,0x260,0002F600,0002F6D0,MTXConcat
+MathReimpl.cpp,671,clothTrans,src/game/cloth.cpp,0x2EB,001A0A1B,001A0AFB,MTXTranspose
+MathReimpl.cpp,680,clothTrans,src/game/cloth.cpp,0x29B,001A09CB,001A0AAB,MTXScale
+MathReimpl.cpp,689,ScaleMatrixPost,src/game/math_sub.cpp,0x21,00257E41,002580C1,MTXScaleApply
+MathReimpl.cpp,700,em10ScaleCompress,src/em10/em10.cpp,0x29,0002F869,0002F939,MTXIdentity
+MathReimpl.cpp,704,em3f_moveForward_16FFC0,src/em3f/em3f.cpp,0x4A,0016F40A,0016F4EA,alt ver
+MathReimpl.cpp,716,PSMTXRotRad,src/Hap/mtx.cpp,0x30,00570FB0,00572340,MTXRotTrig
+MathReimpl.cpp,725,em10CatchCk,src/em10/em10.cpp,0x1E8,0002AD08,0002ADD8,MTXRotRad
+MathReimpl.cpp,734,em21DirMatrix,src/em21/em21.cpp,0x100,00088E20,00088EE0,MTXRotAxisRad
+MathReimpl.cpp,743,em22JumpCk,src/em22/em22.cpp,0x48,0008F378,0008F438,MTXCopy
+Misc.cpp,398,setLanguage,src/game/main.cpp,0x67,00251537,0025167F,"GlobalPtr()->plCostume_4FC9 = (uint8_t)re4t::cfg->CostumeOverride.Ashley; <- Disabled for being very unreliable. Crashed on me many times, and when it didn't As"
+Misc.cpp,398,setLanguage,src/game/main.cpp,0x6D,0025153D,00251685,"GlobalPtr()->plCostume_4FC9 = (uint8_t)re4t::cfg->CostumeOverride.Ashley; <- Disabled for being very unreliable. Crashed on me many times, and when it didn't As"
+Misc.cpp,566,cPlayer::actionSelect,src/game/pl_class.cpp,0x41,0027C3E1,0027C661,"we tell cPlayer__keyReload_hook to go into the reload routine. Kinda messy, but it seems to fix the issue we had before."
+Misc.cpp,572,cPlayer::actionSelect,src/game/pl_class.cpp,0x199,0027C539,0027C7B9,cPlayer::keyReload -> Makes the game enter the reload routine if a condition is met.
+Misc.cpp,577,cPlayer::isKamae,src/game/pl_class.cpp,0x2F,0027B49F,0027B71F,PlReloadDirect is used to skip the camera change when you press the aim button (checked in cPlayer::isKamae)
+Misc.cpp,581,r31c_TimerDoorCountDown,src/st3/r31c.cpp,0x66,00410F16,00412136,"Grab a pointer to cActionButton's ""m_active_flag""."
+Misc.cpp,587,SsTermMain::OpeMdtSetSub,src/Sscrn/ss_term.cpp,0x35,003989A5,00399A95,Hook SsTermMain MDT reading functions so we can load loose file instead
+Misc.cpp,590,SsTermMain::move,src/Sscrn/ss_term.cpp,0x22B,00399CAB,0039ADBB,Hook SsTermMain MDT reading functions so we can load loose file instead
+Misc.cpp,594,SsTermMain::quit,src/Sscrn/ss_term.cpp,0xF,00398FBF,0039A0AF,Hook SsTermMain MDT reading functions so we can load loose file instead
+Misc.cpp,602,Event::GetMod,src/game/event.cpp,0x43,00221063,00221193,DatTbl::GetDat retrieves data pointer from the DAT file - hook it so we can search & read from the local filesystem too
+Misc.cpp,607,Event::ControlTransFlag,src/game/event.cpp,0x51,00220BC1,00220CF1,DatTbl::GetDatWkNo retrieves pointer via DAT table index instead of a file path
+Misc.cpp,612,Event::DelMod,src/game/event.cpp,0xA,002210DA,0022120A,"DatTbl::DelDat seems to release the data buffer for a file inside the DAT, hook it so we can release the memory-mapping if needed too"
+Misc.cpp,617,Event::ExeEndEvt,src/game/event.cpp,0x17F,0022612F,0022625F,DatTbl::DelDatWkNo release memory-map by index...
+Misc.cpp,622,DatTbl::end,src/game/event.cpp,0xF,00221F8F,002220BF,"DatTbl::DelAll is called when the game is finished with this DAT, hook it so we can release any memory-mappings we made"
+Misc.cpp,638,graphics_menu,src/game/option.cpp,0xB2A,00343C2A,00344B5A,Patch graphics_menu to enable subtitle option
+Misc.cpp,642,Event::MesSet,src/game/event.cpp,0x1D,0021EB1D,0021EC4D,patch Event::MesSet to allow English subs to be drawn
+Misc.cpp,647,graphics_menu,src/game/option.cpp,0x15D3,003446D3,00345603,"Patch second language check inside graphics_menu, unsure what it's doing..."
+Misc.cpp,652,R22EEventS00_mb,src/st2/r22e.cpp,0x70,005AE740,005AFB60,"(without this fix, those cutscenes will leak memory whenever they're played...)"
+Misc.cpp,653,R245EventS00_mb,src/st2/r245.cpp,0x62,005C5DB2,005C71D2,"(without this fix, those cutscenes will leak memory whenever they're played...)"
+Misc.cpp,663,CRCVerifyCRC,src/Hap/HapCard.cpp,0x25,0055BD25,0055CF95,"Remove savegame SteamID checks, allows easier save transfers"
+Misc.cpp,664,CRCVerifyCRC,src/Hap/HapCard.cpp,0x34,0055BD34,0055CFA4,"Remove savegame SteamID checks, allows easier save transfers"
+Misc.cpp,751,gameInit,src/game/game.cpp,0x31,0023D491,0023D5C1,Hook gameInit to allow difficulty overrides
+Misc.cpp,751,gameInit,src/game/game.cpp,0x36,0023D496,0023D5C6,Hook gameInit to allow difficulty overrides
+Misc.cpp,757,PlSelect,src/game/pl_sub.cpp,0x91,00281561,002817E1,Hook PlSetCostume to allow custom costume combos
+Misc.cpp,779,titleAda,src/game/title.cpp,0x668,002DB438,002DBC88,titleAda/Separate Ways
+Misc.cpp,779,titleAda,src/game/title.cpp,0x66F,002DB43F,002DBC8F,titleAda/Separate Ways
+Misc.cpp,799,titleSub,src/game/title.cpp,0x5EB,002D9F1B,002DA72F,titleSub/Assignment Ada
+Misc.cpp,799,titleSub,src/game/title.cpp,0x5F2,002D9F22,002DA736,titleSub/Assignment Ada
+Misc.cpp,840,titleSub,src/game/title.cpp,0xC8C,002DA5BC,002DADD1,The Mercenaries also sets costumes using titleSub.
+Misc.cpp,840,titleSub,src/game/title.cpp,0xC93,002DA5C3,002DADD8,The Mercenaries also sets costumes using titleSub.
+Misc.cpp,846,PlClothSetLeon,src/game/pl_cloth.cpp,0x17,0027F887,0027FB07,PlClothSetLeon -- Issue: Would not apply jacket physics if Ashley isn't armored
+Misc.cpp,847,PlClothSetLeon,src/game/pl_cloth.cpp,0x1B,0027F88B,0027FB0B,PlClothSetLeon -- Issue: Would not apply jacket physics if Ashley isn't armored
+Misc.cpp,859,wep11_r2_reload,src/wep11/pl_machine.cpp,0x6E,0051EB7E,0051FDEE,"Chicago Typewriter -- Issue: if Ashley is armored, Leon's Chicago Typewriter reload animation would always be the special Mafia one, regardless of Leon's costum"
+Misc.cpp,860,wep11_r2_reload,src/wep11/pl_machine.cpp,0x72,0051EB82,0051FDF2,"Chicago Typewriter -- Issue: if Ashley is armored, Leon's Chicago Typewriter reload animation would always be the special Mafia one, regardless of Leon's costum"
+Misc.cpp,868,wep11_r2_reload,src/wep11/pl_machine.cpp,0x4E4,0051EFF4,00520264,"Chicago Typewriter -- Issue: if Ashley is armored, Leon's Chicago Typewriter reload animation would always be the special Mafia one, regardless of Leon's costum"
+Misc.cpp,869,wep11_r2_reload,src/wep11/pl_machine.cpp,0x4E8,0051EFF8,00520268,"Chicago Typewriter -- Issue: if Ashley is armored, Leon's Chicago Typewriter reload animation would always be the special Mafia one, regardless of Leon's costum"
+Misc.cpp,871,ReadWepData,src/game/read.cpp,0x1C2,002AD282,002AD832,"Chicago Typewriter -- Issue: if Ashley is armored, Leon's Chicago Typewriter reload animation would always be the special Mafia one, regardless of Leon's costum"
+Misc.cpp,872,ReadWepData,src/game/read.cpp,0x1C6,002AD286,002AD836,"Chicago Typewriter -- Issue: if Ashley is armored, Leon's Chicago Typewriter reload animation would always be the special Mafia one, regardless of Leon's costum"
+Misc.cpp,874,cObjTompson::setMotion,src/wep12/objTompson.cpp,0x1B1,0051CBA1,0051DE11,"Chicago Typewriter -- Issue: if Ashley is armored, Leon's Chicago Typewriter reload animation would always be the special Mafia one, regardless of Leon's costum"
+Misc.cpp,875,cObjTompson::setMotion,src/wep12/objTompson.cpp,0x1B5,0051CBA5,0051DE15,"Chicago Typewriter -- Issue: if Ashley is armored, Leon's Chicago Typewriter reload animation would always be the special Mafia one, regardless of Leon's costum"
+Misc.cpp,877,cPlayer::seqSeCtrl,src/game/pl_class.cpp,0x18E,0027B28E,0027B50E,"Chicago Typewriter -- Issue: if Ashley is armored, Leon's Chicago Typewriter reload animation would always be the special Mafia one, regardless of Leon's costum"
+Misc.cpp,878,cPlayer::seqSeCtrl,src/game/pl_class.cpp,0x192,0027B292,0027B512,"Chicago Typewriter -- Issue: if Ashley is armored, Leon's Chicago Typewriter reload animation would always be the special Mafia one, regardless of Leon's costum"
+Misc.cpp,880,cObjTompson::moveReload,src/wep12/objTompson.cpp,0xB,0051C75B,0051D9CB,"Chicago Typewriter -- Issue: if Ashley is armored, Leon's Chicago Typewriter reload animation would always be the special Mafia one, regardless of Leon's costum"
+Misc.cpp,881,cObjTompson::moveReload,src/wep12/objTompson.cpp,0xF,0051C75F,0051D9CF,"Chicago Typewriter -- Issue: if Ashley is armored, Leon's Chicago Typewriter reload animation would always be the special Mafia one, regardless of Leon's costum"
+Misc.cpp,887,SubScreenTask,src/Sscrn/ss_main.cpp,0x3E6,003731A6,00374236,Workaround crashes caused by some Ada costumes not working with certain weapons. Only seems to affect the inventory screen.
+Misc.cpp,915,SubScreenTask,src/Sscrn/ss_main.cpp,0x3E3,003731A3,00374233,Workaround crashes caused by some Ada costumes not working with certain weapons. Only seems to affect the inventory screen.
+Misc.cpp,915,SubScreenTask,src/Sscrn/ss_main.cpp,0x3EA,003731AA,0037423A,Workaround crashes caused by some Ada costumes not working with certain weapons. Only seems to affect the inventory screen.
+Misc.cpp,944,playerModelInit,src/Sscrn/ss_model.cpp,0x0,00386100,003871C0,playerModelInit -> Same as before.
+Misc.cpp,944,playerModelInit,src/Sscrn/ss_model.cpp,0x7,00386107,003871C7,playerModelInit -> Same as before.
+Misc.cpp,972,SsPzzlMain::move,src/Sscrn/ss_pzzl.cpp,0x325,0038A825,0038B8E5,"SsPzzlMain::move -> Same as before, but for when changing weapons in the inventory."
+Misc.cpp,972,SsPzzlMain::move,src/Sscrn/ss_pzzl.cpp,0x32C,0038A82C,0038B8EC,"SsPzzlMain::move -> Same as before, but for when changing weapons in the inventory."
+Misc.cpp,982,Event::ExeBeginEvt,src/game/event.cpp,0xBC,00225B8C,00225CBC,Mafia Leon on cutscenes
+Misc.cpp,985,PlClothMoveLeon,src/game/pl_cloth.cpp,0x1F,0027F98F,0027FC0F,Mafia Leon on cutscenes
+Misc.cpp,1030,ConfigReadINI,src/Hap/gx.cpp,0x323,00549543,0054A7B3,Hook function to read the FPS value from config.ini
+Misc.cpp,1030,ConfigReadINI,src/Hap/gx.cpp,0x329,00549549,0054A7B9,Hook function to read the FPS value from config.ini
+Misc.cpp,1048,wep09_r3_fire00,src/wep09/pl_rifle.cpp,0x193,00520B63,00521DD3,Add screenshake effect to scoped rifle shots
+Misc.cpp,1048,wep09_r3_fire00,src/wep09/pl_rifle.cpp,0x199,00520B69,00521DD9,Add screenshake effect to scoped rifle shots
+Misc.cpp,1055,cCard::MainLoop,src/Hap/HapCard.cpp,0x12C,00561F9C,0056332C,find cCard functbl (tbl.1654)
+Misc.cpp,1065,systemStartInit,src/game/main.cpp,0x33,00252793,00252903,Hook setLanguage func
+Misc.cpp,1072,WinMain,src/game/main.cpp,0x6B,002537AB,0025391B,"JP build is missing whole setLanguage func, hook systemStartInit instead"
+Misc.cpp,1081,cCard::saveFileCheck,src/Hap/HapCard.cpp,0x1E0,0055E410,0055F6B0,"Without this, game decides not to read in savegames for some reason"
+Misc.cpp,1089,titleLogo,src/game/title.cpp,0x88,002D49A8,002D5108,Option to skip the intro logos when starting up the game
+Misc.cpp,1091,titleLogo,src/game/title.cpp,0x96,002D49B6,002D5116,Option to skip the intro logos when starting up the game
+Misc.cpp,1106,titleWarning,src/game/title.cpp,0x67,002D4807,002D4F67,Skip titleWarning fade-in
+Misc.cpp,1115,titleLogo,src/game/title.cpp,0x21D,002D4B3D,002D529D,Skip logo fade-in
+Misc.cpp,1124,titleStart,src/game/title.cpp,0x364,002DEC14,002DF569,"Skip key checks on ""PRESS ANY KEY"" screen"
+Misc.cpp,1145,titleStart,src/game/title.cpp,0x362,002DEC12,002DF567,"Skip key checks on ""PRESS ANY KEY"" screen"
+Misc.cpp,1145,titleStart,src/game/title.cpp,0x369,002DEC19,002DF56E,"Skip key checks on ""PRESS ANY KEY"" screen"
+Misc.cpp,1149,cCard::loadMain,src/Hap/HapCard.cpp,0x94,0055EF64,00560204,Remove delays from cCard::loadMain
+Misc.cpp,1150,cCard::loadMain,src/Hap/HapCard.cpp,0x402,0055F2D2,00560572,Remove delays from cCard::loadMain
+Misc.cpp,1160,cCard::exit,src/Hap/HapCard.cpp,0x1C2,0055CC52,0055DEE2,cCard: patch FadeSet time to speed up entering/exiting save menu
+Misc.cpp,1162,cCard::initialize,src/Hap/HapCard.cpp,0x101,0055D6C1,0055E95F,cCard: patch FadeSet time to speed up entering/exiting save menu
+Misc.cpp,1166,cCard::firstCheck10,src/Hap/HapCard.cpp,0x150,00561A50,00562D82,"cCard::firstCheck10: skip timer check, speeds up initial ""Loading, please wait..."" text"
+Misc.cpp,1174,cCard::saveMain,src/Hap/HapCard.cpp,0x11E,0055F58E,0056082E,cCard::saveMain
+Misc.cpp,1175,cCard::saveMain,src/Hap/HapCard.cpp,0x252,0055F6C2,00560962,cCard::saveMain
+Misc.cpp,1182,cCard::saveMain,src/Hap/HapCard.cpp,0x283,0055F6F3,00560993,"zero cCard::saveMain tick count check, related to the typewriter animation"
+Misc.cpp,1183,cCard::saveMain,src/Hap/HapCard.cpp,0x2C5,0055F735,005609D5,"zero cCard::saveMain tick count check, related to the typewriter animation"
+Misc.cpp,1184,cCard::createSysfile,src/Hap/HapCard.cpp,0x215,00561D55,005630E5,"zero cCard::saveMain tick count check, related to the typewriter animation"
+Misc.cpp,1187,cCard::saveMain,src/Hap/HapCard.cpp,0x341,0055F7B1,00560A51,"nop key check to let save screen exit by itself (no ""successful message!"")"
+Misc.cpp,1194,FadeSet,src/game/fade.cpp,0x13,0022B7B3,0022B8E3,could be worth adding as a [DEBUG] option since it might be able to speed up a lot of places
+Misc.cpp,1208,titleMain,src/game/title.cpp,0x2BF,002DF56F,002DFECF,"Speed up ""quit game"" fade"
+Misc.cpp,1235,titleMain,src/game/title.cpp,0x2BE,002DF56E,002DFECE,"Speed up ""quit game"" fade"
+Misc.cpp,1294,SellMenuSelect::move,src/Sscrn/ss_shop.cpp,0x35,00396DA5,00397E95,SellMenuSelect::move
+Misc.cpp,1294,SellMenuSelect::move,src/Sscrn/ss_shop.cpp,0x3C,00396DAC,00397E9C,SellMenuSelect::move
+Misc.cpp,1298,LvUpMenuSelect::move,src/Sscrn/ss_shop.cpp,0x3F,00397E9F,00398F8F,LvUpMenuSelect::move
+Misc.cpp,1298,LvUpMenuSelect::move,src/Sscrn/ss_shop.cpp,0x46,00397EA6,00398F96,LvUpMenuSelect::move
+Misc.cpp,1302,BuyMenuSelect::move,src/Sscrn/ss_shop.cpp,0x32,00397222,00398312,BuyMenuSelect::move
+Misc.cpp,1318,SsItemExamine::move,src/Sscrn/ss_main.cpp,0x4E7,00373CB7,00374D47,SsItemExamine::move
+Misc.cpp,1318,SsItemExamine::move,src/Sscrn/ss_main.cpp,0x4ED,00373CBD,00374D4D,SsItemExamine::move
+Misc.cpp,1320,SsItemExamine::move,src/Sscrn/ss_main.cpp,0x751,00373F21,00374FB1,code we overwrote
+Misc.cpp,1329,cPlLeon::initCloth,src/game/pl_leon.cpp,0xC,0035370C,0035463C,"(Raz0r trainer overwrites this patch every frame for some reason, too bad)"
+Misc.cpp,1330,cPlLeon::moveCloth,src/game/pl_leon.cpp,0xC,0035373C,0035466C,"(Raz0r trainer overwrites this patch every frame for some reason, too bad)"
+Misc.cpp,1341,r315_TanaOpened,src/st3/r315.cpp,0x3E,003FE0FE,003FF31E,"that fix was fortunate for us though since it made the (very subtle) issue easier to spot, but would have been better if issue wasn't there in first place..."
+Misc.cpp,1362,ShapeMove,src/game/shape.cpp,0x10C,002CB92C,002CBFDC,"There is a flag check in that func that can force it to 0 instead, but that flag can affect some other things too, so it's better to hook it & check if below 0 "
+Misc.cpp,1362,ShapeMove,src/game/shape.cpp,0x112,002CB932,002CBFE2,"There is a flag check in that func that can force it to 0 instead, but that flag can affect some other things too, so it's better to hook it & check if below 0 "
+Misc.cpp,1369,emBarredDmCk,src/game/emBarred.cpp,0x1B2,001BD602,001BD732,Fix GetEtcFlgPtr crashes for R6XX/R7XX rooms (see comment above GetEtcFlgPtr_Hook)
+Misc.cpp,1378,emBarredDmCk,src/game/emBarred.cpp,0x1A8,001BD5F8,001BD728,Fix GetEtcFlgPtr crashes for R6XX/R7XX rooms (see comment above GetEtcFlgPtr_Hook)
+Misc.cpp,1405,listRangeCheck,src/Sscrn/ss_shop.cpp,0x0,0038E9E0,0038FAA0,"We'll change the selected idx before listRangeCheck is ran on it, which allows position to be updated for us correctly"
+Misc.cpp,1405,listRangeCheck,src/Sscrn/ss_shop.cpp,0x6,0038E9E6,0038FAA6,"We'll change the selected idx before listRangeCheck is ran on it, which allows position to be updated for us correctly"
+Misc.cpp,1429,BuyMenuSelect::move,src/Sscrn/ss_shop.cpp,0x15C,0039734C,0039843C,"(since there's not really a good way to hook it, and our change makes it obsolete anyway)"
+Misc.cpp,1429,BuyMenuSelect::move,src/Sscrn/ss_shop.cpp,0x170,00397360,00398450,"(since there's not really a good way to hook it, and our change makes it obsolete anyway)"
+Misc.cpp,1450,LvUpMenuSelect::move,src/Sscrn/ss_shop.cpp,0x1A9,00398009,003990F9,"(since there's not really a good way to hook it, and our change makes it obsolete anyway)"
+Misc.cpp,1450,LvUpMenuSelect::move,src/Sscrn/ss_shop.cpp,0x1BD,0039801D,0039910D,"(since there's not really a good way to hook it, and our change makes it obsolete anyway)"
+Misc.cpp,1466,em31_R1_Die_Normal,src/em31/em31.cpp,0x3B3,000EDB73,000EDC33,More info at https://github.com/nipkownix/re4_tweaks/issues/331
+ModExpansion.cpp,152,SceAtCheckSystemItemSet,src/game/sce_at.cpp,0x106,002B55C6,002B5C26,Hook ESL-loading functions so we can add extended scale/speed parameters
+ModExpansion.cpp,157,R10fInit,src/st1/r10f.cpp,0x1F8,004ABDA8,004AD018,Hook ESL-loading functions so we can add extended scale/speed parameters
+ModExpansion.cpp,162,EmSetFromList,src/game/em_set.cpp,0x22E,001B19BE,001B1AEE,Hook ESL-loading functions so we can add extended scale/speed parameters
+ModExpansion.cpp,168,EtcModelSet,src/game/EtcModel.cpp,0x7A,0021CF3A,0021D06A,(why doesn't game do this already? ETS data already has a field specifically for scale...)
+ModExpansion.cpp,176,EtcModelSet,src/game/EtcModel.cpp,0x5,0021CEC5,0021CFF5,"(game only allows EtcModelNo_2 values 0x40 and below anyway, so the byte was pretty much wasted...)"
+MotionFixes.cpp,587,MotionMoveCore,src/game/motion.cpp,0x295,00261185,002613F5,Rotation channels (kind 2):
+MotionFixes.cpp,594,MotionMoveCore,src/game/motion.cpp,0x2F2,002611E2,00261452,"loc_662029, the rotation's plain HermiteInterpolation:"
+MotionFixes.cpp,599,MotionMoveCore,src/game/motion.cpp,0x585,00261475,002616E5,IK chain rotations (kind 0x10/0x20):
+MotionFixes.cpp,603,MotionMoveCore,src/game/motion.cpp,0x4E0,002613D0,00261640,Positions:
+MotionFixes.cpp,607,MotionMoveCore,src/game/motion.cpp,0x550,00261440,002616B0,Scale:
+MotionFixes.cpp,611,WinMain,src/game/main.cpp,0x7AD,00253EED,0025405D,WinMain's frame loop
+MotionFixes.cpp,616,Trans,src/game/trans.cpp,0xCB,002EA85B,002EB1BB,"Trans, ObjMgr's alive list"
+MotionFixes.cpp,620,Trans,src/game/trans.cpp,0x108,002EA898,002EB1F8,"Trans, EmMgr's alive list:"
+MotionFixes.cpp,624,cModel::matUpdate,src/game/model.cpp,0x4D,0025C1DD,0025C44D,cModel::matUpdate
+MouseTurning.cpp,130,PlWepLockCtrl,src/game/pl_wep.cpp,0x43B,0028764B,002878CB,else
+MouseTurning.cpp,158,PadRead,src/game/pad.cpp,0x1266,00566636,005679C6,Keep CameraXpos at 0f while isMouseTurnEnabled
+MouseTurning.cpp,158,PadRead,src/game/pad.cpp,0x126C,0056663C,005679CC,Keep CameraXpos at 0f while isMouseTurnEnabled
+MouseTurning.cpp,162,cPlayer::actionSelect,src/game/pl_class.cpp,0x117,0027C4B7,0027C737,Trigger left turn
+MouseTurning.cpp,166,cPlayer::actionSelect,src/game/pl_class.cpp,0xF3,0027C493,0027C713,Trigger right turn
+MouseTurning.cpp,205,pl_R1_Turn,src/game/player.cpp,0xA7,003621E7,00363127,pl_R1_Turn (left and right separated) TODO: Combine them?
+MouseTurning.cpp,205,pl_R1_Turn,src/game/player.cpp,0xAC,003621EC,0036312C,pl_R1_Turn (left and right separated) TODO: Combine them?
+MouseTurning.cpp,243,pl_R1_Turn,src/game/player.cpp,0x5A,0036219A,003630DA,"Very lucky for us, but I'm not sure what the real intent of this value/flag even is"
+MouseTurning.cpp,243,pl_R1_Turn,src/game/player.cpp,0x5F,0036219F,003630DF,"Very lucky for us, but I'm not sure what the real intent of this value/flag even is"
+MouseTurning.cpp,255,pl_R1_Turn180,src/game/player.cpp,0x15,00362285,003631C5,pl_R1_Turn180
+MouseTurning.cpp,255,pl_R1_Turn180,src/game/player.cpp,0x1C,0036228C,003631CC,pl_R1_Turn180
+MouseTurning.cpp,268,pl_R1_Walk,src/game/player.cpp,0x1,003617F1,00362731,pl_R1_Walk
+MouseTurning.cpp,268,pl_R1_Walk,src/game/player.cpp,0x6,003617F6,00362736,pl_R1_Walk
+MouseTurning.cpp,281,pl_R1_Run,src/game/player.cpp,0x1,00361C31,00362B71,pl_R1_Run
+MouseTurning.cpp,281,pl_R1_Run,src/game/player.cpp,0x6,00361C36,00362B76,pl_R1_Run
+MouseTurning.cpp,291,pl_R1_Back,src/game/player.cpp,0x5B,00361B3B,00362A7B,pl_R1_Back
+MouseTurning.cpp,291,pl_R1_Back,src/game/player.cpp,0x62,00361B42,00362A82,pl_R1_Back
+MouseTurning.cpp,296,knife_r3_down10,src/game/pl_knife.cpp,0x14F,0035254F,0035347F,Cancel the Knife_r3_down animation if we move the mouse (indicating we want to turn ASAP)
+MouseTurning.cpp,305,knife_r3_down10,src/game/pl_knife.cpp,0x14E,0035254E,0035347E,Cancel the Knife_r3_down animation if we move the mouse (indicating we want to turn ASAP)
+MouseTurning.cpp,305,knife_r3_down10,src/game/pl_knife.cpp,0x153,00352553,00353483,Cancel the Knife_r3_down animation if we move the mouse (indicating we want to turn ASAP)
+QTEFixes.cpp,101,cActionButton::checkButton,src/game/act_btn.cpp,0x403,00189A23,00189B03,QTEactive pointer
+QTEFixes.cpp,105,cActionButton::move,src/game/act_btn.cpp,0xA6,00189F06,00189FE6,Hook cActionButton_checkButton
+QTEFixes.cpp,124,cActionButton::move,src/game/act_btn.cpp,0x8C,00189EEC,00189FCC,Hook cActionButton::move to hide the prompts if the QTE is automatic
+QTEFixes.cpp,124,cActionButton::move,src/game/act_btn.cpp,0x93,00189EF3,00189FD3,Hook cActionButton::move to hide the prompts if the QTE is automatic
+QTEFixes.cpp,129,plemRockEscape,src/game/emrock.cpp,0x4DC,001D8D9C,001D8ECC,Running from boulders
+QTEFixes.cpp,137,pl0f_plboat_R2_Swim,src/pl0f/pl0f.cpp,0x4C1,004F0D51,004F1FC1,Swimming back to the boat
+QTEFixes.cpp,141,Event::ExecActBtn,src/game/event.cpp,0x4F,00220EDF,0022100F,Cutting the rope
+QTEFixes.cpp,148,em2b_R1_Dm_Parasite,src/em2b/em2b.cpp,0x23A,000BC4AA,000BC56A,First
+QTEFixes.cpp,152,plem2b_AtkParasite,src/em2b/em2b.cpp,0x487,000B5307,000B53C7,Second
+QTEFixes.cpp,156,plem2b_AtkParasite,src/em2b/em2b.cpp,0x550,000B53D0,000B5490,Third
+QTEFixes.cpp,162,plobjTrolleyEscape,src/game/objTrolley.cpp,0x2F5,0033A025,0033AF15,Climbing up after the minecart ride
+QTEFixes.cpp,169,ButtonCount,src/st2/r226.cpp,0x14F,00456DFF,0045806F,Mashing
+QTEFixes.cpp,175,r226_playerRunMovePassage,src/st2/r226.cpp,0x2CA,00458BBA,00459E2A,Key.leftTrigger_A
+QTEFixes.cpp,212,r226_playerRunMovePassage,src/st2/r226.cpp,0x2C8,00458BB8,00459E28,Key.leftTrigger_A
+QTEFixes.cpp,212,r226_playerRunMovePassage,src/st2/r226.cpp,0x2CF,00458BBF,00459E2F,Key.leftTrigger_A
+QTEFixes.cpp,216,r226_playerRunMovePassage,src/st2/r226.cpp,0x2AE,00458B9E,00459E0E,Key.rightTrigger_B
+QTEFixes.cpp,253,r226_playerRunMovePassage,src/st2/r226.cpp,0x2AC,00458B9C,00459E0C,Key.rightTrigger_B
+QTEFixes.cpp,253,r226_playerRunMovePassage,src/st2/r226.cpp,0x2B3,00458BA3,00459E13,Key.rightTrigger_B
+QTEFixes.cpp,257,r226_playerRunMovePassage,src/st2/r226.cpp,0x290,00458B80,00459DF0,Both keys
+QTEFixes.cpp,261,r226_playerRunMoveBridge,src/st2/r226.cpp,0x1CA,00458FDA,0045A24A,Both keys
+QTEFixes.cpp,268,r226_playerRunMoveBridge,src/st2/r226.cpp,0x41C,0045922C,0045A49C,Climbing up after running from Salazar's statue
+QTEFixes.cpp,269,r226_playerRunMoveBridge,src/st2/r226.cpp,0x5AB,004593BB,0045A62B,Climbing up after running from Salazar's statue
+QTEFixes.cpp,275,Evt_R317S13_Func,src/st3/r317.cpp,0x2C4,00402A44,00403C64,Last QTE from the Krauser knife fight
+QTEFixes.cpp,318,R318EventLaserMove,src/st3/r318.cpp,0x8BE,00405B5E,00406D7E,Key.leftTrigger_A
+QTEFixes.cpp,318,R318EventLaserMove,src/st3/r318.cpp,0x8C5,00405B65,00406D85,Key.leftTrigger_A
+QTEFixes.cpp,321,R318EventLaserMove,src/st3/r318.cpp,0xB2F,00405DCF,00406FEF,Clear both flags
+QTEFixes.cpp,321,R318EventLaserMove,src/st3/r318.cpp,0xB36,00405DD6,00406FF6,Clear both flags
+QTEFixes.cpp,361,R318EventLaserMove,src/st3/r318.cpp,0x8B5,00405B55,00406D75,Key.rightTrigger_B
+QTEFixes.cpp,361,R318EventLaserMove,src/st3/r318.cpp,0x8BC,00405B5C,00406D7C,Key.rightTrigger_B
+QTEFixes.cpp,364,R318EventLaserMove,src/st3/r318.cpp,0xB26,00405DC6,00406FE6,Clear both flags
+QTEFixes.cpp,364,R318EventLaserMove,src/st3/r318.cpp,0xB2D,00405DCD,00406FED,Clear both flags
+QTEFixes.cpp,368,playerEscape03,src/st3/r318.cpp,0x3D0,00404EC0,004060E0,Last QTE
+QTEFixes.cpp,395,R332BridgeTask,src/st3/r332.cpp,0x2EC,003F736C,003F850C,Bridges during Saddler's final fight
+QTEFixes.cpp,395,R332BridgeTask,src/st3/r332.cpp,0x2F3,003F7373,003F8513,Bridges during Saddler's final fight
+QTEFixes.cpp,416,plemRockEscape,src/game/emrock.cpp,0x4E8,001D8DA8,001D8ED8,Running from boulders
+QTEFixes.cpp,416,plemRockEscape,src/game/emrock.cpp,0x4EE,001D8DAE,001D8EDE,Running from boulders
+QTEFixes.cpp,433,plobjTrolleyEscape,src/game/objTrolley.cpp,0x310,0033A040,0033AF30,Climbing up after the minecart ride
+QTEFixes.cpp,433,plobjTrolleyEscape,src/game/objTrolley.cpp,0x316,0033A046,0033AF36,Climbing up after the minecart ride
+QTEFixes.cpp,452,ButtonCount,src/st2/r226.cpp,0x15B,00456E0B,0045807B,Running from Salazar's statue
+QTEFixes.cpp,452,ButtonCount,src/st2/r226.cpp,0x165,00456E15,00458085,Running from Salazar's statue
+QTEFixes.cpp,468,r226_playerRunMoveBridge,src/st2/r226.cpp,0x42D,0045923D,0045A4AD,Climbing up after running from Salazar's statue
+QTEFixes.cpp,468,r226_playerRunMoveBridge,src/st2/r226.cpp,0x433,00459243,0045A4B3,Climbing up after running from Salazar's statue
+QTEFixes.cpp,469,r226_playerRunMoveBridge,src/st2/r226.cpp,0x5BC,004593CC,0045A63C,Climbing up after running from Salazar's statue
+QTEFixes.cpp,469,r226_playerRunMoveBridge,src/st2/r226.cpp,0x5C2,004593D2,0045A642,Climbing up after running from Salazar's statue
+QTEFixes.cpp,475,Evt_R317S13_Func,src/st3/r317.cpp,0x2CF,00402A4F,00403C6F,Last QTE from the Krauser knife fight
+QTEFixes.cpp,492,Evt_R317S13_Func,src/st3/r317.cpp,0x2CE,00402A4E,00403C6E,Last QTE from the Krauser knife fight
+QTEFixes.cpp,492,Evt_R317S13_Func,src/st3/r317.cpp,0x2D3,00402A53,00403C73,Last QTE from the Krauser knife fight
+QTEFixes.cpp,495,Evt_R317S13_Func,src/st3/r317.cpp,0x2D5,00402A55,00403C75,Last QTE from the Krauser knife fight
+QTEFixes.cpp,514,PadRead,src/game/pad.cpp,0xF5A,0056632A,005676BA,KEY_1 binding hook
+QTEFixes.cpp,514,PadRead,src/game/pad.cpp,0xF60,00566330,005676C0,KEY_1 binding hook
+QTEFixes.cpp,527,PadRead,src/game/pad.cpp,0xFBF,0056638F,0056771F,KEY_2 binding hook
+QTEFixes.cpp,527,PadRead,src/game/pad.cpp,0xFC5,00566395,00567725,KEY_2 binding hook
+QTEFixes.cpp,532,IDSystem::set,src/game/id_sys.cpp,0xCE3,00245173,002452AA,KEY_1 icon prompts
+QTEFixes.cpp,534,IDSystem::set,src/game/id_sys.cpp,0x1497,00245927,00245A5E,KEY_1 icon prompts
+QTEFixes.cpp,535,IDSystem::set,src/game/id_sys.cpp,0x1C83,00246113,0024624A,KEY_1 icon prompts
+QTEFixes.cpp,539,IDSystem::set,src/game/id_sys.cpp,0xB76,00245006,0024513D,KEY_2 icon prompts
+QTEFixes.cpp,540,IDSystem::set,src/game/id_sys.cpp,0xF4D,002453DD,00245514,KEY_2 icon prompts
+QTEFixes.cpp,541,IDSystem::set,src/game/id_sys.cpp,0x1303,00245793,002458CA,KEY_2 icon prompts
+QTEFixes.cpp,542,IDSystem::set,src/game/id_sys.cpp,0x1DC9,00246259,00246390,KEY_2 icon prompts
+Sofdec.cpp,125,cSofdec::ThreadMove,src/game/sofdec.cpp,0x24,002CD244,002CD9A4,SFD
+Sofdec.cpp,128,cSofdec::startApp,src/game/sofdec.cpp,0x48,002CBFF8,002CC738,SFD
+Sofdec.cpp,131,cSofdec::Move,src/game/sofdec.cpp,0x54,002CD0D4,002CD834,SFD
+Sofdec.cpp,134,cSofdec::allocTexMem,src/game/sofdec.cpp,0x5C,002CC75C,002CCEBC,SFD
+Sofdec.cpp,145,titleMain,src/game/title.cpp,0x85F,002DFB0F,002E046F,"Hook both cSofdec::Initialize calls in routine 7 inside titleMain so we can play GC demo videos, if they exist in BIO4/movies"
+Sofdec.cpp,147,titleMain,src/game/title.cpp,0x871,002DFB21,002E0481,"Hook both cSofdec::Initialize calls in routine 7 inside titleMain so we can play GC demo videos, if they exist in BIO4/movies"
+Sofdec.cpp,151,titleMain,src/game/title.cpp,0x833,002DFAE3,002E0443,Nop call to FadeKill that is messing with our custom fade
+Sofdec.cpp,217,titleStart,src/game/title.cpp,0x80,002DE930,002DF275,"This is not how it worked on the GC, since there wasn't a ""press any key"" screen there. Figured we should add it here regardless."
+Sofdec.cpp,217,titleStart,src/game/title.cpp,0x86,002DE936,002DF27B,"This is not how it worked on the GC, since there wasn't a ""press any key"" screen there. Figured we should add it here regardless."
+Sofdec.cpp,279,titleMain,src/game/title.cpp,0xA4,002DF354,002DFCB4,Hook titleMain to have a new demo video timer running in the main menu screen.
+Sofdec.cpp,279,titleMain,src/game/title.cpp,0xAA,002DF35A,002DFCBA,Hook titleMain to have a new demo video timer running in the main menu screen.
+Sofdec.cpp,296,cSofdec::SetupResolution,src/game/snd/snd_sub3.cpp,0x1D,0057D65D,0057EA3D,Get resolution and calculate new position
+Sofdec.cpp,326,cSofdec::SetupResolution,src/game/snd/snd_sub3.cpp,0x1C,0057D65C,0057EA3C,Get resolution and calculate new position
+Sofdec.cpp,326,cSofdec::SetupResolution,src/game/snd/snd_sub3.cpp,0x21,0057D661,0057EA41,Get resolution and calculate new position
+Sofdec.cpp,330,cSofdec::setCamera,src/game/sofdec.cpp,0x4D,002CBB2D,002CC1DD,Write new pointers to cSofdec::setCamera
+Sofdec.cpp,331,cSofdec::setCamera,src/game/sofdec.cpp,0x57,002CBB37,002CC1E7,Write new pointers to cSofdec::setCamera
+Sofdec.cpp,332,cSofdec::setCamera,src/game/sofdec.cpp,0x6B,002CBB4B,002CC1FB,Write new pointers to cSofdec::setCamera
+Sofdec.cpp,333,cSofdec::setCamera,src/game/sofdec.cpp,0x61,002CBB41,002CC1F1,Write new pointers to cSofdec::setCamera
+TitleMenu.cpp,78,titleMain,src/game/title.cpp,0x38,002DF2E8,002DFC48,hook the titleLoop call with our own reimplementation
+TitleMenu.cpp,82,titleMenuInit,src/game/title.cpp,0x897,002D8917,002D90FB,"don't reset scroll_add_5C in titleMenuInit, otherwise scrolling will reset when leaving submenus like 'Help & Options'"
+TitleMenu.cpp,95,titleSub,src/game/title.cpp,0x7E4,002DA114,002DA929,reset scroll_add_5C when leaving Assignment Ada & Mercenaries
+TitleMenu.cpp,95,titleSub,src/game/title.cpp,0x7EA,002DA11A,002DA92F,reset scroll_add_5C when leaving Assignment Ada & Mercenaries
+TitleMenu.cpp,108,titleAda,src/game/title.cpp,0x3B2,002DB182,002DB9D2,reset scroll_add_5C when leaving Separate Ways
+TitleMenu.cpp,108,titleAda,src/game/title.cpp,0x3B9,002DB189,002DB9D9,reset scroll_add_5C when leaving Separate Ways
+TitleMenu.cpp,125,titleSet,src/game/title.cpp,0x44,002D7D94,002D8554,Force the original title menu background on completed saves
+TitleMenu.cpp,125,titleSet,src/game/title.cpp,0x4B,002D7D9B,002D855B,Force the original title menu background on completed saves
+TitleMenu.cpp,142,titleMenuSelect,src/game/title.cpp,0x213,002D8DC3,002D95C3,"Skip difficulty select on a fresh system save while in NTSC mode, or when OverrideDifficulty is enabled"
+TitleMenu.cpp,142,titleMenuSelect,src/game/title.cpp,0x218,002D8DC8,002D95C8,"Skip difficulty select on a fresh system save while in NTSC mode, or when OverrideDifficulty is enabled"
+TitleMenu.cpp,146,titleMain,src/game/title.cpp,0xC9,002DF379,002DFCD9,Japanese: ignore language_8 check in the TTL_CMD_START case
+TitleMenu.cpp,335,titleAda,src/game/title.cpp,0x38F,002DB15F,002DB9AF,"TODO: support Assignment Ada as well. Not possible with this method currently, as all the difficulty select textures get unloaded in titleSub."
+TitleMenu.cpp,335,titleAda,src/game/title.cpp,0x4E9,002DB2B9,002DBB09,"TODO: support Assignment Ada as well. Not possible with this method currently, as all the difficulty select textures get unloaded in titleSub."
+TitleMenu.cpp,358,gameInit,src/game/game.cpp,0x171,0023D5D1,0023D701,gameInit: don't overwrite Professional mode difficulty for Separate Ways or Assignment Ada
+TitleMenu.cpp,358,gameInit,src/game/game.cpp,0x186,0023D5E6,0023D716,gameInit: don't overwrite Professional mode difficulty for Separate Ways or Assignment Ada
+ToolMenu.cpp,355,DbMenuExitAfterCheck,src/game/db_menu.cpp,0x9B,001A781B,001A792B,(as these unlocks seem kinda strange)
+ToolMenu.cpp,358,GameTask,src/game/game.cpp,0x31,0023DD21,0023DE51,(as these unlocks seem kinda strange)
+ToolMenu.cpp,361,_GXLoadImage,src/Hap/gx.cpp,0x0,0053B560,0053C7D0,(as these unlocks seem kinda strange)
+ToolMenu.cpp,364,GX_ScreenDisp,src/Hap/gx_queue.cpp,0x0,00556A10,00557C80,(as these unlocks seem kinda strange)
+ToolMenu.cpp,367,titleInit,src/game/title.cpp,0x25,002D46C5,002D4E25,(as these unlocks seem kinda strange)
+ToolMenu.cpp,370,titleSub,src/game/title.cpp,0x1A1,002D9AD1,002DA2E1,(as these unlocks seem kinda strange)
+ToolMenu.cpp,373,cCard::getUseMemSize,src/Hap/HapCard.cpp,0x4D,00559EFD,0055B16D,(as these unlocks seem kinda strange)
+ToolMenu.cpp,376,FlagEdit_die,src/game/t_flag.cpp,0x0,002D0670,002D0DD0,(as these unlocks seem kinda strange)
+ToolMenu.cpp,377,FlagEdit_die,src/game/t_flag.cpp,0x14,002D0684,002D0DE4,(as these unlocks seem kinda strange)
+ToolMenu.cpp,383,cActionButton::checkButton,src/game/act_btn.cpp,0x35,00189655,00189735,(as these unlocks seem kinda strange)
+ToolMenu.cpp,387,cDataUnit::setClear,src/game/datactrl.cpp,0x36,001A5456,001A5546,(as these unlocks seem kinda strange)
+ToolMenu.cpp,391,roomJumpInit,src/game/room_jmp.cpp,0x36,002AEBB6,002AF166,(as these unlocks seem kinda strange)
+ToolMenu.cpp,395,dbMenuGetMenuNo,src/game/db_menu.cpp,0x5,001A6FA5,001A7095,(as these unlocks seem kinda strange)
+ToolMenu.cpp,407,WinMain,src/game/main.cpp,0xA1,002537E1,00253951,Hook systemRestartInit so we can make it load in roomInfo.dat
+ToolMenu.cpp,416,FlagEdit,src/game/t_flag.cpp,0x5D,002D0C1D,002D137D,Hook FlagEdit so we can slow it down by only exposing buttons to it when button state has changed at all
+ToolMenu.cpp,425,MenuTask,src/game/db_menu.cpp,0x0,001A7620,001A7730,(which could make game hang if this causes us to try opening tool-menu when it's already open...)
+ToolMenu.cpp,428,DbMenuExec,src/game/db_menu.cpp,0x7A,001A774A,001A785A,(which could make game hang if this causes us to try opening tool-menu when it's already open...)
+ToolMenu.cpp,431,roomJumpExit2,src/game/room_jmp.cpp,0x62,002AE902,002AEEB2,(which could make game hang if this causes us to try opening tool-menu when it's already open...)
+ToolMenu.cpp,450,Hap_eprintf,src/game/room_jmp.cpp,0x0,002AE6C0,002AEC70,(required for debug-menu to be able to draw itself)
+ToolMenu.cpp,454,titleInit,src/game/title.cpp,0x20,002D46C0,002D4E20,Hook titleInit to make it load dbgFont for us
+ToolMenu.cpp,468,titleInit,src/game/title.cpp,0x1E,002D46BE,002D4E1E,Hook titleInit to make it load dbgFont for us
+ToolMenu.cpp,475,move,src/game/db_menu.cpp,0x19B,001A731B,001A741C,Allow tool-menu selection with X / A
+ToolMenu.cpp,478,move,src/game/db_menu.cpp,0x16E,001A72EE,001A73EF,Change tool-menu return button to B / Back
+ToolMenu.cpp,481,FlagEdit_move,src/game/t_flag.cpp,0x2F6,002D0A26,002D1186,Allow flag toggle with X/A
+ToolMenu.cpp,484,FlagEdit_move,src/game/t_flag.cpp,0x397,002D0AC7,002D1227,Change flag-menu return button to B/Back
+ToolMenu.cpp,487,roomJumpMove,src/game/room_jmp.cpp,0x159,002AED99,002AF3EA,Allow area jump with X/A/Start
+ToolMenu.cpp,490,roomJumpMove,src/game/room_jmp.cpp,0x168,002AEDA8,002AF3F9,Change area jump return button to B/Back
+ToolMenu.cpp,505,FlagEdit_move,src/game/t_flag.cpp,0x1EA,002D091A,002D107A,"patch it to ""mov eax, edi; xor edi, 1; nop"", to swap which part of 32-bit dword to read from"
+ToolMenu.cpp,507,FlagEdit_move,src/game/t_flag.cpp,0x1F9,002D0929,002D1089,"patch it to ""mov eax, edi; xor edi, 1; nop"", to swap which part of 32-bit dword to read from"
+ToolMenu.cpp,510,FlagEdit_move,src/game/t_flag.cpp,0x28B,002D09BB,002D111B,patch loop to jump to start of our patched code
+ToolMenu.cpp,517,FlagEdit_move,src/game/t_flag.cpp,0x340,002D0A70,002D11D0,Fixes for off-screen FlagEdit text
+ToolMenu.cpp,520,FlagEdit_move,src/game/t_flag.cpp,0x359,002D0A89,002D11E9,Fixes for off-screen FlagEdit text
+ToolMenu.cpp,523,FlagEdit_move,src/game/t_flag.cpp,0x383,002D0AB3,002D1213,Fixes for off-screen FlagEdit text
+ToolMenu.cpp,526,FlagEdit_move,src/game/t_flag.cpp,0x25B,002D098B,002D10EB,Fixes for off-screen FlagEdit text
+ToolMenu.cpp,529,FlagEdit_move,src/game/t_flag.cpp,0x2C1,002D09F1,002D1151,Fixes for off-screen FlagEdit text
+ToolMenuDebug.cpp,135,MenuTask,src/game/db_menu.cpp,0x75,001A7695,001A77A5,Move
+ToolMenuDebug.cpp,141,RoomJump,src/game/room_jmp.cpp,0x16,002AF126,002AF786,roomJump
+ToolMenuLights.cpp,270,TaskSleep,src/game/scheduler.cpp,0x0,002C41B0,002C4860,selection cursor
+ToolMenuLights.cpp,273,TaskChain,src/game/scheduler.cpp,0x0,002C42A0,002C4950,selection cursor
+Trainer.cpp,449,WinMain,src/game/main.cpp,0x6BA,00253DFA,00253F6A,Remove bzero call that clears debug flags every frame for some reason
+Trainer.cpp,457,gameRoomInit,src/game/game.cpp,0x37,0023BB37,0023BC67,For now we'll just patch out the code that sets up those flags
+Trainer.cpp,459,gameRoomInit,src/game/game.cpp,0x43,0023BB43,0023BC73,For now we'll just patch out the code that sets up those flags
+Trainer.cpp,466,gameRoomMemInit,src/game/game.cpp,0xC0,0023A1B0,0023A2E0,patch out the code responsible so players trainer settings won't get reset between rooms
+Trainer.cpp,468,gameRoomMemInit,src/game/game.cpp,0xC9,0023A1B9,0023A2E9,patch out the code responsible so players trainer settings won't get reset between rooms
+Trainer.cpp,475,LifeDownSet2,src/game/em_sub.cpp,0x50,001B4E10,001B4F40,LifeDownSet2 patch
+Trainer.cpp,482,PlGachaGet,src/game/pl_sub.cpp,0x0,00280120,002803A0,PlGachaGet patch
+Trainer.cpp,489,PlGachaMove,src/game/pl_sub.cpp,0x0,0027FF00,00280180,PlGachaMove patch (prevents button prompt when grabbed)
+Trainer.cpp,496,em10AtkCk,src/em10/em10.cpp,0x0,00054F20,00054FE0,em10AtkCk
+Trainer.cpp,503,em10TorchFrameAtkCk,src/em10/em10.cpp,0x0,00056270,00056330,em10TorchFrameAtkCk
+Trainer.cpp,509,emBarrelRollHitCk,src/game/embarrel.cpp,0x0,001C0670,001C07A0,em10TorchFrameAtkCk
+Trainer.cpp,516,em10DragonFireCk,src/em10/em10.cpp,0x0,00056410,000564D0,em10DragonFireCk
+Trainer.cpp,523,em10_R1_NeckHang,src/em10/em10.cpp,0x0,00072390,00072450,em10_R1_NeckHang
+Trainer.cpp,530,em10_R1_NeckHang_Ashley,src/em10/em10.cpp,0x0,0003F640,0003F700,em10_R1_NeckHang_Ashley
+Trainer.cpp,537,em10_R1_Bombhold,src/em10/em10.cpp,0x0,0004F110,0004F1D0,em10_R1_Bombhold
+Trainer.cpp,544,em10_R1_Backhold,src/em10/em10.cpp,0x0,00073020,000730E0,em10_R1_Backhold
+Trainer.cpp,551,em22_R1_JumpAtkHit,src/em22/em22.cpp,0x0,00091BA0,00091C60,em22_R1_JumpAtkHit
+Trainer.cpp,558,em22_R1_ParaAtkHit,src/em22/em22.cpp,0x0,000924E0,000925A0,em22_R1_ParaAtkHit
+Trainer.cpp,565,em25_R1_Bite,src/em25/em25.cpp,0x0,0009C5D0,0009C690,em25_R1_Bite
+Trainer.cpp,572,em2a_R1_Trap1Bite,src/em2a/em2a.cpp,0x0,000A9410,000A94D0,em2a_R1_Trap1Bite
+Trainer.cpp,579,em2d_R1_JumpKickHit,src/em2d/em2d.cpp,0x0,000D89F0,000D8AB0,em2d_R1_JumpKickHit
+Trainer.cpp,586,em2d_R1_JumpAtkHit,src/em2d/em2d.cpp,0x0,000E1520,000E15E0,em2d_R1_JumpAtkHit
+Trainer.cpp,593,em2d_R1_A_CatchKick,src/em2d/em2d.cpp,0x0,000E34A0,000E3560,em2d_R1_A_CatchKick
+Trainer.cpp,600,em2d_R1_A_CatchHit,src/em2d/em2d.cpp,0x0,000E3730,000E37F0,em2d_R1_A_CatchHit
+Trainer.cpp,607,em31_R1_CatchHit,src/em31/em31.cpp,0x0,000F3E90,000F3F50,em31_R1_CatchHit
+Trainer.cpp,613,em31_R1_StepCatchHit,src/em31/em31.cpp,0x0,000F4240,000F4300,em31_R1_CatchHit
+Trainer.cpp,620,em35_R1_CatchHit,src/em35/em35.cpp,0x0,00119E20,00119EE0,em35_R1_CatchHit
+Trainer.cpp,627,em36_R1_CatchHit,src/em36/em36.cpp,0x0,0012DA70,0012DB30,em36_R1_CatchHit
+Trainer.cpp,634,em36_R1_SpineCatchHit,src/em36/em36.cpp,0x0,0012E550,0012E610,em36_R1_SpineCatchHit
+Trainer.cpp,641,em39_R1_KnifeHit,src/em39/em39.cpp,0x0,0014C660,0014C720,em39_R1_KnifeHit
+Trainer.cpp,648,em39_R1_Knife4Atk,src/em39/em39.cpp,0x0,0014CDF0,0014CEB0,em39_R1_Knife4Atk
+Trainer.cpp,655,em39_R1_br_T_Kick,src/em39/em39.cpp,0x0,00152030,001520F0,em39_R1_br_T_Kick
+Trainer.cpp,662,em39_R1_br_T_LowKick,src/em39/em39.cpp,0x0,00152160,00152220,em39_R1_br_T_LowKick
+Trainer.cpp,669,em3c_R1_AtkWait,src/em3c/em3c.cpp,0x16E,00169C5E,00169D3E,em3c_R1_AtkWait
+Trainer.cpp,676,em3f_applyPlayerDamage_176820,src/em3f/em3f.cpp,0x0,00175C20,00175D00,sub_576900
+Trainer.cpp,683,em3f_act_motion_17A590,src/em3f/em3f.cpp,0x0,00179990,00179A70,sub_57A670
+Trainer.cpp,690,EmAtkSetDamagePL,src/game/em_sub.cpp,0x0,001B5470,001B55A0,EmAtkSetDamagePL
+Trainer.cpp,697,PlBombHitCk,src/game/em_sub.cpp,0x0,001BB160,001BB290,PlBombHitCk
+Trainer.cpp,704,EmAtkHitCk,src/game/em_sub.cpp,0x0,001BD0F0,001BD220,EmAtkHitCk
+Trainer.cpp,711,cPlayer::dmgCheck,src/game/pl_class.cpp,0x0,0027E070,0027E2F0,cPlayer::dmgCheck
+Trainer.cpp,718,cSubChar::dmgCheck,src/game/pl_npc.cpp,0x0,003563C0,00357300,cSubChar::dmgCheck
+Trainer.cpp,725,cSubChar::damageCheck,src/game/pl_npc.cpp,0x0,0035D2B0,0035E1F0,cSubChar::damageCheck
+Trainer.cpp,732,sceAtFunc_damage,src/game/sce_at.cpp,0x0,002B2BE0,002B3240,sceAtFunc_damage
+Trainer.cpp,739,Obj41AtkCk,src/game/obj26.cpp,0x0,003287C0,003296B0,Obj41AtkCk
+Trainer.cpp,749,LifeDownSet2,src/game/em_sub.cpp,0x3AA,001B516A,001B529A,LifeDownSet2 patch
+Trainer.cpp,758,cItemMgr::trigger_0,src/game/item.cpp,0xF3,00307BC3,003085E3,DBG_INF_BULLET
+Trainer.cpp,764,cItemMgr::dump_0,src/game/item.cpp,0x1A,003072AA,00307CCA,DBG_INF_BULLET
+Trainer.cpp,776,em10_R1_Wait,src/em10/em10.cpp,0x199,00077819,000778D9,"RouteCk / em10RouteCk also seem involved with searching/routing to player, but patching those can make Em movement buggy..."
+Trainer.cpp,785,em36AtkRtnCk,src/em36/em36.cpp,0x0,00129B00,00129BC0,"Em36 checks pPL->pos_94 directly inside em36AtkRtnCk, workaround by patching	it to immediately return"
+Trainer.cpp,809,emMove,src/game/em.cpp,0x94,001AEAE4,001AEC14,"This gets set inside emMove func, hook it so we can override it with a massive distance if flag set"
+Trainer.cpp,809,emMove,src/game/em.cpp,0x9A,001AEAEA,001AEC1A,"This gets set inside emMove func, hook it so we can override it with a massive distance if flag set"
+Trainer.cpp,810,EmSetFromList2,src/game/em_set.cpp,0x20A,001B1C8A,001B1DBA,"This gets set inside emMove func, hook it so we can override it with a massive distance if flag set"
+Trainer.cpp,810,EmSetFromList2,src/game/em_set.cpp,0x210,001B1C90,001B1DC0,"This gets set inside emMove func, hook it so we can override it with a massive distance if flag set"
+Trainer.cpp,811,EmSetEvent,src/game/em_set.cpp,0x168,001B1E98,001B1FC8,"This gets set inside emMove func, hook it so we can override it with a massive distance if flag set"
+Trainer.cpp,811,EmSetEvent,src/game/em_set.cpp,0x16E,001B1E9E,001B1FCE,"This gets set inside emMove func, hook it so we can override it with a massive distance if flag set"
+Trainer.cpp,815,em09RouteCk,src/em09/em09.cpp,0x2A,00026F1A,00026FEA,"RouteCkToPos hook, almost every Em uses this to check if player can be routed to, hook it so we can change result if needed"
+Trainer.cpp,820,em31RouteCk,src/em31/em31.cpp,0x5C,000EDEEC,000EDFAC,"RouteCkPosToPos hook: some Ems (eg. Saddler Em31) use this instead, will need seperate hook..."
+Trainer.cpp,848,ScenarioRoomInit,src/game/sce_sys.cpp,0xB1,002C3F51,002C4601,Ashley presence
+Trainer.cpp,848,ScenarioRoomInit,src/game/sce_sys.cpp,0xBB,002C3F5B,002C460B,Ashley presence
+Trainer.cpp,876,EmSetFromList,src/game/em_set.cpp,0x131,001B18C1,001B19F1,Enemy HP multiplier
+Trainer.cpp,876,EmSetFromList,src/game/em_set.cpp,0x138,001B18C8,001B19F8,Enemy HP multiplier
+Trainer.cpp,901,EmSetFromList2,src/game/em_set.cpp,0x122,001B1BA2,001B1CD2,Get pointer to cEm
+Trainer.cpp,901,EmSetFromList2,src/game/em_set.cpp,0x129,001B1BA9,001B1CD9,Get pointer to cEm
+Trainer.cpp,926,EmSetEvent,src/game/em_set.cpp,0x93,001B1DC3,001B1EF3,Get pointer to cEm
+Trainer.cpp,926,EmSetEvent,src/game/em_set.cpp,0x9A,001B1DCA,001B1EFA,Get pointer to cEm
+Trainer.cpp,944,EmSetFromList,src/game/em_set.cpp,0x7B,001B180B,001B193B,Disable enemy spawn
+Trainer.cpp,944,EmSetFromList,src/game/em_set.cpp,0x81,001B1811,001B1941,Disable enemy spawn
+Trainer.cpp,957,EmSetFromList2,src/game/em_set.cpp,0x1F,001B1A9F,001B1BCF,Original cmp we replaced
+Trainer.cpp,957,EmSetFromList2,src/game/em_set.cpp,0x25,001B1AA5,001B1BD5,Original cmp we replaced
+Trainer.cpp,972,EmSetFromList2,src/game/em_set.cpp,0x32,001B1AB2,001B1BE2,Code we replaced
+Trainer.cpp,972,EmSetFromList2,src/game/em_set.cpp,0x38,001B1AB8,001B1BE8,Code we replaced
+Trainer.cpp,991,em10_R1_Die_Cramp,src/em10/em10.cpp,0x2C0,0004FDE0,0004FEA0,Dead bodies never disappear
+Trainer.cpp,991,em10_R1_Die_Cramp,src/em10/em10.cpp,0x2C6,0004FDE6,0004FEA6,Dead bodies never disappear
+Trainer.cpp,1008,CheckAshleyActive,src/game/sce_at.cpp,0x0,002B6F80,002B75E0,AllowEnterDoorsWithoutAsh
+Trainer.cpp,1008,CheckAshleyActive,src/game/sce_at.cpp,0x5,002B6F85,002B75E5,AllowEnterDoorsWithoutAsh
+Trainer.cpp,1015,CameraQuasiFPS::move,src/game/cam_qfps.cpp,0xF1,0019D541,0019D621,Hook CameraQuasiFPS::hitCheck to remove collision & camera orbit offset
+Trainer.cpp,1030,CameraQuasiFPS::move,src/game/cam_qfps.cpp,0xF6,0019D546,0019D626,Disable `lr_rate` cam smoothing code when freecam enabled.
+Trainer.cpp,1030,CameraQuasiFPS::move,src/game/cam_qfps.cpp,0xFD,0019D54D,0019D62D,Disable `lr_rate` cam smoothing code when freecam enabled.
+Trainer.cpp,1043,cBlock::checkv,src/game/block.cpp,0x31,00195FC1,001960A1,Hook changes it to only try comparing if freecam is disabled.
+Trainer.cpp,1043,cBlock::checkv,src/game/block.cpp,0x36,00195FC6,001960A6,Hook changes it to only try comparing if freecam is disabled.
+Trainer.cpp,1049,R508Init,src/st5/r508.cpp,0x357,003AE0C7,003AF1E7,Hook DebugTrg stub to use our reimplemented version
+Trainer.cpp,1055,plem10Kick,src/em10/em10.cpp,0x3AA,0004952A,000495EA,Hook GameAddPoint to override the Dynamic Difficulty Level
+WndProcHook.cpp,296,GXInit_Impl,src/Hap/gx.cpp,0x2EA,0054999A,0054AC0A,CreateWindowEx hook
+WndProcHook.cpp,301,RegisterRE4Wnd,src/Hap/Hap_main.cpp,0x19,00024059,00024089,WndProc hook
+WndProcHook.cpp,308,HandleD3DDeviceReset,src/Hap/gx.cpp,0x176,005383B6,00539626,Hook AdjustWindowRectEx call inside sub_93A0B0 to apply our style changes
+WndProcHook.cpp,313,HandleD3DDeviceReset,src/Hap/gx.cpp,0x169,005383A9,00539619,Hook SetWindowPos call inside sub_93A0B0 to apply our custom X Y window position
+WndProcHook.cpp,318,HandleD3DDeviceReset,src/Hap/gx.cpp,0x193,005383D3,00539643,Same as before
+input.cpp,1075,WinMain,src/game/main.cpp,0xCAE,002543EE,0025455E,"ever restore that for some reason, we should move this somewhere else."
+input.cpp,1075,WinMain,src/game/main.cpp,0xCB3,002543F3,00254563,"ever restore that for some reason, we should move this somewhere else."

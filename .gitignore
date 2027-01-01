@@ -1,0 +1,10 @@
+*.exe
+*.dll
+*.idb
+*.i64
+*.id0
+*.id1
+*.nam
+*.til
+*.zip
+__pycache__/

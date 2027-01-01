@@ -1,0 +1,15 @@
+#pragma once
+#include "../bio4_types.h"
+#include "cObj.h"
+
+// size: 0x32C (at least, the real end is not known)
+#pragma pack(push, 1)
+struct cObjBox : cObj
+{
+
+};
+#pragma pack(pop)
+BIO4_SIZE(cObjBox, 0x32C);
+
+// Members without a known offset (virtual functions or plain names):
+//   __vftable
