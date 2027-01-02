@@ -791,6 +791,7 @@ void roomJumpInit(TEST_roomJmp *pTest)
 // roomJumpMove
 // FO: 0x002AEC40 | RVA: 0x002AF840 | VA: 0x006AF840 | address: VERIFIED
 // 1.1.0 FO: 0x002AF1F0 | RVA: 0x002AFDF0 | VA: 0x006AFDF0 | code: changed
+// 1.0.6 code: src_106/game/room_jmp.cpp
 // called by: nobody found
 // does: Input handling of the room-jump menu.
 //======================================================================

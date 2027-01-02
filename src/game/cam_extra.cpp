@@ -1033,6 +1033,7 @@ void IdScope::init(IdScope *this, void *arg)
 // IdScope::move
 // FO: 0x001979A0 | RVA: 0x001985A0 | VA: 0x005985A0 | address: VERIFIED
 // 1.1.0 FO: 0x00197A80 | RVA: 0x00198680 | VA: 0x00598680 | code: changed
+// 1.0.6 code: src_106/game/cam_extra.cpp
 // called by: nobody found
 // call: __thiscall
 //======================================================================
@@ -1523,6 +1524,7 @@ void IdBinocular::cutin(IdBinocular *this, void *arg)
 // IdBinocular::move
 // FO: 0x00198970 | RVA: 0x00199570 | VA: 0x00599570 | address: VERIFIED
 // 1.1.0 FO: 0x00198A50 | RVA: 0x00199650 | VA: 0x00599650 | code: changed
+// 1.0.6 code: src_106/game/cam_extra.cpp
 // called by: nobody found
 // call: __thiscall
 //======================================================================

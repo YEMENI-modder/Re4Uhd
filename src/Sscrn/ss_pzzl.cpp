@@ -2767,6 +2767,7 @@ LABEL_19:
 // SsPzzlMain::move
 // FO: 0x0038A500 | RVA: 0x0038B100 | VA: 0x0078B100 | address: VERIFIED
 // 1.1.0 FO: 0x0038B5C0 | RVA: 0x0038C1C0 | VA: 0x0078C1C0 | code: changed
+// 1.0.6 code: src_106/Sscrn/ss_pzzl.cpp
 // called by: nobody found
 // call: __thiscall
 //======================================================================

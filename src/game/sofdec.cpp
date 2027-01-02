@@ -555,6 +555,7 @@ void cSofdec::initDraw(cSofdec *this, void *a2)
 // cSofdec::initApp
 // FO: 0x002CBCA0 | RVA: 0x002CC8A0 | VA: 0x006CC8A0 | address: VERIFIED
 // 1.1.0 FO: 0x002CC350 | RVA: 0x002CCF50 | VA: 0x006CCF50 | code: changed
+// 1.0.6 code: src_106/game/sofdec.cpp
 // called by: cSofdec::ThreadMove, cSofdec::ThreadMove_0, cSofdec::initSub, cSofdec::initSub0
 // call: __thiscall
 //======================================================================
@@ -653,6 +654,7 @@ void cSofdec::initApp(cSofdec *this, const char *fname)
 // cSofdec::startApp
 // FO: 0x002CBFB0 | RVA: 0x002CCBB0 | VA: 0x006CCBB0 | address: VERIFIED
 // 1.1.0 FO: 0x002CC6F0 | RVA: 0x002CD2F0 | VA: 0x006CD2F0 | code: changed
+// 1.0.6 code: src_106/game/sofdec.cpp
 // called by: cSofdec::ThreadMove, cSofdec::ThreadMove_0, cSofdec::initSub, cSofdec::initSub0
 // call: __thiscall
 //======================================================================
@@ -828,6 +830,7 @@ void cSofdec::ResetPlayCancel(cSofdec *this)
 // cSofdec::DispReset
 // FO: 0x002CC350 | RVA: 0x002CCF50 | VA: 0x006CCF50 | address: VERIFIED
 // 1.1.0 FO: 0x002CCAA0 | RVA: 0x002CD6A0 | VA: 0x006CD6A0 | code: changed
+// 1.0.6 code: src_106/game/sofdec.cpp
 // called by: EventMgr::EvtReadExec, EventMgr::EvtReadExecEx, EventMgr::EvtReadExecFadeCnt, EventMgr::EvtReadExec_BlackOut, cSofdec::finishMovie, cSofdec::finishMovie2
 // call: __thiscall
 //======================================================================

@@ -24,6 +24,7 @@ void cActionButton::init(cActionButton *this)
 // cActionButton::disp
 // FO: 0x00189420 | RVA: 0x0018A020 | VA: 0x0058A020 | address: VERIFIED
 // 1.1.0 FO: 0x00189500 | RVA: 0x0018A100 | VA: 0x0058A100 | code: changed
+// 1.0.6 code: src_106/game/act_btn.cpp
 // called by: cActionButton::move
 // call: __thiscall
 //======================================================================

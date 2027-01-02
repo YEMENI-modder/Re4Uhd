@@ -19,7 +19,7 @@ Version **1.1.0**, even though the file it came from is called `bio4-106.c`:
 - It contains `isLanguage_7_24FC0` and `isLanguage_8_24FA0`, which do not exist in the 1.0.6 EXE.
 - The addresses in its comments are 1.1.0 addresses.
 
-For a function marked `code: same`, this makes no difference. For one marked `code: changed`, the C you see is the 1.1.0 code. Read the 1.0.6 instructions with:
+For a function marked `code: same`, this makes no difference. For one marked `code: changed`, the C in `src/` is the 1.1.0 code, and the 1.0.6 code is in [`src_106/`](../src_106). That folder also says what changed: nearly all of it is support for Chinese. To read the 1.0.6 instructions:
 
 ```sh
 python tools/disasm.py path/to/1.0.6/bio4.exe FUNCTION_NAME

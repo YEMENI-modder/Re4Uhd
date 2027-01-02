@@ -337,6 +337,7 @@ void idR330::quit()
 // R330EventS00Main
 // FO: 0x003F4460 | RVA: 0x003F5060 | VA: 0x007F5060 | address: VERIFIED
 // 1.1.0 FO: 0x003F5600 | RVA: 0x003F6200 | VA: 0x007F6200 | code: changed
+// 1.0.6 code: src_106/st3/r330.cpp
 // address taken by: R330Init
 //======================================================================
 void R330EventS00Main()

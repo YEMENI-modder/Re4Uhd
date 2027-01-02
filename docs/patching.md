@@ -1,30 +1,68 @@
 # Making an EXE patch
 
-This repository tells you where and what. The [RE4UHDExePatch](https://github.com/YEMENI-modder/RE4UHDExePatch) skill by YEMENI writes the patch, checks it and builds a script that applies it.
+Everything for making a code is here: find the function, write the code, check it, and pack it with a script that applies it.
+
+```sh
+pip install capstone keystone-engine
+```
 
 ## Steps
 
-1. **Find the function:** use `python tools/find.py` with a name or field, then `--show` for the code and `--calls` for its callers.
-2. **Look at the instructions:** run `python tools/disasm.py bio4.exe FUNCTION_NAME`, and match every C line you rely on to its instruction. The field `hp_324` appears as `[reg + 0x324]`.
-3. **Choose the smallest change:** a number first, then flipping a condition (`74` and `75`), then removing a call with `90`. A cave is the last resort.
-4. **If you need a cave:** `python tools/caves.py` gives you the nearest free area and the bytes of the jump. The rules are in [caves.md](caves.md).
-5. **Check the patch** with the skill's `lint` command before you apply it.
-6. **Test it in the game.** Correct bytes do not guarantee the right behaviour.
+1. **Check the EXE:** `python tools/check_exe.py bio4.exe` gives the version, and `python tools/diff.py bio4.exe` shows what is already changed in it.
+2. **Find the function:** use `python tools/find.py` with a name or field, then `--show` for the code and `--calls` for its callers.
+3. **Look at the instructions:** run `python tools/disasm.py bio4.exe FUNCTION_NAME`, and match every C line you rely on to its instruction. The field `hp_324` appears as `[reg + 0x324]`.
+4. **Choose the smallest change:** a number first, then flipping a condition (`74` and `75`), then removing a call with `90`. New code in a cave is the last resort.
+5. **Write the code.** For new code, let `asm.py` make the hook and the cave (below).
+6. **Check it:** `python tools/lint.py my_code.txt --exe bio4.exe`. Correct every `ERROR`, and read every `WARN`.
+7. **Pack it:** `python tools/package.py my_code.txt --name "My code" --exe bio4.exe`.
+8. **Test it in the game.** Correct bytes do not guarantee the right behaviour.
 
 ## Format
 
 All addresses are file offsets:
 
 ```
+; notes start with ;
+1.0.6
 Find : 2B3BCF
 Old : 6A 00 50 FF D2
-New : E9 70 E0 FF FF
+New : E9 9C 02 00 00
 
-Find : 2B1C44
+Find : 2B3E70
 Paste : 0F B6 48 60 ...
 ```
 
-`Old / New` replaces existing code. `Paste` writes into a `CC` area.
+`Old / New` replaces existing bytes. `Paste` writes into a `CC` area. One file can hold both versions: write `1.0.6` or `1.1.0` above the codes of each.
+
+## New code with `asm.py`
+
+```sh
+python tools/asm.py --exe bio4.exe --hook 0x6B47CF "movzx ecx, byte ptr [eax+0x60]; test cl, cl; jz skip; delta ecx; mov byte ptr [ecx + @0xC64311], 1; skip:; original" -o my_code.txt
+```
+
+The tool takes whole instructions at the hook, finds the nearest free cave, moves the replaced instructions to the word `original`, and adds both jumps. It refuses a bad place: the middle of an instruction, a place that the game jumps into, or an address that Windows rewrites.
+
+- `@GetWepDmVal`, `@pG`, `@0x5B1960` and `@fo:1B0D60` are addresses.
+- `delta ecx` puts in `ecx` how far Windows moved the EXE. Use it for data: `mov eax, [ecx + @pG]`. It changes the flags.
+- `call @Name` and `jmp @Name` need nothing, because they are relative.
+
+What the tool cannot decide for you:
+
+- **Registers.** Read forward from the hook, and use only registers that are written before they are read again. Otherwise save them with `push` and `pop`, or `pushad` and `popad`.
+- **Flags.** If the hook is between a `cmp` or `test` and its jump, put your code between `pushfd` and `popfd`, or hook elsewhere.
+- **Calls.** For `__cdecl`, the caller removes the arguments (`add esp, N`). For `__thiscall`, `ecx` is the object. The `call:` line above the function says which. A call may change `eax`, `ecx`, `edx` and the flags.
+- **Floats.** The game uses the x87 stack (`fld`, `fstp`). Leave it as you found it.
+- **Old behaviour.** When your code reads a new setting from a game file, let 0 mean "as before", so that existing files keep working.
+
+## What the tools check
+
+| Tool | Checks |
+|---|---|
+| `lint.py` | `Old` matches the EXE, the cave is free, whole instructions, jumps land on the start of an instruction, the cave ends with a jump or `ret`, no codes overlap, and addresses still work when Windows moves the EXE |
+| `package.py` | The same, and it refuses to pack with an error. `apply.py` in the ZIP checks every byte again, keeps a backup, and can undo |
+| `diff.py` | Finds changes without the original EXE, from checksums. With `--original` it writes them as codes |
+
+None of them know whether your idea is right, or whether a register was still needed.
 
 ## Common mistakes
 

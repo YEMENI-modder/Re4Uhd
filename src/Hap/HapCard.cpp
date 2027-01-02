@@ -2025,6 +2025,7 @@ void cCard::slotSelect(cCard *this)
 // cCard::initSub
 // FO: 0x0055C0A0 | RVA: 0x0055CCA0 | VA: 0x0095CCA0 | address: VERIFIED
 // 1.1.0 FO: 0x0055D310 | RVA: 0x0055DF10 | VA: 0x0095DF10 | code: changed
+// 1.0.6 code: src_106/Hap/HapCard.cpp
 // called by: cCard::initialize
 // call: __thiscall
 //======================================================================
@@ -2902,6 +2903,7 @@ int HapReadSysData()
 // cCard::initialize
 // FO: 0x0055D5C0 | RVA: 0x0055E1C0 | VA: 0x0095E1C0 | address: VERIFIED
 // 1.1.0 FO: 0x0055E850 | RVA: 0x0055F450 | VA: 0x0095F450 | code: changed
+// 1.0.6 code: src_106/Hap/HapCard.cpp
 // called by: cCard::MainLoop
 // call: __thiscall
 //======================================================================
@@ -3109,6 +3111,7 @@ int memoryCard_DataCheckDone(CARD_SLOT_INFO *cardSlotInfo, uint8_t *a2)
 // HapWriteSysData_maybe
 // FO: 0x0055DAE0 | RVA: 0x0055E6E0 | VA: 0x0095E6E0 | address: VERIFIED
 // 1.1.0 FO: 0x0055ED80 | RVA: 0x0055F980 | VA: 0x0095F980 | code: changed
+// 1.0.6 code: src_106/Hap/HapCard.cpp
 // called by: cCard::createSystemFile
 // call: int __usercall HapWriteSysData_maybe@<eax>(void *Src@<ecx>, size_t a2@<esi>)
 //======================================================================
@@ -3649,6 +3652,7 @@ void cCard::screenTrans(cCard *this)
 // cCard::cardMesSet
 // FO: 0x0055E920 | RVA: 0x0055F520 | VA: 0x0095F520 | address: VERIFIED
 // 1.1.0 FO: 0x0055FBC0 | RVA: 0x005607C0 | VA: 0x009607C0 | code: changed
+// 1.0.6 code: src_106/Hap/HapCard.cpp
 // called by: cCard::createSysfile, cCard::dataSelect, cCard::errorDisp, cCard::firstCheck10, cCard::inSlotCheck, cCard::loadMain, cCard::saveMain
 // call: __thiscall
 //======================================================================
@@ -3788,6 +3792,7 @@ LABEL_14:
 // cCard::cardMesSet_0
 // FO: 0x0055EC10 | RVA: 0x0055F810 | VA: 0x0095F810 | address: VERIFIED
 // 1.1.0 FO: 0x0055FEB0 | RVA: 0x00560AB0 | VA: 0x00960AB0 | code: changed
+// 1.0.6 code: src_106/Hap/HapCard.cpp
 // called by: nobody found
 // call: __thiscall
 //======================================================================
@@ -4108,6 +4113,7 @@ LABEL_5:
 // cCard::saveMain
 // FO: 0x0055F470 | RVA: 0x00560070 | VA: 0x00960070 | address: VERIFIED
 // 1.1.0 FO: 0x00560710 | RVA: 0x00561310 | VA: 0x00961310 | code: changed
+// 1.0.6 code: src_106/Hap/HapCard.cpp
 // called by: nobody found
 // call: __thiscall
 //======================================================================
@@ -5571,6 +5577,7 @@ LABEL_158:
 // cCard::firstCheck10
 // FO: 0x00561900 | RVA: 0x00562500 | VA: 0x00962500 | address: VERIFIED
 // 1.1.0 FO: 0x00562BA0 | RVA: 0x005637A0 | VA: 0x009637A0 | code: changed
+// 1.0.6 code: src_106/Hap/HapCard.cpp
 // called by: nobody found
 // call: __thiscall
 //======================================================================

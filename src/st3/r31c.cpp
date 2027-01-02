@@ -137,6 +137,7 @@ void r31c_SeekerAppearCutEndProc(int a1)
 // r31c_TalktoKrauserEndProc
 // FO: 0x0040E690 | RVA: 0x0040F290 | VA: 0x0080F290 | address: VERIFIED
 // 1.1.0 FO: 0x0040F8B0 | RVA: 0x004104B0 | VA: 0x008104B0 | code: changed
+// 1.0.6 code: src_106/st3/r31c.cpp
 // called by: r31c_TalktoKrauser
 //======================================================================
 void r31c_TalktoKrauserEndProc(int a1)
@@ -753,6 +754,7 @@ void r31c_SeekerAppearCut(int param)
 // r31c_TalktoKrauser
 // FO: 0x0040F6F0 | RVA: 0x004102F0 | VA: 0x008102F0 | address: VERIFIED
 // 1.1.0 FO: 0x00410910 | RVA: 0x00411510 | VA: 0x00811510 | code: changed
+// 1.0.6 code: src_106/st3/r31c.cpp
 // address taken by: r31c_CheckTalkToKrauser
 //======================================================================
 void r31c_TalktoKrauser(void *a1)

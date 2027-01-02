@@ -302,6 +302,7 @@ int MakeWeightPaletteExt(int weight, int a2)
 // MakeWeightPalette
 // FO: 0x002E0C80 | RVA: 0x002E1880 | VA: 0x006E1880 | address: VERIFIED
 // 1.1.0 FO: 0x002E15E0 | RVA: 0x002E21E0 | VA: 0x006E21E0 | code: changed
+// 1.0.6 code: src_106/game/trans.cpp
 // called by: commonScreenMatSub
 //======================================================================
 int MakeWeightPalette(WEIGHT *weight, uint32_t a2)

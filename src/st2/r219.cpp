@@ -73,6 +73,7 @@ float flt_87CDB8; // weak | EXE VA 0x00C79538 (1.1.0: 0x00C7CDB8) VERIFIED
 // R219_toroko_go
 // FO: 0x00471C30 | RVA: 0x00472830 | VA: 0x00872830 | address: VERIFIED
 // 1.1.0 FO: 0x00472EA0 | RVA: 0x00473AA0 | VA: 0x00873AA0 | code: changed
+// 1.0.6 code: src_106/st2/r219.cpp
 // GameCube name: toroko_go
 // address taken by: R219Init
 // call: void __usercall R219_toroko_go(int a1@<esi>, int a2)
@@ -296,6 +297,7 @@ void R219_toroko_go(int a1, int a2)
 // R219_toroko_ret
 // FO: 0x004722D0 | RVA: 0x00472ED0 | VA: 0x00872ED0 | address: VERIFIED
 // 1.1.0 FO: 0x00473540 | RVA: 0x00474140 | VA: 0x00874140 | code: changed
+// 1.0.6 code: src_106/st2/r219.cpp
 // GameCube name: toroko_ret
 // address taken by: R219Init
 // call: void __usercall R219_toroko_ret(int a1@<edi>, int a2@<esi>, void *a3)

@@ -1050,6 +1050,7 @@ LABEL_33:
 // r117_LightMechanismMove
 // FO: 0x004AF480 | RVA: 0x004B0080 | VA: 0x008B0080 | address: VERIFIED
 // 1.1.0 FO: 0x004B06F0 | RVA: 0x004B12F0 | VA: 0x008B12F0 | code: changed
+// 1.0.6 code: src_106/st1/r117.cpp
 // called by: nobody found
 //======================================================================
 void r117_LightMechanismMove()

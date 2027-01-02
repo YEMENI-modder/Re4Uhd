@@ -188,6 +188,7 @@ void Evt_R212S00_Func(Event *pEvent)
 // r212_AshleyPointTo
 // FO: 0x00462770 | RVA: 0x00463370 | VA: 0x00863370 | address: VERIFIED
 // 1.1.0 FO: 0x004639E0 | RVA: 0x004645E0 | VA: 0x008645E0 | code: changed
+// 1.0.6 code: src_106/st2/r212.cpp
 // address taken by: r212_AdhleyToPointWait, r212_AshleyPointToCheck
 //======================================================================
 void r212_AshleyPointTo(cSubChar *pMod)

@@ -199,7 +199,7 @@ Addresses are VA of 1.0.6. For 1.1.0, use `python tools/find.py --ver 1.1.0 NAME
 | [`damageNormal`](../src/game/pl_dmg.cpp#L13) | 007507A0 | State code of the player's normal hit reaction. |
 | [`Pl_R0_Damage`](../src/game/pl_dmg.cpp#L502) | 00751A60 | Runs the current damage state from funcTbl_768. |
 | [`Pl_R0_Die`](../src/game/pl_dmg.cpp#L426) | 007517D0 | State code of the player's death. |
-| [`cSubChar::control`](../src/game/pl_npc.cpp#L4029) | 0075B610 | Sets what the partner does: stay, follow, sleep, move to a point (MODE). |
+| [`cSubChar::control`](../src/game/pl_npc.cpp#L4030) | 0075B610 | Sets what the partner does: stay, follow, sleep, move to a point (MODE). |
 | [`cPlayer::toWalk`](../src/game/pl_sub.cpp#L469) | 006811E0 | Makes the player walk automatically to a position. |
 | [`EndPlDamage`](../src/game/pl_sub.cpp#L331) | 00680F20 | Ends an enemy-controlled damage state and returns the player to normal. |
 | [`joyFireOn`](../src/game/pl_sub.cpp#L704) | 00681620 | Returns 1 while the fire button is held and firing is allowed. |
@@ -288,26 +288,26 @@ Addresses are VA of 1.0.6. For 1.1.0, use `python tools/find.py --ver 1.1.0 NAME
 | [`cGameSave::load`](../src/game/game.cpp#L1350) | 0063C010 | Restores all data of a save. |
 | [`cGameSave::save`](../src/game/game.cpp#L1421) | 0063C260 | Collects all data of a save: game state, rooms, inventory, merchant. |
 | [`GameAddPoint`](../src/game/game.cpp#L389) | 0063AE70 | Changes the adaptive difficulty points: dying, damage and missed shots lower them; kills, hits and dodges raise them. |
-| [`GameContinue`](../src/game/game.cpp#L1984) | 0063D760 | Restarts from the last checkpoint and updates the continue counters. |
-| [`gameDiedemo`](../src/game/game.cpp#L2044) | 0063D940 | Runs the "You are dead" screen. |
-| [`gameInit`](../src/game/game.cpp#L2285) | 0063E060 | Sets up the game systems for a new or loaded game. |
-| [`GameLoad`](../src/game/game.cpp#L1961) | 0063D6B0 | Starts the game from a loaded save. |
-| [`gameMainLoop`](../src/game/game.cpp#L2414) | 0063E4B0 | Runs one frame of gameplay: triggers, scenario, enemies, player, objects, effects, camera. |
+| [`GameContinue`](../src/game/game.cpp#L1985) | 0063D760 | Restarts from the last checkpoint and updates the continue counters. |
+| [`gameDiedemo`](../src/game/game.cpp#L2045) | 0063D940 | Runs the "You are dead" screen. |
+| [`gameInit`](../src/game/game.cpp#L2287) | 0063E060 | Sets up the game systems for a new or loaded game. |
+| [`GameLoad`](../src/game/game.cpp#L1962) | 0063D6B0 | Starts the game from a loaded save. |
+| [`gameMainLoop`](../src/game/game.cpp#L2416) | 0063E4B0 | Runs one frame of gameplay: triggers, scenario, enemies, player, objects, effects, camera. |
 | [`GamePointBossReset`](../src/game/game.cpp#L594) | 0063B2E0 | Raises the adaptive difficulty points to at least 5500 and stores them in the save. |
 | [`GamePointInit`](../src/game/game.cpp#L991) | 0063B850 | Sets the starting adaptive difficulty points. |
-| [`gameRoomInit`](../src/game/game.cpp#L1584) | 0063C700 | Sets up everything when a room is entered: memory, collision, lights, events, items, enemies. |
+| [`gameRoomInit`](../src/game/game.cpp#L1585) | 0063C700 | Sets up everything when a room is entered: memory, collision, lights, events, items, enemies. |
 | [`gameStageInit`](../src/game/game.cpp#L1507) | 0063C420 | Sets up the game when a stage starts. |
-| [`systemSoftReset`](../src/game/main.cpp#L850) | 00653070 | Resets the game back to the title flow. |
-| [`systemStartInit`](../src/game/main.cpp#L1050) | 00653360 | One-time start-up of the game systems. |
-| [`WinMain`](../src/game/main.cpp#L1974) | 00654340 | Entry point of the program: starts all systems and runs the main loop. |
+| [`systemSoftReset`](../src/game/main.cpp#L853) | 00653070 | Resets the game back to the title flow. |
+| [`systemStartInit`](../src/game/main.cpp#L1053) | 00653360 | One-time start-up of the game systems. |
+| [`WinMain`](../src/game/main.cpp#L1977) | 00654340 | Entry point of the program: starts all systems and runs the main loop. |
 | [`mem_alloc`](../src/game/main_mem.cpp#L205) | 00655790 | Allocates memory from a game heap (0xD means the current heap). |
 | [`mem_calloc`](../src/game/main_mem.cpp#L264) | 00655950 | Allocates memory from a game heap and fills it with zeros. |
 | [`Mem_free`](../src/game/main_mem.cpp#L554) | 00655E10 | Frees memory of the current heap. |
 | [`GetGameTime`](../src/game/main_sub.cpp#L212) | 00656B90 | Returns the play time, split into hours, minutes and seconds. |
 | [`InitGameTime`](../src/game/main_sub.cpp#L200) | 00656B70 | Starts the play-time clock. |
-| [`ScreenReSize`](../src/game/main_sub.cpp#L656) | 00657850 | Changes the internal render size. |
+| [`ScreenReSize`](../src/game/main_sub.cpp#L657) | 00657850 | Changes the internal render size. |
 | [`SecToTime`](../src/game/main_sub.cpp#L183) | 00656AF0 | Splits seconds into hours, minutes and seconds. |
-| [`RoomJump`](../src/game/room_jmp.cpp#L996) | 006AFD10 | Runs the developers' room-jump menu. |
+| [`RoomJump`](../src/game/room_jmp.cpp#L997) | 006AFD10 | Runs the developers' room-jump menu. |
 | [`roomJumpMove`](../src/game/room_jmp.cpp#L791) | 006AF840 | Input handling of the room-jump menu. |
 | [`cRoomData::checkPassed`](../src/game/roomdata.cpp#L624) | 006B0880 | Tells whether a room (part) was visited before. |
 | [`cRoomData::execInitFunc`](../src/game/roomdata.cpp#L426) | 006B04C0 | Runs the init function of a room (from Room_data_tbl). This is where each room's own code starts. |
@@ -323,40 +323,40 @@ Addresses are VA of 1.0.6. For 1.1.0, use `python tools/find.py --ver 1.1.0 NAME
 | [`TaskExec`](../src/game/scheduler.cpp#L471) | 006C5560 | Starts a task (a light thread) on a free level. |
 | [`TaskExit`](../src/game/scheduler.cpp#L155) | 006C4F30 | Ends the current task. |
 | [`TaskSleep`](../src/game/scheduler.cpp#L101) | 006C4DB0 | Pauses the current task for `ctr` frames. |
-| [`titleExtraSelect`](../src/game/title.cpp#L903) | 006D6370 | Input handling of the extras menu (Separate Ways, Assignment Ada, Mercenaries...). |
-| [`titleLevelSelect`](../src/game/title.cpp#L435) | 006D5B00 | Input handling of the difficulty menu. |
+| [`titleExtraSelect`](../src/game/title.cpp#L906) | 006D6370 | Input handling of the extras menu (Separate Ways, Assignment Ada, Mercenaries...). |
+| [`titleLevelSelect`](../src/game/title.cpp#L436) | 006D5B00 | Input handling of the difficulty menu. |
 
 ## Rooms, triggers and scenario
 
 | Function | VA | What it does |
 |---|---|---|
-| [`CheckDoorJumpWithAshley`](../src/game/sce_at.cpp#L3819) | 006B7C30 | Tells whether the player may leave the room, given where Ashley is. |
-| [`SceAtCheck`](../src/game/sce_at.cpp#L7524) | 006BD6C0 | Checks every trigger area (SCE_AT) of the room each frame and runs the ones that are activated. |
-| [`SceAtCheckSystemItemSet`](../src/game/sce_at.cpp#L2592) | 006B60C0 | Translates special item ids used in room data (0x1000 and up) into what is really created. |
-| [`SceAtCreateItemAt`](../src/game/sce_at.cpp#L5160) | 006B9890 | Places an item on the ground, with amount, glow color and optional parent object. |
-| [`SceAtDestroy`](../src/game/sce_at.cpp#L5112) | 006B97D0 | Disables a trigger area and removes it from the list. |
-| [`SceAtExecRoomJump`](../src/game/sce_at.cpp#L8088) | 006BE400 | Moves the player to another room, position and direction, from code. |
-| [`SceAtExecute`](../src/game/sce_at.cpp#L1490) | 006B47A0 | Runs the function of one trigger area directly, by its number. |
-| [`sceAtFunc_damage`](../src/game/sce_at.cpp#L678) | 006B37E0 | Trigger action: damages whoever is inside the area. |
-| [`sceAtFunc_door`](../src/game/sce_at.cpp#L3842) | 006B7C70 | Trigger action: door or room exit. Also stops the player if Ashley is not near. |
+| [`CheckDoorJumpWithAshley`](../src/game/sce_at.cpp#L3821) | 006B7C30 | Tells whether the player may leave the room, given where Ashley is. |
+| [`SceAtCheck`](../src/game/sce_at.cpp#L7529) | 006BD6C0 | Checks every trigger area (SCE_AT) of the room each frame and runs the ones that are activated. |
+| [`SceAtCheckSystemItemSet`](../src/game/sce_at.cpp#L2594) | 006B60C0 | Translates special item ids used in room data (0x1000 and up) into what is really created. |
+| [`SceAtCreateItemAt`](../src/game/sce_at.cpp#L5163) | 006B9890 | Places an item on the ground, with amount, glow color and optional parent object. |
+| [`SceAtDestroy`](../src/game/sce_at.cpp#L5115) | 006B97D0 | Disables a trigger area and removes it from the list. |
+| [`SceAtExecRoomJump`](../src/game/sce_at.cpp#L8093) | 006BE400 | Moves the player to another room, position and direction, from code. |
+| [`SceAtExecute`](../src/game/sce_at.cpp#L1492) | 006B47A0 | Runs the function of one trigger area directly, by its number. |
+| [`sceAtFunc_damage`](../src/game/sce_at.cpp#L679) | 006B37E0 | Trigger action: damages whoever is inside the area. |
+| [`sceAtFunc_door`](../src/game/sce_at.cpp#L3844) | 006B7C70 | Trigger action: door or room exit. Also stops the player if Ashley is not near. |
 | [`sceAtFunc_flg`](../src/game/sce_at.cpp#L496) | 006B3480 | Trigger action: sets or clears a flag. |
-| [`sceAtFunc_hide`](../src/game/sce_at.cpp#L928) | 006B3D40 | Trigger action: tells Ashley to hide. |
-| [`sceAtFunc_item`](../src/game/sce_at.cpp#L6980) | 006BC750 | Trigger action: picking up an item. |
-| [`sceAtFunc_ladder`](../src/game/sce_at.cpp#L4042) | 006B81C0 | Trigger action: climbing a ladder. |
-| [`sceAtFunc_mes`](../src/game/sce_at.cpp#L4714) | 006B8FC0 | Trigger action: shows a message. |
-| [`sceAtFunc_pos_jump`](../src/game/sce_at.cpp#L1072) | 006B40B0 | Trigger action: moves the player to another position in the same room. |
+| [`sceAtFunc_hide`](../src/game/sce_at.cpp#L930) | 006B3D40 | Trigger action: tells Ashley to hide. |
+| [`sceAtFunc_item`](../src/game/sce_at.cpp#L6985) | 006BC750 | Trigger action: picking up an item. |
+| [`sceAtFunc_ladder`](../src/game/sce_at.cpp#L4045) | 006B81C0 | Trigger action: climbing a ladder. |
+| [`sceAtFunc_mes`](../src/game/sce_at.cpp#L4717) | 006B8FC0 | Trigger action: shows a message. |
+| [`sceAtFunc_pos_jump`](../src/game/sce_at.cpp#L1074) | 006B40B0 | Trigger action: moves the player to another position in the same room. |
 | [`sceAtFunc_save`](../src/game/sce_at.cpp#L594) | 006B36A0 | Trigger action: typewriter save. Refused while Ashley is captured. |
-| [`sceAtGetItem`](../src/game/sce_at.cpp#L6263) | 006BB0C0 | Shows a picked-up item and asks whether to take it. |
-| [`SceAtHitCheck`](../src/game/sce_at.cpp#L1467) | 006B4740 | Tells whether the player is inside trigger area `at_no`. |
-| [`SceAtItemFindFlgOn`](../src/game/sce_at.cpp#L1966) | 006B5270 | Marks a room item as found (used by the treasure map). |
-| [`SceAtItemFlgCk`](../src/game/sce_at.cpp#L1883) | 006B5050 | Tests the flag of a room item (global item flag, or the room's own automatic flag). |
-| [`SceAtItemFlgOn`](../src/game/sce_at.cpp#L1856) | 006B4FA0 | Sets the flag of a room item (global item flag, or the room's own automatic flag). |
-| [`SceAtPtr`](../src/game/sce_at.cpp#L1264) | 006B4490 | Returns the data of a trigger area by number, or 0. |
-| [`SceAtSetEnable`](../src/game/sce_at.cpp#L4730) | 006B9010 | Enables or disables a trigger area by number. |
-| [`SceAtSetItemModel`](../src/game/sce_at.cpp#L4647) | 006B8ED0 | Attaches a model object to an item trigger area. |
+| [`sceAtGetItem`](../src/game/sce_at.cpp#L6266) | 006BB0C0 | Shows a picked-up item and asks whether to take it. |
+| [`SceAtHitCheck`](../src/game/sce_at.cpp#L1469) | 006B4740 | Tells whether the player is inside trigger area `at_no`. |
+| [`SceAtItemFindFlgOn`](../src/game/sce_at.cpp#L1968) | 006B5270 | Marks a room item as found (used by the treasure map). |
+| [`SceAtItemFlgCk`](../src/game/sce_at.cpp#L1885) | 006B5050 | Tests the flag of a room item (global item flag, or the room's own automatic flag). |
+| [`SceAtItemFlgOn`](../src/game/sce_at.cpp#L1858) | 006B4FA0 | Sets the flag of a room item (global item flag, or the room's own automatic flag). |
+| [`SceAtPtr`](../src/game/sce_at.cpp#L1266) | 006B4490 | Returns the data of a trigger area by number, or 0. |
+| [`SceAtSetEnable`](../src/game/sce_at.cpp#L4733) | 006B9010 | Enables or disables a trigger area by number. |
+| [`SceAtSetItemModel`](../src/game/sce_at.cpp#L4650) | 006B8ED0 | Attaches a model object to an item trigger area. |
 | [`getChapterSection`](../src/game/sce_com.cpp#L557) | 006BF140 | Converts a chapter number into its printed form (1-2, 3-1...). |
 | [`missionBonus`](../src/game/sce_com.cpp#L1150) | 006C0510 | Restores the player's life to the maximum. |
-| [`SceChapterEnd`](../src/game/sce_com.cpp#L2769) | 006C25C0 | Runs the end-of-chapter results and save screens. |
+| [`SceChapterEnd`](../src/game/sce_com.cpp#L2773) | 006C25C0 | Runs the end-of-chapter results and save screens. |
 | [`SceCheckEmAlive`](../src/game/sce_com.cpp#L254) | 006BEB50 | Tells whether an enemy object exists and is active. |
 | [`SceCountEmAlive`](../src/game/sce_com.cpp#L1463) | 006C09B0 | Counts the active enemies whose id is in a range. |
 | [`SceCountEmAliveGanado`](../src/game/sce_com.cpp#L1495) | 006C0A40 | Counts the active Ganados. |
@@ -364,9 +364,9 @@ Addresses are VA of 1.0.6. For 1.1.0, use `python tools/find.py --ver 1.1.0 NAME
 | [`SceElevator`](../src/game/sce_com.cpp#L1890) | 006C1230 | Runs an elevator ride with the player on it. |
 | [`SceEventEnd`](../src/game/sce_com.cpp#L1833) | 006C1020 | Ends a scripted scene and gives control back. |
 | [`SceEventStart`](../src/game/sce_com.cpp#L1773) | 006C0E10 | Starts a scripted scene: blocks the player's control and hides the HUD. |
-| [`SceMesSet`](../src/game/sce_com.cpp#L2606) | 006C2150 | Shows a message of the room by number. |
+| [`SceMesSet`](../src/game/sce_com.cpp#L2607) | 006C2150 | Shows a message of the room by number. |
 | [`SceMesWait`](../src/game/sce_com.cpp#L229) | 006BEB00 | Waits until the message on screen is closed. |
-| [`SceMissionEnd`](../src/game/sce_com.cpp#L3069) | 006C2FF0 | Runs the end of a mission. |
+| [`SceMissionEnd`](../src/game/sce_com.cpp#L3074) | 006C2FF0 | Runs the end of a mission. |
 | [`SceSetItemEvent`](../src/game/sce_com.cpp#L419) | 006BEE90 | Sets up an object that opens once and gives an item, with its camera and saved flag. |
 | [`SceSetRoomExitFunc`](../src/game/sce_com.cpp#L161) | 006BEA20 | Sets a function that runs when the player leaves the room. |
 | [`SceStopEm`](../src/game/sce_com.cpp#L1548) | 006C0B60 | Freezes or releases every enemy whose id is in a range. |
@@ -385,22 +385,22 @@ Addresses are VA of 1.0.6. For 1.1.0, use `python tools/find.py --ver 1.1.0 NAME
 
 | Function | VA | What it does |
 |---|---|---|
-| [`Event::ExePacket`](../src/game/event.cpp#L141476) | 006275E0 | Runs one command of a cutscene file, by its type (packetTbl). |
-| [`Event::Run`](../src/game/event.cpp#L141590) | 006277D0 | Per-frame update of one cutscene. |
-| [`EventMgr::EvtReadExec`](../src/game/event.cpp#L142062) | 006285E0 | Loads a cutscene by file name and plays it. |
-| [`EventMgr::EvtReadExecFadeCnt`](../src/game/event.cpp#L142985) | 00629C40 | Loads and plays a cutscene with a given fade time. |
-| [`EventMgr::Run`](../src/game/event.cpp#L141911) | 00628250 | Per-frame update of all running cutscenes. |
-| [`EventMgr::SetEvt`](../src/game/event.cpp#L141992) | 00628430 | Creates a cutscene from a file already in memory. |
+| [`Event::ExePacket`](../src/game/event.cpp#L141478) | 006275E0 | Runs one command of a cutscene file, by its type (packetTbl). |
+| [`Event::Run`](../src/game/event.cpp#L141592) | 006277D0 | Per-frame update of one cutscene. |
+| [`EventMgr::EvtReadExec`](../src/game/event.cpp#L142064) | 006285E0 | Loads a cutscene by file name and plays it. |
+| [`EventMgr::EvtReadExecFadeCnt`](../src/game/event.cpp#L142987) | 00629C40 | Loads and plays a cutscene with a given fade time. |
+| [`EventMgr::Run`](../src/game/event.cpp#L141913) | 00628250 | Per-frame update of all running cutscenes. |
+| [`EventMgr::SetEvt`](../src/game/event.cpp#L141994) | 00628430 | Creates a cutscene from a file already in memory. |
 
 ## Messages, HUD and menus
 
 | Function | VA | What it does |
 |---|---|---|
-| [`cActionButton::move`](../src/game/act_btn.cpp#L387) | 0058AA60 | Per-frame update of the action button: picks the prompt and runs its function when pressed. |
-| [`cActionButton::set`](../src/game/act_btn.cpp#L308) | 0058A930 | Shows an action button prompt and sets the function it runs. |
+| [`cActionButton::move`](../src/game/act_btn.cpp#L388) | 0058AA60 | Per-frame update of the action button: picks the prompt and runs its function when pressed. |
+| [`cActionButton::set`](../src/game/act_btn.cpp#L309) | 0058A930 | Shows an action button prompt and sets the function it runs. |
 | [`BulletInfo::move`](../src/game/cockpit.cpp#L1626) | 005A4490 | Per-frame update of the ammo counter. |
-| [`Cockpit::lifeMeterDisp`](../src/game/cockpit.cpp#L2065) | 005A4EC0 | Shows or hides the life meter. |
-| [`Cockpit::move`](../src/game/cockpit.cpp#L2045) | 005A4E60 | Per-frame update of the HUD: life, ammo, action button, countdown, aiming cursor. |
+| [`Cockpit::lifeMeterDisp`](../src/game/cockpit.cpp#L2066) | 005A4EC0 | Shows or hides the life meter. |
+| [`Cockpit::move`](../src/game/cockpit.cpp#L2046) | 005A4E60 | Per-frame update of the HUD: life, ammo, action button, countdown, aiming cursor. |
 | [`CountDown::move`](../src/game/cockpit.cpp#L966) | 005A3320 | Per-frame update of the countdown timer. |
 | [`CountDown::warnTime`](../src/game/cockpit.cpp#L1202) | 005A3A30 | Sets the remaining time at which the countdown warns the player. |
 | [`LifeMeter::move`](../src/game/cockpit.cpp#L139) | 005A1F10 | Per-frame update of the life meter. |
@@ -412,22 +412,22 @@ Addresses are VA of 1.0.6. For 1.1.0, use `python tools/find.py --ver 1.1.0 NAME
 | [`IDSystem::move`](../src/game/id_sys.cpp#L1574) | 006437D0 | Per-frame update of the 2D screen elements. |
 | [`IDSystem::set`](../src/game/id_sys.cpp#L2276) | 00645090 | Creates 2D screen elements (HUD and menus) from an ID file. |
 | [`IDSystem::unitPtr`](../src/game/id_sys.cpp#L1383) | 00643450 | Returns a 2D screen element by number and class. |
-| [`MessageControl::Delete`](../src/game/mes.cpp#L1067) | 00716220 | Removes the message in a slot. |
-| [`MessageControl::MesSet`](../src/game/mes.cpp#L2639) | 00718030 | Puts a message on screen (message number, position, attributes, slot, color, font). |
-| [`MessageControl::setLanguage`](../src/game/mes.cpp#L600) | 00715BE0 | Selects the language used to read message files (MDT). |
+| [`MessageControl::Delete`](../src/game/mes.cpp#L1072) | 00716220 | Removes the message in a slot. |
+| [`MessageControl::MesSet`](../src/game/mes.cpp#L2650) | 00718030 | Puts a message on screen (message number, position, attributes, slot, color, font). |
+| [`MessageControl::setLanguage`](../src/game/mes.cpp#L601) | 00715BE0 | Selects the language used to read message files (MDT). |
 | [`MessageData::getAddr`](../src/game/mes.cpp#L528) | 00715B20 | Returns the text of message `num` in a message file (MDT), for the current language. |
-| [`SubScreenCall`](../src/game/sscrn.cpp#L948) | 00768210 | Opens the inventory or map when the player presses the button and it is allowed. |
-| [`SubScreenExec`](../src/game/sscrn.cpp#L221) | 00766D00 | Main loop of the sub screens. |
-| [`SubScreenOpen`](../src/game/sscrn.cpp#L171) | 00766BD0 | Requests a sub screen: inventory, map, merchant, files, radio. |
-| [`WeaponChange`](../src/game/sscrn.cpp#L622) | 00767A60 | Updates the weapon in the player's hands after the inventory changed it. |
+| [`SubScreenCall`](../src/game/sscrn.cpp#L951) | 00768210 | Opens the inventory or map when the player presses the button and it is allowed. |
+| [`SubScreenExec`](../src/game/sscrn.cpp#L222) | 00766D00 | Main loop of the sub screens. |
+| [`SubScreenOpen`](../src/game/sscrn.cpp#L172) | 00766BD0 | Requests a sub screen: inventory, map, merchant, files, radio. |
+| [`WeaponChange`](../src/game/sscrn.cpp#L624) | 00767A60 | Updates the weapon in the player's hands after the inventory changed it. |
 
 ## Mercenaries
 
 | Function | VA | What it does |
 |---|---|---|
-| [`MercSysInitRoom`](../src/game/mercenaries.cpp#L1970) | 00711960 | Sets up a Mercenaries match for the current map. |
+| [`MercSysInitRoom`](../src/game/mercenaries.cpp#L1973) | 00711960 | Sets up a Mercenaries match for the current map. |
 | [`MercSysInitStage`](../src/game/mercenaries.cpp#L49) | 0070E630 | Clears the Mercenaries data. |
-| [`MercSysMoveMain`](../src/game/mercenaries.cpp#L1905) | 00711790 | Main loop of a Mercenaries match. |
+| [`MercSysMoveMain`](../src/game/mercenaries.cpp#L1908) | 00711790 | Main loop of a Mercenaries match. |
 | [`MercSysSetAddTime`](../src/game/mercenaries.cpp#L280) | 0070EC60 | Adds seconds to the Mercenaries clock. |
 | [`MercSysSetBonusTime`](../src/game/mercenaries.cpp#L300) | 0070ECA0 | Starts or extends the bonus-point time in Mercenaries. |
 | [`MercSysSetPoint`](../src/game/mercenaries.cpp#L213) | 0070EB00 | Adds score in Mercenaries and updates the combo. |
@@ -480,19 +480,19 @@ Addresses are VA of 1.0.6. For 1.1.0, use `python tools/find.py --ver 1.1.0 NAME
 
 | Function | VA | What it does |
 |---|---|---|
-| [`LFS_ParseDecompressFile`](../src/Hap/rdAsync.cpp#L1110) | 006AC060 | Unpacks an LFS file that is already in memory. |
-| [`LFS_performDecode`](../src/Hap/rdAsync.cpp#L1223) | 006AC250 | Reads and unpacks the blocks of an LFS file. |
-| [`LFS_readMinimumHeader`](../src/Hap/rdAsync.cpp#L912) | 006ABC60 | Reads the header of an LFS file, to get its unpacked size and block list. |
-| [`cDvd::ReadCheck`](../src/game/dvd.cpp#L2550) | 005AC420 | Tells whether a file read has finished (1), and returns its size and address. |
-| [`DvdReadN`](../src/game/dvd.cpp#L2904) | 005ACAA0 | Requests a file read by name. Returns a request number for cDvd::ReadCheck. |
+| [`LFS_ParseDecompressFile`](../src/Hap/rdAsync.cpp#L1111) | 006AC060 | Unpacks an LFS file that is already in memory. |
+| [`LFS_performDecode`](../src/Hap/rdAsync.cpp#L1224) | 006AC250 | Reads and unpacks the blocks of an LFS file. |
+| [`LFS_readMinimumHeader`](../src/Hap/rdAsync.cpp#L913) | 006ABC60 | Reads the header of an LFS file, to get its unpacked size and block list. |
+| [`cDvd::ReadCheck`](../src/game/dvd.cpp#L2551) | 005AC420 | Tells whether a file read has finished (1), and returns its size and address. |
+| [`DvdReadN`](../src/game/dvd.cpp#L2905) | 005ACAA0 | Requests a file read by name. Returns a request number for cDvd::ReadCheck. |
 | [`HDRead`](../src/game/file_app.cpp#L12) | 0062CB20 | Reads a file by name and waits until it is loaded. |
 | [`CoreDataRead`](../src/game/read.cpp#L531) | 006ACC70 | Loads the common data that stays in memory for the whole game. |
-| [`EmReadSearch`](../src/game/read.cpp#L1537) | 006AE320 | Returns the loaded files of an enemy id, and loads them if needed. |
-| [`ReadAreaData`](../src/game/read.cpp#L831) | 006AD1C0 | Loads the data archive of the current room (stN/rNNN.das). |
-| [`readEm`](../src/game/read.cpp#L1491) | 006AE250 | Loads the files and module of an enemy. |
-| [`ReadPlayerData`](../src/game/read.cpp#L1569) | 006AE3D0 | Loads the files and module of a character and costume. |
-| [`ReadWepData`](../src/game/read.cpp#L1256) | 006ADCC0 | Loads the files and module of a weapon for the current character. |
-| [`ReleaseWepData`](../src/game/read.cpp#L1238) | 006ADC70 | Frees the files and module of the current weapon. |
+| [`EmReadSearch`](../src/game/read.cpp#L1540) | 006AE320 | Returns the loaded files of an enemy id, and loads them if needed. |
+| [`ReadAreaData`](../src/game/read.cpp#L832) | 006AD1C0 | Loads the data archive of the current room (stN/rNNN.das). |
+| [`readEm`](../src/game/read.cpp#L1494) | 006AE250 | Loads the files and module of an enemy. |
+| [`ReadPlayerData`](../src/game/read.cpp#L1572) | 006AE3D0 | Loads the files and module of a character and costume. |
+| [`ReadWepData`](../src/game/read.cpp#L1258) | 006ADCC0 | Loads the files and module of a weapon for the current character. |
+| [`ReleaseWepData`](../src/game/read.cpp#L1240) | 006ADC70 | Frees the files and module of the current weapon. |
 
 ## Models, animation, objects and effects
 
@@ -526,7 +526,7 @@ Addresses are VA of 1.0.6. For 1.1.0, use `python tools/find.py --ver 1.1.0 NAME
 | [`cEatMgr::getEffInfo`](../src/game/atari.cpp#L424) | 00590E40 | Returns the effect settings of a surface type, or 0. |
 | [`cSatMgr::check`](../src/game/atari.cpp#L3368) | 00594EE0 | Keeps a character outside the walls of the collision mesh. |
 | [`cSatMgr::hitCheck`](../src/game/atari.cpp#L2830) | 00594080 | Tells whether the line between two points hits the collision mesh; can return the hit point and the surface direction. |
-| [`LIMIT_ANGLE`](../src/game/math_sub.cpp#L2120) | 0065A8B0 | Brings an angle into the range -pi to pi. |
+| [`LIMIT_ANGLE`](../src/game/math_sub.cpp#L2123) | 0065A8B0 | Brings an angle into the range -pi to pi. |
 | [`fRand0_1`](../src/game/rnd.cpp#L51) | 006AE980 | Returns a random number from 0 to 1. |
 | [`fRand1_1`](../src/game/rnd.cpp#L92) | 006AEA90 | Returns a random number from -1 to 1. |
 | [`Rnd`](../src/game/rnd.cpp#L26) | 006AE920 | Returns a random byte, 0 to 255. |
@@ -541,8 +541,8 @@ Addresses are VA of 1.0.6. For 1.1.0, use `python tools/find.py --ver 1.1.0 NAME
 |---|---|---|
 | [`LFS_OpenFile`](../src/Hap/Hap.cpp#L327) | 00959CF0 | Opens a game file and reads its size. |
 | [`LFS_ReadFile`](../src/Hap/Hap.cpp#L552) | 0095A180 | Reads a whole opened file into memory. |
-| [`CardLoad`](../src/Hap/HapCard.cpp#L5885) | 00962DC0 | Starts the load-game screen. |
-| [`CardSave`](../src/Hap/HapCard.cpp#L5905) | 00962E30 | Starts the save-game screen for a typewriter. |
+| [`CardLoad`](../src/Hap/HapCard.cpp#L5892) | 00962DC0 | Starts the load-game screen. |
+| [`CardSave`](../src/Hap/HapCard.cpp#L5912) | 00962E30 | Starts the save-game screen for a typewriter. |
 | [`AchievementUnlock`](../src/Hap/HapSaveTask.cpp#L629) | 009EC420 | Unlocks Steam achievement number `Value` (ACHIEVEMENT_n). |
 | [`Steam_Init`](../src/Hap/Steam.cpp#L1244) | 006A9DA0 | Starts the Steam API and checks that the user owns the game. |
 | [`Steam_UnlockAchievementById`](../src/Hap/Steam.cpp#L35) | 006A8B00 | Unlocks a Steam achievement by name. |

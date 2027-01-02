@@ -40,17 +40,20 @@ It is a reference for modders and for anyone who wants to understand how the gam
 | Understand how damage, drops or the merchant work | [`clean/`](clean) |
 | Find the function behind something in the game | `python tools/find.py "drop"`. It searches names and descriptions |
 | Find the code of a room or an enemy | `src/st1/r100.cpp` is room 100, `src/em2b` is El Gigante. See [docs/rooms.md](docs/rooms.md) |
-| Write new code into the EXE | [docs/patching.md](docs/patching.md), then [docs/caves.md](docs/caves.md) |
+| Write, check and share a code for the EXE | [docs/patching.md](docs/patching.md) |
 | Move a patch from 1.0.6 to 1.1.0 | [docs/versions.md](docs/versions.md) and the address tables below |
 | Write a DLL mod or a trainer | [`include/`](include) for the structs, and RVA addresses |
 | Open an `.lfs` or `.rel` file | `tools/lfs.py` and `tools/rel.py` |
 | Name the functions in your IDA database | `tools/ida_apply.py` |
+| Work on it with an AI model | Tell it to read [AGENTS.md](AGENTS.md) first. Claude Code also finds the skill in `.claude/skills` |
+| Use it in the Claude app | Add the small skill [SKILL.md](.claude/skills/re4uhd/SKILL.md). Claude downloads the repository by itself when it needs it |
 
 ## Contents
 
 | Folder | What is in it |
 |---|---|
 | [`src/`](src) | The decompiled code: 18,639 functions in 738 files, 259 of them rooms |
+| [`src_106/`](src_106) | The 216 functions whose code is different in 1.0.6, and what changed between the versions |
 | [`clean/`](clean) | 52 important functions rewritten as readable C++ that compiles, and tested against the EXE |
 | [`include/`](include) | 817 struct definitions, enum values and function declarations |
 | [`docs/`](docs) | Engine overview, addresses, modding guide and indexes |
@@ -83,7 +86,7 @@ It is a reference for modders and for anyone who wants to understand how the gam
 ```
 
 - **FO** is the position in the file (HxD). **VA** is the address in IDA. While the game runs, use `bio4.exe+RVA`, because the module can load at a different base.
-- The first address line is for 1.0.6, and the second for **1.1.0**. `code: changed` means that the function differs between the two, and `same` that it does not.
+- The first address line is for 1.0.6, and the second for **1.1.0**. `code: changed` means that the function differs between the two, and `same` that it does not. The code in `src/` is 1.1.0. Above a changed function, the line `// 1.0.6 code:` says where its 1.0.6 code is.
 - **does** says what the function does. 455 functions have it, listed in [docs/key-functions.md](docs/key-functions.md).
 - **call** appears when the function is not a plain `__cdecl`. You need it to call or hook the function.
 - **address** is how far the address can be trusted: `VERIFIED`, then `LIKELY`, `WEAK` and `UNKNOWN`. See [docs/addresses.md](docs/addresses.md).
@@ -137,7 +140,7 @@ To go from HxD back to memory, turn it around: `RVA = FO + difference`. Choose t
 
 ## Getting started
 
-You need Python 3.8 or newer. The tools need no packages, except `disasm.py`, which needs `pip install capstone`. `caves.py` uses capstone when it is installed.
+You need Python 3.8 or newer. Searching needs no packages. To make codes, install two: `pip install capstone keystone-engine`.
 
 ```sh
 # Which version is your EXE?
@@ -166,6 +169,10 @@ python tools/find.py --ver 1.1.0 GetWepDmVal
 | `addr.py` | Converts between FO, RVA and VA, and says what is there |
 | `disasm.py` | Shows the instructions of a function, with names |
 | `caves.py` | Finds free space and prepares the jump |
+| `asm.py` | Turns assembly into bytes, or into a complete code with its hook and cave |
+| `lint.py` | Checks a code against your EXE before you apply it |
+| `diff.py` | Shows what is already changed in your EXE |
+| `package.py` | Packs a code in a ZIP with a script that applies and removes it |
 | `lfs.py` | Unpacks and packs `.lfs` files |
 | `rel.py` | Unpacks `.rel` modules |
 | `ida_apply.py` | Names functions and globals in IDA |
@@ -204,7 +211,7 @@ Addresses belong to these two files only:
 | 1.0.6 (file version 1.0.18384.1) | 9,126,456 bytes | `ac6abb25e476b65b4f363247bd205217` |
 | 1.1.0 | 9,135,568 bytes | `27bb4414d2f9903a7b61ef08019310b0` |
 
-Despite the name of `bio4-106.c`, its code is that of 1.1.0. The two versions are almost the same: 216 of the 18,639 functions differ. See [docs/versions.md](docs/versions.md).
+Despite the name of `bio4-106.c`, its code is that of 1.1.0. The two versions are almost the same: 216 of the 18,639 functions differ, mostly to support Chinese. Their 1.0.6 code is in [`src_106/`](src_106). See [docs/versions.md](docs/versions.md).
 
 ## How far to trust it
 
@@ -215,6 +222,8 @@ Despite the name of `bio4-106.c`, its code is that of 1.1.0. The two versions ar
 | `clean/` | Run next to the original machine code in a CPU emulator | 0 differences in 539,029 comparisons on 1.0.6 and 443,029 on 1.1.0 |
 | Struct offsets | Compiled with g++ as 32-bit | Pass |
 | `lfs.py` | Its output was unpacked with the game's own code in an emulator | 48 of 48 files |
+| `asm.py` | 1,500 hooks at random places, run next to the original code in the emulator, also with the EXE moved | No difference in registers or flags where both could run |
+| `lint.py`, `package.py` | Codes with planted mistakes, then apply and undo on copies of both EXEs | Every planted mistake was found |
 | `rel.py` | Only on modules made for the test | Not tried on files of the game |
 | `ida_apply.py` | Only with a stand-in for IDA | Not tried inside IDA |
 
@@ -252,6 +261,10 @@ Nothing here has been fully tested in the running game. Some names are guesses. 
 ### Made with AI
 
 This repository was made by **Claude Opus 5.6**. The results were checked automatically against the EXE file, and have not all been tested in the running game. Check the trust level before you rely on an address or a name.
+
+## License
+
+The tools and the documentation are under the [MIT license](LICENSE). The game code in `src/`, `src_106/`, `include/` and `clean/` is **not**: it belongs to Capcom and the owners of the libraries in the game, and nobody here can license it. Parts from other projects are listed in [NOTICE.md](NOTICE.md).
 
 ## Legal
 

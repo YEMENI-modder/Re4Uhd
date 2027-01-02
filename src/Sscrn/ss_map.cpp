@@ -6520,6 +6520,7 @@ LABEL_14:
 // SsMapInit::move
 // FO: 0x0037D200 | RVA: 0x0037DE00 | VA: 0x0077DE00 | address: VERIFIED
 // 1.1.0 FO: 0x0037E290 | RVA: 0x0037EE90 | VA: 0x0077EE90 | code: changed
+// 1.0.6 code: src_106/Sscrn/ss_map.cpp
 // called by: nobody found
 // call: __thiscall
 //======================================================================
@@ -7542,6 +7543,7 @@ LABEL_35:
 // SsMapMain::move
 // FO: 0x0037EDE0 | RVA: 0x0037F9E0 | VA: 0x0077F9E0 | address: VERIFIED
 // 1.1.0 FO: 0x0037FEA0 | RVA: 0x00380AA0 | VA: 0x00780AA0 | code: changed
+// 1.0.6 code: src_106/Sscrn/ss_map.cpp
 // called by: nobody found
 // call: __thiscall
 //======================================================================

@@ -33,6 +33,7 @@ CSV files that open in Excel. The tools in `tools/` read them too.
 | `calls.csv` | Who calls whom, and who takes whose address |
 | `caves.csv` | Every free area: address, size and the function before it |
 | `caves_1_1_0.csv` | The same for version 1.1.0 |
+| `blocks_*.bin` | Checksum of every 64 bytes of the plain EXE, for `tools/diff.py` |
 | `changes.csv` | Every function whose code differs between 1.0.6 and 1.1.0 |
 | `flags.csv` | Every flag: number, mask and offset |
 | `items.csv` | Every item: names, prices and weapon number |

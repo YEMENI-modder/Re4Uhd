@@ -1650,6 +1650,7 @@ int *vectorMathOperation(float *a1, float *a2, float *a3)
 // GameLangId
 // FO: 0x00573E20 | RVA: 0x00574A20 | VA: 0x00974A20 | address: VERIFIED
 // 1.1.0 FO: 0x005751B0 | RVA: 0x00575DB0 | VA: 0x00975DB0 | code: changed
+// 1.0.6 code: src_106/Hap/HapOS.cpp
 // called by: Data_Parser_2D7F90, convertGameLangId, setLanguage, titleGetLanguageIndex_2D7E20, titleLoadHowToTextures_2D7A90, titleLoadPressStartTexture_2D76E0, titleStart
 //======================================================================
 char GameLangId()

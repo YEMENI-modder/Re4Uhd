@@ -59,6 +59,7 @@ int wrap_MessageBoxA_245B0(LPCSTR lpCaption, LPCSTR lpText)
 // mapSteamLanguageToGame_245D0
 // FO: 0x000239C0 | RVA: 0x000245C0 | VA: 0x004245C0 | address: VERIFIED
 // 1.1.0 FO: 0x000239E0 | RVA: 0x000245E0 | VA: 0x004245E0 | code: changed
+// 1.0.6 code: src_106/Hap/Hap_main.cpp
 // name: LIKELY (was unnamed in the original listing)
 // called by: GameLangId, cCard::firstCheck10
 //======================================================================
@@ -296,6 +297,7 @@ char sub_24E30(uint32_t *this)
 // sub_24EB0
 // FO: 0x000242B0 | RVA: 0x00024EB0 | VA: 0x00424EB0 | address: LIKELY
 // 1.1.0 FO: 0x000242E0 | RVA: 0x00024EE0 | VA: 0x00424EE0 | code: changed
+// 1.0.6 code: src_106/Hap/Hap_main.cpp
 // name: UNKNOWN
 // called by: cQlocLocalisedText::a_4254F0, sub_25070
 // call: __thiscall

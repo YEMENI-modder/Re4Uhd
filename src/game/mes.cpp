@@ -570,6 +570,7 @@ uint32_t MessageData::getMesNum(MessageData *this, int data_type)
 // MessageData::getSpaceWidth
 // FO: 0x00314FB0 | RVA: 0x00315BB0 | VA: 0x00715BB0 | address: LIKELY
 // 1.1.0 FO: 0x00315A40 | RVA: 0x00316640 | VA: 0x00716640 | code: changed
+// 1.0.6 code: src_106/game/mes.cpp
 // called by: nobody found
 // call: __thiscall
 //======================================================================
@@ -600,6 +601,7 @@ char *MessageControl::getFont(MessageControl *this, int a2)
 // MessageControl::setLanguage
 // FO: 0x00314FE0 | RVA: 0x00315BE0 | VA: 0x00715BE0 | address: VERIFIED
 // 1.1.0 FO: 0x00315A90 | RVA: 0x00316690 | VA: 0x00716690 | code: changed
+// 1.0.6 code: src_106/game/mes.cpp
 // called by: MessageControl::gameInit, MessageControl::init, WinMain, cCard::MainLoop, cCard::firstCheck10, titleInit
 // does: Selects the language used to read message files (MDT).
 // call: __thiscall
@@ -683,6 +685,7 @@ void MessageControl::releaseFont(MessageControl *this, uint8_t font_no)
 // MessageControl::loadFont
 // FO: 0x00315140 | RVA: 0x00315D40 | VA: 0x00715D40 | address: VERIFIED
 // 1.1.0 FO: 0x00315C20 | RVA: 0x00316820 | VA: 0x00716820 | code: changed
+// 1.0.6 code: src_106/game/mes.cpp
 // called by: MessageControl::gameInit, MessageControl::init, MessageControl::loadCommonFont, MessageControl::loadEventFont, MessageControl::loadStageFont, MessageControl::loadSystemFont, MessageControl::stageInit
 // call: __thiscall
 //======================================================================
@@ -929,6 +932,7 @@ LABEL_70:
 // MessageControl::loadCommonFont
 // FO: 0x003154D0 | RVA: 0x003160D0 | VA: 0x007160D0 | address: LIKELY
 // 1.1.0 FO: 0x003161B0 | RVA: 0x00316DB0 | VA: 0x00716DB0 | code: changed
+// 1.0.6 code: src_106/game/mes.cpp
 // called by: nobody found
 // call: __thiscall
 //======================================================================
@@ -962,6 +966,7 @@ void MessageControl::loadCommonFont(MessageControl *this)
 // MessageControl::loadSystemFont
 // FO: 0x00315510 | RVA: 0x00316110 | VA: 0x00716110 | address: VERIFIED
 // 1.1.0 FO: 0x00316220 | RVA: 0x00316E20 | VA: 0x00716E20 | code: changed
+// 1.0.6 code: src_106/game/mes.cpp
 // called by: MessageControl::init
 // call: __thiscall
 //======================================================================
@@ -2231,6 +2236,7 @@ MES_CMD Message::code10(Message *this)
 // Message::code11
 // FO: 0x00316DF0 | RVA: 0x003179F0 | VA: 0x007179F0 | address: VERIFIED
 // 1.1.0 FO: 0x00317B30 | RVA: 0x00318730 | VA: 0x00718730 | code: changed
+// 1.0.6 code: src_106/game/mes.cpp
 // called by: Message::CommandExec
 // call: __thiscall
 //======================================================================
@@ -2379,6 +2385,7 @@ MessageControl *MessageControl::MessageControl_dtor(MessageControl *this, char a
 // MessageControl::setLayout
 // FO: 0x00316FC0 | RVA: 0x00317BC0 | VA: 0x00717BC0 | address: VERIFIED
 // 1.1.0 FO: 0x00317D00 | RVA: 0x00318900 | VA: 0x00718900 | code: changed
+// 1.0.6 code: src_106/game/mes.cpp
 // called by: AdasReport_messageState_3041F0, CardMainTask, IdBinocular::move, LvUpItemSelect::move, MessageControl::roomInit, MessageDisplay::init, OptionScreen::init, SellConfirm::move (+19 more)
 // call: __thiscall
 //======================================================================
@@ -2420,6 +2427,7 @@ void MessageControl::setLayout(MessageControl *this, int wk, LAYOUT_TYPE type)
 // MessageControl::init
 // FO: 0x00317060 | RVA: 0x00317C60 | VA: 0x00717C60 | address: VERIFIED
 // 1.1.0 FO: 0x00317DB0 | RVA: 0x003189B0 | VA: 0x007189B0 | code: changed
+// 1.0.6 code: src_106/game/mes.cpp
 // called by: systemStartInit
 // call: __thiscall
 //======================================================================
@@ -2475,6 +2483,7 @@ void MessageControl::init(MessageControl *this)
 // MessageControl::gameInit
 // FO: 0x00317190 | RVA: 0x00317D90 | VA: 0x00717D90 | address: VERIFIED
 // 1.1.0 FO: 0x00317EB0 | RVA: 0x00318AB0 | VA: 0x00718AB0 | code: changed
+// 1.0.6 code: src_106/game/mes.cpp
 // called by: gameInit
 // call: __thiscall
 //======================================================================
@@ -2520,6 +2529,7 @@ void MessageControl::gameInit(MessageControl *this)
 // MessageControl::loadStageFont
 // FO: 0x00317260 | RVA: 0x00317E60 | VA: 0x00717E60 | address: VERIFIED
 // 1.1.0 FO: 0x00317FB0 | RVA: 0x00318BB0 | VA: 0x00718BB0 | code: changed
+// 1.0.6 code: src_106/game/mes.cpp
 // called by: EventMgr::DivEvent, MessageControl::roomInit, MessageControl::stageInit
 // call: __thiscall
 //======================================================================
@@ -2556,6 +2566,7 @@ void MessageControl::loadStageFont(MessageControl *this)
 // MessageControl::loadEventFont
 // FO: 0x00317300 | RVA: 0x00317F00 | VA: 0x00717F00 | address: VERIFIED
 // 1.1.0 FO: 0x00318080 | RVA: 0x00318C80 | VA: 0x00718C80 | code: changed
+// 1.0.6 code: src_106/game/mes.cpp
 // called by: Event::ExeBeginEvt, EventMgr::EvtReadExec, EventMgr::EvtReadExecEx, EventMgr::EvtReadExecFadeCnt, EventMgr::EvtReadExec_BlackOut, playMovieEvent_228540
 // call: __thiscall
 //======================================================================
@@ -2639,6 +2650,7 @@ void MessageControl::Trans(MessageControl *this)
 // MessageControl::MesSet
 // FO: 0x00317430 | RVA: 0x00318030 | VA: 0x00718030 | address: VERIFIED
 // 1.1.0 FO: 0x003181E0 | RVA: 0x00318DE0 | VA: 0x00718DE0 | code: changed
+// 1.0.6 code: src_106/game/mes.cpp
 // called by: AdasReport_messageState_3041F0, BuyConfirm::init, BuyItemNum::move, EyeOfAdaResult, IdBinocular::move, IdScope::move, LvUpConfirm::init, LvUpItemSelect::move (+80 more)
 // does: Puts a message on screen (message number, position, attributes, slot, color, font).
 // call: __thiscall
@@ -2894,6 +2906,7 @@ MES_CMD Message::code07(Message *this)
 // Message::code0a
 // FO: 0x00317AB0 | RVA: 0x003186B0 | VA: 0x007186B0 | address: VERIFIED
 // 1.1.0 FO: 0x00318880 | RVA: 0x00319480 | VA: 0x00719480 | code: changed
+// 1.0.6 code: src_106/game/mes.cpp
 // called by: Message::CommandExec
 // call: __thiscall
 //======================================================================
@@ -3007,6 +3020,7 @@ void MessageControl::roomInit(MessageControl *this)
 // MessageControl::stageInit
 // FO: 0x00317D50 | RVA: 0x00318950 | VA: 0x00718950 | address: VERIFIED
 // 1.1.0 FO: 0x00318B30 | RVA: 0x00319730 | VA: 0x00719730 | code: changed
+// 1.0.6 code: src_106/game/mes.cpp
 // called by: StageSet
 // call: __thiscall
 //======================================================================
@@ -3159,6 +3173,7 @@ LABEL_6:
 // Message::move
 // FO: 0x003180D0 | RVA: 0x00318CD0 | VA: 0x00718CD0 | address: VERIFIED
 // 1.1.0 FO: 0x00318E60 | RVA: 0x00319A60 | VA: 0x00719A60 | code: changed
+// 1.0.6 code: src_106/game/mes.cpp
 // called by: MessageControl::Move, MessageControl::Move2
 // call: __thiscall
 //======================================================================
@@ -3275,6 +3290,7 @@ LABEL_36:
 // Message::WidthCk
 // FO: 0x00318370 | RVA: 0x00318F70 | VA: 0x00718F70 | address: VERIFIED
 // 1.1.0 FO: 0x00319170 | RVA: 0x00319D70 | VA: 0x00719D70 | code: changed
+// 1.0.6 code: src_106/game/mes.cpp
 // called by: Message::code00
 // call: __thiscall
 //======================================================================
@@ -3549,6 +3565,7 @@ MES_CMD Message::code04(Message *this)
 // MessageControl::Move
 // FO: 0x00318820 | RVA: 0x00319420 | VA: 0x00719420 | address: VERIFIED
 // 1.1.0 FO: 0x00319650 | RVA: 0x0031A250 | VA: 0x0071A250 | code: changed
+// 1.0.6 code: src_106/game/mes.cpp
 // called by: SsTermMain::OpeMesSet, WinMain
 // call: __thiscall
 //======================================================================
@@ -3680,6 +3697,7 @@ LABEL_42:
 // MessageControl::Move1
 // FO: 0x00318B20 | RVA: 0x00319720 | VA: 0x00719720 | address: VERIFIED
 // 1.1.0 FO: 0x003199B0 | RVA: 0x0031A5B0 | VA: 0x0071A5B0 | code: changed
+// 1.0.6 code: src_106/game/mes.cpp
 // called by: nobody found
 // call: __thiscall
 //======================================================================

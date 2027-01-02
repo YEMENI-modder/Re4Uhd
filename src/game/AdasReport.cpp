@@ -12,6 +12,7 @@ SYSTEM_SAVE_WORK SystemSave; // EXE VA 0x00C5F570 (1.1.0: 0x00C62DF0) LIKELY
 // AdasReport::read
 // FO: 0x00302920 | RVA: 0x00303520 | VA: 0x00703520 | address: VERIFIED
 // 1.1.0 FO: 0x00303280 | RVA: 0x00303E80 | VA: 0x00703E80 | code: changed
+// 1.0.6 code: src_106/game/AdasReport.cpp
 // called by: R51fInit, SceMissionEnd
 // call: __thiscall
 //======================================================================
@@ -449,6 +450,7 @@ LABEL_23:
 // AdasReport_getLanguageTexId_304010
 // FO: 0x00303410 | RVA: 0x00304010 | VA: 0x00704010 | address: LIKELY
 // 1.1.0 FO: 0x00303DC0 | RVA: 0x003049C0 | VA: 0x007049C0 | code: changed
+// 1.0.6 code: src_106/game/AdasReport.cpp
 // name: GUESS (was unnamed in the original listing)
 // called by: AdasReport_messageState_3041F0, AdasReport_updateUIElements
 // call: int __usercall AdasReport_getLanguageTexId_304010@<eax>(int a1@<eax>)
@@ -547,6 +549,7 @@ ID_UNIT *AdasReport_updateUIElements(AdasReport *adasReport, int a2)
 // AdasReport_messageState_3041F0
 // FO: 0x003035F0 | RVA: 0x003041F0 | VA: 0x007041F0 | address: VERIFIED
 // 1.1.0 FO: 0x00303FC0 | RVA: 0x00304BC0 | VA: 0x00704BC0 | code: changed
+// 1.0.6 code: src_106/game/AdasReport.cpp
 // name: GUESS (was unnamed in the original listing)
 // called by: AdasReport::move
 // call: int __usercall AdasReport_messageState_3041F0@<eax>(AdasReport *a1@<esi>)

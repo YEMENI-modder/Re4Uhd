@@ -872,6 +872,7 @@ void Evt_R61ES10_Func(Event *pEvent)
 // r51e_EyeOfAdaResult_maybe
 // FO: 0x003C9240 | RVA: 0x003C9E40 | VA: 0x007C9E40 | address: VERIFIED
 // 1.1.0 FO: 0x003CA360 | RVA: 0x003CAF60 | VA: 0x007CAF60 | code: changed
+// 1.0.6 code: src_106/st5/r51e.cpp
 // address taken by: R51eEventS10_mb
 //======================================================================
 void r51e_EyeOfAdaResult_maybe()

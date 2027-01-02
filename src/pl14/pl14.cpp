@@ -666,6 +666,7 @@ cVoice *cVoice::cVoice(cVoice *this)
 // cVoice::set
 // FO: 0x004E36D0 | RVA: 0x004E42D0 | VA: 0x008E42D0 | address: VERIFIED
 // 1.1.0 FO: 0x004E4940 | RVA: 0x004E5540 | VA: 0x008E5540 | code: changed
+// 1.0.6 code: src_106/pl14/pl14.cpp
 // called by: cAction::moveGo2F, cRoutine::moveDamage, cRoutine::moveThrowItem, cRoutine::moveWepFire, cSubLuis::think, wrap_cVoice_set_4E4A10
 // call: __thiscall
 //======================================================================

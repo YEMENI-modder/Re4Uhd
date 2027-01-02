@@ -848,6 +848,7 @@ LABEL_33:
 // r133_LightMechanismMove
 // FO: 0x005A8780 | RVA: 0x005A9380 | VA: 0x009A9380 | address: VERIFIED
 // 1.1.0 FO: 0x005A9BA0 | RVA: 0x005AA7A0 | VA: 0x009AA7A0 | code: changed
+// 1.0.6 code: src_106/st1/r133.cpp
 // called by: nobody found
 //======================================================================
 void r133_LightMechanismMove()

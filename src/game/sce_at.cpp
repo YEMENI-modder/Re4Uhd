@@ -594,6 +594,7 @@ void SceAtSetMes(SCE_AT_DATA_MES *pMes)
 // sceAtFunc_save
 // FO: 0x002B2AA0 | RVA: 0x002B36A0 | VA: 0x006B36A0 | address: VERIFIED
 // 1.1.0 FO: 0x002B3100 | RVA: 0x002B3D00 | VA: 0x006B3D00 | code: changed
+// 1.0.6 code: src_106/game/sce_at.cpp
 // called by: nobody found
 // does: Trigger action: typewriter save. Refused while Ashley is captured.
 //======================================================================
@@ -830,6 +831,7 @@ bool sceAtFunc_stoop(SCE_AT_DATA *pData, cModel *pModel)
 // sceAtSkey
 // FO: 0x002B2EB0 | RVA: 0x002B3AB0 | VA: 0x006B3AB0 | address: VERIFIED
 // 1.1.0 FO: 0x002B3510 | RVA: 0x002B4110 | VA: 0x006B4110 | code: changed
+// 1.0.6 code: src_106/game/sce_at.cpp
 // address taken by: sceAtFunc_skey
 //======================================================================
 void sceAtSkey(SCE_AT_DATA *pData)
@@ -3842,6 +3844,7 @@ bool CheckDoorJumpWithAshley()
 // sceAtFunc_door
 // FO: 0x002B7070 | RVA: 0x002B7C70 | VA: 0x006B7C70 | address: VERIFIED
 // 1.1.0 FO: 0x002B76D0 | RVA: 0x002B82D0 | VA: 0x006B82D0 | code: changed
+// 1.0.6 code: src_106/game/sce_at.cpp
 // called by: SceAtExecRoomJump
 // does: Trigger action: door or room exit. Also stops the player if Ashley is not near.
 //======================================================================
@@ -6263,6 +6266,7 @@ LABEL_50:
 // sceAtGetItem
 // FO: 0x002BA4C0 | RVA: 0x002BB0C0 | VA: 0x006BB0C0 | address: VERIFIED
 // 1.1.0 FO: 0x002BAB20 | RVA: 0x002BB720 | VA: 0x006BB720 | code: changed
+// 1.0.6 code: src_106/game/sce_at.cpp
 // address taken by: sceAtFunc_item
 // does: Shows a picked-up item and asks whether to take it.
 //======================================================================
@@ -6665,6 +6669,7 @@ LABEL_34:
 // sceAtGetItem_NoModel
 // FO: 0x002BB180 | RVA: 0x002BBD80 | VA: 0x006BBD80 | address: VERIFIED
 // 1.1.0 FO: 0x002BB7E0 | RVA: 0x002BC3E0 | VA: 0x006BC3E0 | code: changed
+// 1.0.6 code: src_106/game/sce_at.cpp
 // address taken by: sceAtFunc_item
 //======================================================================
 void sceAtGetItem_NoModel(SCE_AT_ITEM *pData)

@@ -208,6 +208,7 @@ void num(
 // setLangExt3
 // FO: 0x0033E350 | RVA: 0x0033EF50 | VA: 0x0073EF50 | address: VERIFIED
 // 1.1.0 FO: 0x0033F240 | RVA: 0x0033FE40 | VA: 0x0073FE40 | code: changed
+// 1.0.6 code: src_106/game/option.cpp
 // called by: AdaMissionStart::read, AdaResult::init, AdasReport::read, EyeOfAdaResult, MercID::init, MercResult::init, MercSysResultMove, MessageDisplay::move (+13 more)
 //======================================================================
 void setLangExt3(char *name)
@@ -1337,6 +1338,7 @@ void ChapterEnd::skip(ChapterEnd *this, uint32_t frame)
 // omakeGet::init
 // FO: 0x0033FC60 | RVA: 0x00340860 | VA: 0x00740860 | address: VERIFIED
 // 1.1.0 FO: 0x00340B80 | RVA: 0x00341780 | VA: 0x00741780 | code: changed
+// 1.0.6 code: src_106/game/option.cpp
 // called by: r333_gameResult
 // call: __thiscall
 //======================================================================
@@ -2451,6 +2453,7 @@ _DWORD *__thiscall sub_341D00(_DWORD *this)
 // call_memmove_341D20
 // FO: 0x003410D0 | RVA: 0x00341CD0 | VA: 0x00741CD0 | address: VERIFIED
 // 1.1.0 FO: 0x00342010 | RVA: 0x00342C10 | VA: 0x00742C10 | code: changed
+// 1.0.6 code: src_106/game/option.cpp
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 // call: __thiscall
@@ -2658,6 +2661,7 @@ uint32_t ResizeVectorCapacity(uint32_t *this, int a2)
 // sub_342070
 // FO: 0x00341430 | RVA: 0x00342030 | VA: 0x00742030 | address: LIKELY
 // 1.1.0 FO: 0x00342360 | RVA: 0x00342F60 | VA: 0x00742F60 | code: changed
+// 1.0.6 code: src_106/game/option.cpp
 // name: UNKNOWN
 // called by: nobody found
 // call: __thiscall
@@ -3214,6 +3218,7 @@ LABEL_45:
 // OptionScreen::init
 // FO: 0x00341FA0 | RVA: 0x00342BA0 | VA: 0x00742BA0 | address: VERIFIED
 // 1.1.0 FO: 0x00342ED0 | RVA: 0x00343AD0 | VA: 0x00743AD0 | code: changed
+// 1.0.6 code: src_106/game/option.cpp
 // called by: R100_LanguageSelect, gameOption
 // call: __thiscall
 //======================================================================

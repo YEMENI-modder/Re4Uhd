@@ -800,6 +800,7 @@ LABEL_3:
 // IsAsianLanguage
 // FO: 0x002D41E0 | RVA: 0x002D4DE0 | VA: 0x006D4DE0 | address: VERIFIED
 // 1.1.0 FO: 0x002D4940 | RVA: 0x002D5540 | VA: 0x006D5540 | code: changed
+// 1.0.6 code: src_106/game/texture.cpp
 // called by: setLangExt3, titleMain, uses_IsAsianLanguage_33EEC0
 //======================================================================
 bool IsAsianLanguage()

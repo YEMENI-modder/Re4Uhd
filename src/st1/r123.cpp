@@ -1337,6 +1337,7 @@ bool r123_mes_gaikotu_bgm_up_mb()
 // R123Main
 // FO: 0x00586F40 | RVA: 0x00587B40 | VA: 0x00987B40 | address: VERIFIED
 // 1.1.0 FO: 0x00588360 | RVA: 0x00588F60 | VA: 0x00988F60 | code: changed
+// 1.0.6 code: src_106/st1/r123.cpp
 // address taken by: prologSt1
 //======================================================================
 void R123Main()

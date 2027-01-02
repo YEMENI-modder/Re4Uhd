@@ -206,6 +206,7 @@ void r222_dai_ret()
 // toroko_go
 // FO: 0x004A4FD0 | RVA: 0x004A5BD0 | VA: 0x008A5BD0 | address: VERIFIED
 // 1.1.0 FO: 0x004A6240 | RVA: 0x004A6E40 | VA: 0x008A6E40 | code: changed
+// 1.0.6 code: src_106/st2/r210.cpp
 // address taken by: R210Init
 // call: void __usercall toroko_go(int a1@<esi>, int a2)
 //======================================================================
@@ -426,6 +427,7 @@ void toroko_go(int a1, int a2)
 // toroko_ret
 // FO: 0x004A5610 | RVA: 0x004A6210 | VA: 0x008A6210 | address: VERIFIED
 // 1.1.0 FO: 0x004A6880 | RVA: 0x004A7480 | VA: 0x008A7480 | code: changed
+// 1.0.6 code: src_106/st2/r210.cpp
 // address taken by: R210Init
 // call: void __usercall toroko_ret(int a1@<edi>, int a2@<esi>, void *a3)
 //======================================================================

@@ -8,6 +8,7 @@
 // sub_25070
 // FO: 0x00024460 | RVA: 0x00025060 | VA: 0x00425060 | address: LIKELY
 // 1.1.0 FO: 0x000244A0 | RVA: 0x000250A0 | VA: 0x004250A0 | code: changed
+// 1.0.6 code: src_106/Hap/cQlocText.cpp
 // name: UNKNOWN
 // called by: nobody found
 // call: __thiscall
@@ -414,6 +415,7 @@ void free_pBlock(void **this)
 // cQlocLocalisedText::a_4254F0
 // FO: 0x00024870 | RVA: 0x00025470 | VA: 0x00425470 | address: LIKELY
 // 1.1.0 FO: 0x000248F0 | RVA: 0x000254F0 | VA: 0x004254F0 | code: changed
+// 1.0.6 code: src_106/Hap/cQlocText.cpp
 // called by: KeyboardRemapHandler, Menu_ProcessInput, MessageDisplay::move, SceExecKariEvent, SceMesSet, brightness_menu, cCard::cardMesSet, cCard::cardMesSet_0 (+10 more)
 // call: __thiscall
 //======================================================================
@@ -1323,6 +1325,7 @@ const void **uses_std_wstring_assign_strlen_261B0(uint32_t *this, wchar_t *Src)
 // String_MoveAssign
 // FO: 0x000255A0 | RVA: 0x000261A0 | VA: 0x004261A0 | address: VERIFIED
 // 1.1.0 FO: 0x00025660 | RVA: 0x00026260 | VA: 0x00426260 | code: changed
+// 1.0.6 code: src_106/Hap/cQlocText.cpp
 // called by: CopyStringStructArray, cQlocLocalisedText::a_4263F0, call_String_MoveAssign_262C0, call_String_MoveAssign_29C7A0, call_String_MoveAssign_29FCB0, std::vector::push_back, uses_std_string_append_std_string_insert_262F0
 // call: __thiscall
 //======================================================================
@@ -1416,6 +1419,7 @@ void **uses_std_string_append_std_string_insert_262F0(void **pDestString, int a2
 // cQlocLocalisedText::a_4263F0
 // FO: 0x00025740 | RVA: 0x00026340 | VA: 0x00426340 | address: VERIFIED
 // 1.1.0 FO: 0x000257F0 | RVA: 0x000263F0 | VA: 0x004263F0 | code: changed
+// 1.0.6 code: src_106/Hap/cQlocText.cpp
 // called by: KeyboardRemapHandler, Menu_ProcessInput, brightness_menu, cCard::cardMesSet, cCard::cardMesSet_0, cQlocLeaderboards::a_9E8ED0, cQlocLocalisedText::create, controllerMenu_createTexts_34E280 (+7 more)
 // call: __thiscall
 //======================================================================
@@ -1757,6 +1761,7 @@ void cEm::setTarget1_mb(cEm *this, uint8_t pno, float x, float y, float z)
 // cQlocMessageText::renderTextWithBounds
 // FO: 0x002A7650 | RVA: 0x002A8250 | VA: 0x006A8250 | address: LIKELY
 // 1.1.0 FO: 0x002A7BD0 | RVA: 0x002A87D0 | VA: 0x006A87D0 | code: changed
+// 1.0.6 code: src_106/Hap/cQlocText.cpp
 // called by: KeyboardRemapHandler, Menu_ProcessInput, RenderCenteredMessageText, RenderCenteredText, RenderMessageText, RenderQlocText, RenderTextMessage, Render_Text_With_Position_Calc (+12 more)
 //======================================================================
 // 渲染文本并返回边界框 - 支持多语言和字符缩放
@@ -1875,6 +1880,7 @@ LABEL_24:
 // cQlocMessageText::cQlocMessageText
 // FO: 0x002A78C0 | RVA: 0x002A84C0 | VA: 0x006A84C0 | address: VERIFIED
 // 1.1.0 FO: 0x002A7EB0 | RVA: 0x002A8AB0 | VA: 0x006A8AB0 | code: changed
+// 1.0.6 code: src_106/Hap/cQlocText.cpp
 // called by: KeyboardRemapHandler, MessageDisplay::move, OptionScreen::init, SceExecKariEvent, SceMesSet, brightness_menu, cCard::cardMesSet, cCard::cardMesSet_0 (+13 more)
 // call: __thiscall
 //======================================================================

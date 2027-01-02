@@ -1100,6 +1100,7 @@ bool de_Boor_Cox(int n, float *p, float t, int order, float *B)
 // MtxLUDecomposition
 // FO: 0x00258A00 | RVA: 0x00259600 | VA: 0x00659600 | address: VERIFIED
 // 1.1.0 FO: 0x00258C80 | RVA: 0x00259880 | VA: 0x00659880 | code: changed
+// 1.0.6 code: src_106/game/math_sub.cpp
 // called by: MtxInverse
 //======================================================================
 float MtxLUDecomposition(Mtx A, int *ip)
@@ -1447,6 +1448,7 @@ float MtxInverse(Mtx m_src, Mtx m_inv)
 // MtxNNLUDecomposition
 // FO: 0x002590C0 | RVA: 0x00259CC0 | VA: 0x00659CC0 | address: VERIFIED
 // 1.1.0 FO: 0x00259320 | RVA: 0x00259F20 | VA: 0x00659F20 | code: changed
+// 1.0.6 code: src_106/game/math_sub.cpp
 // called by: MtxNNInverse
 //======================================================================
 float MtxNNLUDecomposition(int n, float *A, int *ip)
@@ -1936,6 +1938,7 @@ float MtxNNInverse(int n, float *m_src, float *m_inv)
 // MtxNNMultVecSR
 // FO: 0x002599D0 | RVA: 0x0025A5D0 | VA: 0x0065A5D0 | address: LIKELY
 // 1.1.0 FO: 0x00259C40 | RVA: 0x0025A840 | VA: 0x0065A840 | code: changed
+// 1.0.6 code: src_106/game/math_sub.cpp
 // called by: FuncPathParametrize, Parametrize
 //======================================================================
 void MtxNNMultVecSR(int m, int n, float *mat, float *v_src, float *v_dst)

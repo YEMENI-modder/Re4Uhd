@@ -8376,6 +8376,7 @@ LABEL_40:
 // em10SetTakeawayPosUpdate
 // FO: 0x00036FD0 | RVA: 0x00037BD0 | VA: 0x00437BD0 | address: VERIFIED
 // 1.1.0 FO: 0x000370A0 | RVA: 0x00037CA0 | VA: 0x00437CA0 | code: changed
+// 1.0.6 code: src_106/em10/em10.cpp
 // called by: em10_R1_TakeAway
 //======================================================================
 void em10SetTakeawayPosUpdate(cEm10 *em10)

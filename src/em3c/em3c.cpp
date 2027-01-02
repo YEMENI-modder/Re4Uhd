@@ -2205,6 +2205,7 @@ void cEm3c::move(cEm3c *this)
 // em3c_R0_Init
 // FO: 0x001672B0 | RVA: 0x00167EB0 | VA: 0x00567EB0 | address: VERIFIED
 // 1.1.0 FO: 0x00167370 | RVA: 0x00167F70 | VA: 0x00567F70 | code: changed
+// 1.0.6 code: src_106/em3c/em3c.cpp
 // called by: nobody found
 //======================================================================
 void em3c_R0_Init(cEm3c *pEm)

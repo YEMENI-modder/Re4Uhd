@@ -393,6 +393,7 @@ ID_UNIT *closeCoat(SUB_SCREEN *subScreen)
 // SsShopInit::init
 // FO: 0x0038E4F0 | RVA: 0x0038F0F0 | VA: 0x0078F0F0 | address: VERIFIED
 // 1.1.0 FO: 0x0038F5B0 | RVA: 0x003901B0 | VA: 0x007901B0 | code: changed
+// 1.0.6 code: src_106/Sscrn/ss_shop.cpp
 // called by: nobody found
 // call: __thiscall
 //======================================================================
@@ -1017,6 +1018,7 @@ void LvUpConfirm::quit(LvUpConfirm *this, SUB_SCREEN *subScreen)
 // itemCaption
 // FO: 0x0038F360 | RVA: 0x0038FF60 | VA: 0x0078FF60 | address: VERIFIED
 // 1.1.0 FO: 0x00390420 | RVA: 0x00391020 | VA: 0x00791020 | code: changed
+// 1.0.6 code: src_106/Sscrn/ss_shop.cpp
 // called by: BuyMenuSelect::move, LvUpMenuSelect::move, SellMenuSelect::move
 //======================================================================
 void itemCaption(uint16_t num2)
@@ -2055,6 +2057,7 @@ void SsShopMain::quit(SsShopMain *this, SUB_SCREEN *subScreen)
 // dispSellItemList
 // FO: 0x003907F0 | RVA: 0x003913F0 | VA: 0x007913F0 | address: VERIFIED
 // 1.1.0 FO: 0x003918B0 | RVA: 0x003924B0 | VA: 0x007924B0 | code: changed
+// 1.0.6 code: src_106/Sscrn/ss_shop.cpp
 // called by: SellConfirm::move, SellItemNum::move, SellMenuSelect::move
 //======================================================================
 uint16_t *dispSellItemList(SUB_SCREEN *subScreen, uint32_t a2, char a3)
@@ -2557,6 +2560,7 @@ LABEL_113:
 // dispBuyItemList
 // FO: 0x003914E0 | RVA: 0x003920E0 | VA: 0x007920E0 | address: VERIFIED
 // 1.1.0 FO: 0x003925A0 | RVA: 0x003931A0 | VA: 0x007931A0 | code: changed
+// 1.0.6 code: src_106/Sscrn/ss_shop.cpp
 // called by: BuyConfirm::move, BuyItemNum::move, BuyMenuSelect::move, case_change_anima_check
 //======================================================================
 PRICE_INFO *dispBuyItemList(SUB_SCREEN *subScreen, uint32_t a2, char a3)
@@ -3008,6 +3012,7 @@ LABEL_101:
 // dispLvUpItemList
 // FO: 0x00392030 | RVA: 0x00392C30 | VA: 0x00792C30 | address: VERIFIED
 // 1.1.0 FO: 0x003930F0 | RVA: 0x00393CF0 | VA: 0x00793CF0 | code: changed
+// 1.0.6 code: src_106/Sscrn/ss_shop.cpp
 // called by: LvUpMenuSelect::move
 //======================================================================
 LEVEL_INFO *dispLvUpItemList(SUB_SCREEN *subScreen, uint32_t a2, char a3)
@@ -4064,6 +4069,7 @@ bool case_change_anima_check(SUB_SCREEN *subScreen)
 // SsShopInit::move
 // FO: 0x003937D0 | RVA: 0x003943D0 | VA: 0x007943D0 | address: VERIFIED
 // 1.1.0 FO: 0x00394890 | RVA: 0x00395490 | VA: 0x00795490 | code: changed
+// 1.0.6 code: src_106/Sscrn/ss_shop.cpp
 // called by: nobody found
 // call: __thiscall
 //======================================================================
@@ -4514,6 +4520,7 @@ LABEL_77:
 // SellItemNum::move
 // FO: 0x00394270 | RVA: 0x00394E70 | VA: 0x00794E70 | address: VERIFIED
 // 1.1.0 FO: 0x00395360 | RVA: 0x00395F60 | VA: 0x00795F60 | code: changed
+// 1.0.6 code: src_106/Sscrn/ss_shop.cpp
 // called by: nobody found
 // call: __thiscall
 //======================================================================
@@ -4766,6 +4773,7 @@ LABEL_21:
 // SellConfirm::move
 // FO: 0x00394870 | RVA: 0x00395470 | VA: 0x00795470 | address: VERIFIED
 // 1.1.0 FO: 0x00395960 | RVA: 0x00396560 | VA: 0x00796560 | code: changed
+// 1.0.6 code: src_106/Sscrn/ss_shop.cpp
 // called by: nobody found
 // call: __thiscall
 //======================================================================
@@ -5678,6 +5686,7 @@ LABEL_11:
 // SsShopMain::init
 // FO: 0x00396020 | RVA: 0x00396C20 | VA: 0x00796C20 | address: VERIFIED
 // 1.1.0 FO: 0x00397110 | RVA: 0x00397D10 | VA: 0x00797D10 | code: changed
+// 1.0.6 code: src_106/Sscrn/ss_shop.cpp
 // called by: nobody found
 // call: __thiscall
 //======================================================================

@@ -812,6 +812,7 @@ void noxref_676FB0()
 // sub_6775DF
 // FO: 0x006769DF | RVA: 0x006775DF | VA: 0x00A775DF | address: VERIFIED
 // 1.1.0 FO: 0x00677E8F | RVA: 0x00678A8F | VA: 0x00A78A8F | code: changed
+// 1.0.6 code: src_106/lib/msvc/crt.cpp
 // name: UNKNOWN
 // called by: sub_670F90
 //======================================================================
@@ -871,6 +872,7 @@ long double call_rtindfpop_67B920(
 // set_dword_105C3D8_67D038
 // FO: 0x0067C438 | RVA: 0x0067D038 | VA: 0x00A7D038 | address: VERIFIED
 // 1.1.0 FO: 0x0067D8A8 | RVA: 0x0067E4A8 | VA: 0x00A7E4A8 | code: changed
+// 1.0.6 code: src_106/lib/msvc/crt.cpp
 // name: CERTAIN (was unnamed in the original listing)
 // called by: call_DecodePointer_66DE40
 //======================================================================
@@ -1011,6 +1013,7 @@ void std_bad_exception_dtor_6871DC(void **this)
 // std_bad_exception_vf0_6871E7
 // FO: 0x006865E7 | RVA: 0x006871E7 | VA: 0x00A871E7 | address: VERIFIED
 // 1.1.0 FO: 0x006879B7 | RVA: 0x006885B7 | VA: 0x00A885B7 | code: changed
+// 1.0.6 code: src_106/lib/msvc/crt.cpp
 // name: CERTAIN (was unnamed in the original listing)
 // called by: nobody found
 // call: __thiscall
@@ -3154,6 +3157,7 @@ LABEL_78:
 // sub_693D93
 // FO: 0x00693193 | RVA: 0x00693D93 | VA: 0x00A93D93 | address: VERIFIED
 // 1.1.0 FO: 0x00694563 | RVA: 0x00695163 | VA: 0x00A95163 | code: changed
+// 1.0.6 code: src_106/lib/msvc/crt.cpp
 // name: UNKNOWN
 // called by: crt_LocaleUpdate__LocaleUpdate_69498A
 //======================================================================

@@ -1317,6 +1317,7 @@ void GXSet_MTX()
 // RomFontMessage
 // FO: 0x001A9A00 | RVA: 0x001AA600 | VA: 0x005AA600 | address: VERIFIED
 // 1.1.0 FO: 0x001A9B10 | RVA: 0x001AA710 | VA: 0x005AA710 | code: changed
+// 1.0.6 code: src_106/game/dvd.cpp
 // called by: cDvd::ErrCheck
 //======================================================================
 void RomFontMessage(int a1)

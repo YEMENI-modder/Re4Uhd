@@ -393,6 +393,7 @@ void r10f_TreasureBoxOpened(int smdId0)
 // r10f_GondolaGetOn
 // FO: 0x004AB020 | RVA: 0x004ABC20 | VA: 0x008ABC20 | address: VERIFIED
 // 1.1.0 FO: 0x004AC290 | RVA: 0x004ACE90 | VA: 0x008ACE90 | code: changed
+// 1.0.6 code: src_106/st1/r10f.cpp
 // address taken by: R10fInit
 //======================================================================
 void r10f_GondolaGetOn(int a1)

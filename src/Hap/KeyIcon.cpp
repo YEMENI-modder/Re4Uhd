@@ -4103,6 +4103,7 @@ void Destructor_Ifstream(int **this)
 // Stream_Handler_23270
 // FO: 0x00022660 | RVA: 0x00023260 | VA: 0x00423260 | address: VERIFIED
 // 1.1.0 FO: 0x00022670 | RVA: 0x00023270 | VA: 0x00423270 | code: changed
+// 1.0.6 code: src_106/Hap/KeyIcon.cpp
 // called by: Init_KeyIconUVData
 //======================================================================
 void Stream_Handler_23270()

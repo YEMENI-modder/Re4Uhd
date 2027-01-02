@@ -2157,6 +2157,7 @@ LABEL_20:
 // em39JumpUpCk3
 // FO: 0x00144530 | RVA: 0x00145130 | VA: 0x00545130 | address: VERIFIED
 // 1.1.0 FO: 0x001445F0 | RVA: 0x001451F0 | VA: 0x005451F0 | code: changed
+// 1.0.6 code: src_106/em39/em39.cpp
 // called by: em39_R1_AtkKnife, em39_R1_Atk_MG, em39_R1_Backjump, em39_R1_Dm_Blow, em39_R1_Dm_Head, em39_R1_Dm_Normal, em39_R1_Escape, em39_R1_Knife4Atk (+8 more)
 //======================================================================
 int em39JumpUpCk3(cEm39 *em39)

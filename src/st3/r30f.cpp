@@ -902,6 +902,7 @@ void door3_break()
 // door4_break
 // FO: 0x004194D0 | RVA: 0x0041A0D0 | VA: 0x0081A0D0 | address: VERIFIED
 // 1.1.0 FO: 0x0041A6F0 | RVA: 0x0041B2F0 | VA: 0x0081B2F0 | code: changed
+// 1.0.6 code: src_106/st3/r30f.cpp
 // address taken by: R30f_ride
 //======================================================================
 void door4_break()
@@ -1160,6 +1161,7 @@ char em_destroy()
 // lift_stop_event
 // FO: 0x00419B70 | RVA: 0x0041A770 | VA: 0x0081A770 | address: VERIFIED
 // 1.1.0 FO: 0x0041AD90 | RVA: 0x0041B990 | VA: 0x0081B990 | code: changed
+// 1.0.6 code: src_106/st3/r30f.cpp
 // called by: lift_stop_task
 //======================================================================
 void lift_stop_event()
@@ -1317,6 +1319,7 @@ void lift_stop_task()
 // em_set
 // FO: 0x0041A1E0 | RVA: 0x0041ADE0 | VA: 0x0081ADE0 | address: VERIFIED
 // 1.1.0 FO: 0x0041B400 | RVA: 0x0041C000 | VA: 0x0081C000 | code: changed
+// 1.0.6 code: src_106/st3/r30f.cpp
 // address taken by: R30fMain
 //======================================================================
 void em_set()

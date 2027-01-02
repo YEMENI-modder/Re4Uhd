@@ -14,7 +14,7 @@ Start with `damage.cpp` and `drops.cpp`. `game.h` has the types and tables that 
 | [`player.cpp`](player.cpp) | Life and healing | [`PlayerLifeReset`](../src/game/player.cpp#L183) `7620C0`, [`cPlayer::getLifeLevel`](../src/game/pl_class.cpp#L927) `67C2E0`, [`cPlayer::dmgCheck`](../src/game/pl_class.cpp#L2945) `67EC70`, [`PlGachaGet`](../src/game/pl_sub.cpp#L202) `680D20`, [`healing`](../src/game/item.cpp#L235) `704CD0` |
 | [`enemies.cpp`](enemies.cpp) | Deaths and counting | [`EmSetDie`](../src/game/em_set.cpp#L78) `5B1EE0`, [`EmSetDieCnt`](../src/game/em_set.cpp#L103) `5B1F80`, [`EmRoomAllDieCk`](../src/game/em_set.cpp#L126) `5B1FE0`, [`GetEmPtrFromList`](../src/game/em_set.cpp#L197) `5B2120`, [`SceCountEmAlive`](../src/game/sce_com.cpp#L1463) `6C09B0`, [`IsGanado`](../src/game/em.cpp#L241) `5AEED0` |
 | [`random.cpp`](random.cpp) | Random numbers | [`Rnd`](../src/game/rnd.cpp#L26) `6AE920`, [`fRand0_1`](../src/game/rnd.cpp#L51) `6AE980`, [`fRand1_1`](../src/game/rnd.cpp#L92) `6AEA90` |
-| [`angles.cpp`](angles.cpp) | Angles | [`LIMIT_ANGLE`](../src/game/math_sub.cpp#L2120) `65A8B0`, [`Muku2`](../src/game/sub2.cpp#L234) `6CF990` |
+| [`angles.cpp`](angles.cpp) | Angles | [`LIMIT_ANGLE`](../src/game/math_sub.cpp#L2123) `65A8B0`, [`Muku2`](../src/game/sub2.cpp#L234) `6CF990` |
 
 Names of the game's functions are kept, except that `cPlayer` is `Player` here, `cItemMgr` is `Inventory` and `cItem` is `Item`. Names of helpers, constants and fields were chosen here. They are not from Capcom.
 

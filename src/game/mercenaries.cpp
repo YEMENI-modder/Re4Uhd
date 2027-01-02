@@ -591,6 +591,7 @@ void MercID::dispTimeUp(MercID *this)
 // MercResult::init
 // FO: 0x0030E640 | RVA: 0x0030F240 | VA: 0x0070F240 | address: VERIFIED
 // 1.1.0 FO: 0x0030F060 | RVA: 0x0030FC60 | VA: 0x0070FC60 | code: changed
+// 1.0.6 code: src_106/game/mercenaries.cpp
 // called by: MercSysResultMove
 // call: __thiscall
 //======================================================================
@@ -879,6 +880,7 @@ void MercResult::quit(MercResult *this)
 // AdaResult::init
 // FO: 0x0030EEA0 | RVA: 0x0030FAA0 | VA: 0x0070FAA0 | address: VERIFIED
 // 1.1.0 FO: 0x0030F8E0 | RVA: 0x003104E0 | VA: 0x007104E0 | code: changed
+// 1.0.6 code: src_106/game/mercenaries.cpp
 // called by: r40e_gameResult
 // call: __thiscall
 //======================================================================
@@ -1807,6 +1809,7 @@ LABEL_15:
 // MercID::init
 // FO: 0x003108F0 | RVA: 0x003114F0 | VA: 0x007114F0 | address: VERIFIED
 // 1.1.0 FO: 0x00311350 | RVA: 0x00311F50 | VA: 0x00711F50 | code: changed
+// 1.0.6 code: src_106/game/mercenaries.cpp
 // called by: MercSysInitRoom
 // call: __thiscall
 //======================================================================

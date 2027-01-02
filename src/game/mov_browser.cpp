@@ -12,6 +12,7 @@ char aId51fDat[] = "___/id51f.dat"; // idb | EXE VA 0x00C1B7E4 (1.1.0: 0x00C1F04
 // MovieBrowser::read
 // FO: 0x003CAAF0 | RVA: 0x003CB6F0 | VA: 0x007CB6F0 | address: VERIFIED
 // 1.1.0 FO: 0x003CBC40 | RVA: 0x003CC840 | VA: 0x007CC840 | code: changed
+// 1.0.6 code: src_106/game/mov_browser.cpp
 // called by: R51fInit
 // call: __thiscall
 //======================================================================

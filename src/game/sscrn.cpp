@@ -50,6 +50,7 @@ void SscrnDataLoad(SSCRN_SAVE_DATA *pData)
 // sscrnSetLanguage
 // FO: 0x00365DE0 | RVA: 0x003669E0 | VA: 0x007669E0 | address: VERIFIED
 // 1.1.0 FO: 0x00366D20 | RVA: 0x00367920 | VA: 0x00767920 | code: changed
+// 1.0.6 code: src_106/game/sscrn.cpp
 // called by: SubScreenGameInit
 //======================================================================
 void sscrnSetLanguage(SUB_SCREEN *pSscrn, uint8_t language)
@@ -221,6 +222,7 @@ void SubScreenMiss()
 // SubScreenExec
 // FO: 0x00366100 | RVA: 0x00366D00 | VA: 0x00766D00 | address: VERIFIED
 // 1.1.0 FO: 0x00367080 | RVA: 0x00367C80 | VA: 0x00767C80 | code: changed
+// 1.0.6 code: src_106/game/sscrn.cpp
 // address taken by: SubScreenCall
 // does: Main loop of the sub screens.
 //======================================================================
@@ -811,6 +813,7 @@ BOOL cManager_cMap_::roomInit(cManager_cMap_ *this)
 // SubScreenAramRead
 // FO: 0x00367230 | RVA: 0x00367E30 | VA: 0x00767E30 | address: VERIFIED
 // 1.1.0 FO: 0x003681D0 | RVA: 0x00368DD0 | VA: 0x00768DD0 | code: changed
+// 1.0.6 code: src_106/game/sscrn.cpp
 // called by: SubScreenGameInit, cDataSwap::SwapIn, gameDoordemo
 //======================================================================
 void SubScreenAramRead(uint8_t task_mode)
@@ -1027,6 +1030,7 @@ void SubScreenExitCore(SUB_SCREEN *pSscrn)
 // SubScreenExit
 // FO: 0x003678B0 | RVA: 0x003684B0 | VA: 0x007684B0 | address: VERIFIED
 // 1.1.0 FO: 0x00368870 | RVA: 0x00369470 | VA: 0x00769470 | code: changed
+// 1.0.6 code: src_106/game/sscrn.cpp
 // address taken by: SubScreenTask
 //======================================================================
 void SubScreenExit()

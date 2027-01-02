@@ -23,6 +23,7 @@ int get_dword_this_20_55BA70(uint32_t *this)
 // getSaveTitleString_55A810
 // FO: 0x00559C10 | RVA: 0x0055A810 | VA: 0x0095A810 | address: VERIFIED
 // 1.1.0 FO: 0x0055AE80 | RVA: 0x0055BA80 | VA: 0x0095BA80 | code: changed
+// 1.0.6 code: src_106/Hap/dvd.cpp
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================

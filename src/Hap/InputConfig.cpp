@@ -2611,6 +2611,7 @@ void **call_String_MoveAssign_29FCB0(int a1, void **pDestString, void **Src)
 // CopyStringStructArray
 // FO: 0x0029F0E0 | RVA: 0x0029FCE0 | VA: 0x0069FCE0 | address: LIKELY
 // 1.1.0 FO: 0x0029F360 | RVA: 0x0029FF60 | VA: 0x0069FF60 | code: changed
+// 1.0.6 code: src_106/Hap/InputConfig.cpp
 // called by: std::vector::reserve, wrap_CopyStringStructArray_2A10E0, wrap_CopyStringStructArray_2A1110
 //======================================================================
 uint32_t *CopyStringStructArray(uint32_t *a1, uint32_t *a2, uint32_t *a3)

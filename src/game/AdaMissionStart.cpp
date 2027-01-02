@@ -11,6 +11,7 @@ char aAdaSubDat[] = "___/ada_sub.dat"; // idb | EXE VA 0x00C1286C (1.1.0: 0x00C1
 // AdaMissionStart::read
 // FO: 0x00303900 | RVA: 0x00304500 | VA: 0x00704500 | address: VERIFIED
 // 1.1.0 FO: 0x003042D0 | RVA: 0x00304ED0 | VA: 0x00704ED0 | code: changed
+// 1.0.6 code: src_106/game/AdaMissionStart.cpp
 // called by: R506Init, R50eInit, R512Init, R518Init
 // call: __thiscall
 //======================================================================

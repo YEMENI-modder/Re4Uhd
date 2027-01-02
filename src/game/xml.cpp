@@ -312,6 +312,7 @@ BOOL XmlSimple::SetXmlElem(XmlSimple *this, char **pOut, char *pIn, char *pName,
 // XmlEventMessage::ReadXml
 // FO: 0x002EF280 | RVA: 0x002EFE80 | VA: 0x006EFE80 | address: VERIFIED
 // 1.1.0 FO: 0x002EFBE0 | RVA: 0x002F07E0 | VA: 0x006F07E0 | code: changed
+// 1.0.6 code: src_106/game/xml.cpp
 // called by: EventMessageData::ReadData
 // call: __thiscall
 //======================================================================

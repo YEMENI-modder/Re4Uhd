@@ -355,6 +355,7 @@ void setWepmanKilled()
 // ResultScreen::read
 // FO: 0x0043F710 | RVA: 0x00440310 | VA: 0x00840310 | address: VERIFIED
 // 1.1.0 FO: 0x00440930 | RVA: 0x00441530 | VA: 0x00841530 | code: changed
+// 1.0.6 code: src_106/st2/r22c.cpp
 // called by: R22cInit
 // call: __thiscall
 //======================================================================

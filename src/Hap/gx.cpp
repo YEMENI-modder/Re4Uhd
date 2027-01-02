@@ -24420,6 +24420,7 @@ HRESULT GXInitTexObj_CreateD3DTexture_Impl(int a1, UINT SrcDataSize, D3DFORMAT F
 // GXInitTexObjCI_CreateD3DTexture_Impl
 // FO: 0x005338A0 | RVA: 0x005344A0 | VA: 0x009344A0 | address: VERIFIED
 // 1.1.0 FO: 0x00534B10 | RVA: 0x00535710 | VA: 0x00935710 | code: changed
+// 1.0.6 code: src_106/Hap/gx.cpp
 // called by: j_j_GXInitTexObjCI_CreateD3DTexture_Impl
 //======================================================================
 HRESULT GXInitTexObjCI_CreateD3DTexture_Impl(int i, UINT SrcDataSize, D3DFORMAT Format)
@@ -25100,6 +25101,7 @@ void GXSetTevIndWarp_Impl(
 // GXSetFog_Impl
 // FO: 0x005349C0 | RVA: 0x005355C0 | VA: 0x009355C0 | address: VERIFIED
 // 1.1.0 FO: 0x00535C30 | RVA: 0x00536830 | VA: 0x00936830 | code: changed
+// 1.0.6 code: src_106/Hap/gx.cpp
 // called by: j_j_GXSetFog_Impl
 //======================================================================
 void GXSetFog_Impl(GXFogType type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor color)
@@ -26416,6 +26418,7 @@ IDirect3DTexture9 *_GXCreateSurfaceTexture()
 // _GXCopyTex_Impl
 // FO: 0x00536F20 | RVA: 0x00537B20 | VA: 0x00937B20 | address: VERIFIED
 // 1.1.0 FO: 0x00538190 | RVA: 0x00538D90 | VA: 0x00938D90 | code: changed
+// 1.0.6 code: src_106/Hap/gx.cpp
 // called by: j_j___GXCopyTex_Impl
 //======================================================================
 void _GXCopyTex_Impl(void *dest, bool clear)
@@ -27206,6 +27209,7 @@ void *D3D_ReleaseBuffers()
 // GXInit
 // FO: 0x00537F60 | RVA: 0x00538B60 | VA: 0x00938B60 | address: VERIFIED
 // 1.1.0 FO: 0x005391D0 | RVA: 0x00539DD0 | VA: 0x00939DD0 | code: changed
+// 1.0.6 code: src_106/Hap/gx.cpp
 // called by: HandleD3DDeviceReset
 // call: __stdcall
 //======================================================================
@@ -30288,6 +30292,7 @@ HRESULT wrap_Render2DTexturedQuad_53CB70(int a1, float a2, float a3, float a4, f
 // GXLoadImageRocksTEST
 // FO: 0x0053BFD0 | RVA: 0x0053CBD0 | VA: 0x0093CBD0 | address: VERIFIED
 // 1.1.0 FO: 0x0053D240 | RVA: 0x0053DE40 | VA: 0x0093DE40 | code: changed
+// 1.0.6 code: src_106/Hap/gx.cpp
 // called by: nobody found
 //======================================================================
 int GXLoadImageRocksTEST()
@@ -30464,6 +30469,7 @@ int setval_CC7500(int a1)
 // GX_drawBloomPass_547CC0
 // FO: 0x005470C0 | RVA: 0x00547CC0 | VA: 0x00947CC0 | address: VERIFIED
 // 1.1.0 FO: 0x00548330 | RVA: 0x00548F30 | VA: 0x00948F30 | code: changed
+// 1.0.6 code: src_106/Hap/gx.cpp
 // name: GUESS (was unnamed in the original listing)
 // called by: PrepareBloom
 // call: HRESULT __usercall GX_drawBloomPass_547CC0@<eax>(IDirect3DTexture9 *a1)
@@ -31575,6 +31581,7 @@ LABEL_21:
 // GXInit_Impl
 // FO: 0x005496B0 | RVA: 0x0054A2B0 | VA: 0x0094A2B0 | address: VERIFIED
 // 1.1.0 FO: 0x0054A920 | RVA: 0x0054B520 | VA: 0x0094B520 | code: changed
+// 1.0.6 code: src_106/Hap/gx.cpp
 // called by: j_j_GXInit_Impl
 // call: int __usercall GXInit_Impl@<eax>(int a1@<edi>, int a2@<esi>)
 //======================================================================
@@ -34349,6 +34356,7 @@ GX_D3DState *GX_bindTextureForDraw_550160(DWORD a1)
 // _GXLoadImagePack_Impl
 // FO: 0x0054F5C0 | RVA: 0x005501C0 | VA: 0x009501C0 | address: VERIFIED
 // 1.1.0 FO: 0x00550830 | RVA: 0x00551430 | VA: 0x00951430 | code: changed
+// 1.0.6 code: src_106/Hap/gx.cpp
 // called by: _GXLoadImagePack_Checked_Impl, j_j___GXLoadImagePack_Impl
 //======================================================================
 void _GXLoadImagePack_Impl(uint8_t *a1, int16_t a2)
@@ -34853,6 +34861,7 @@ void GXImagePack_loadTextures_550A20(int a1, DVDFileInfo *Size)
 // _GXLoadImagePack_0_Impl
 // FO: 0x0054FF40 | RVA: 0x00550B40 | VA: 0x00950B40 | address: VERIFIED
 // 1.1.0 FO: 0x005511B0 | RVA: 0x00551DB0 | VA: 0x00951DB0 | code: changed
+// 1.0.6 code: src_106/Hap/gx.cpp
 // called by: _GXLoadImagePack_0_Checked_Impl, j_j___GXLoadImagePack_0_Impl
 //======================================================================
 uint32_t *_GXLoadImagePack_0_Impl(uint32_t a1, int16_t a2)

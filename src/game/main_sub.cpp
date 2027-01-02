@@ -336,6 +336,7 @@ void Bg_brightness_set(float bright)
 // DrawTexture
 // FO: 0x00256230 | RVA: 0x00256E30 | VA: 0x00656E30 | address: VERIFIED
 // 1.1.0 FO: 0x002563A0 | RVA: 0x00256FA0 | VA: 0x00656FA0 | code: changed
+// 1.0.6 code: src_106/game/main_sub.cpp
 // called by: DrawTpl, ss_Draw_tpl_local
 //======================================================================
 void DrawTexture(GXTexObj *texobj, int16_t x, int16_t y, int16_t z, int16_t w, int16_t h, int a7)

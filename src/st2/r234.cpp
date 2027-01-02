@@ -278,6 +278,7 @@ void r234_checkDoor_mb()
 // r234_checkDoorToR20c_mb
 // FO: 0x005B7140 | RVA: 0x005B7D40 | VA: 0x009B7D40 | address: VERIFIED
 // 1.1.0 FO: 0x005B8560 | RVA: 0x005B9160 | VA: 0x009B9160 | code: changed
+// 1.0.6 code: src_106/st2/r234.cpp
 // address taken by: R234Init
 //======================================================================
 void r234_checkDoorToR20c_mb()

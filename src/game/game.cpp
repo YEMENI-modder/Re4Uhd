@@ -1507,6 +1507,7 @@ LABEL_8:
 // gameStageInit
 // FO: 0x0023B820 | RVA: 0x0023C420 | VA: 0x0063C420 | address: VERIFIED
 // 1.1.0 FO: 0x0023B950 | RVA: 0x0023C550 | VA: 0x0063C550 | code: changed
+// 1.0.6 code: src_106/game/game.cpp
 // called by: nobody found
 // does: Sets up the game when a stage starts.
 //======================================================================
@@ -2044,6 +2045,7 @@ LABEL_11:
 // gameDiedemo
 // FO: 0x0023CD40 | RVA: 0x0023D940 | VA: 0x0063D940 | address: VERIFIED
 // 1.1.0 FO: 0x0023CE70 | RVA: 0x0023DA70 | VA: 0x0063DA70 | code: changed
+// 1.0.6 code: src_106/game/game.cpp
 // address taken by: DiedemoExec
 // does: Runs the "You are dead" screen.
 //======================================================================

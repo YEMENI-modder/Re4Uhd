@@ -1223,6 +1223,7 @@ void cQlocLeaderboards::remove_flag_40(cQlocLeaderboards *this)
 // cQlocLeaderboards::a_9E6060
 // FO: 0x005E4040 | RVA: 0x005E4C40 | VA: 0x009E4C40 | address: VERIFIED
 // 1.1.0 FO: 0x005E5460 | RVA: 0x005E6060 | VA: 0x009E6060 | code: changed
+// 1.0.6 code: src_106/Hap/Ranking/cQlocLeaderboards.cpp
 // called by: r333_gameResult, r51e_EyeOfAdaResult_maybe
 // call: __thiscall
 //======================================================================
@@ -1667,6 +1668,7 @@ void Process_Function_5E6BC0(int a1)
 // D3DTextureLoadFromPath_mb
 // FO: 0x005E4C60 | RVA: 0x005E5860 | VA: 0x009E5860 | address: VERIFIED
 // 1.1.0 FO: 0x005E6080 | RVA: 0x005E6C80 | VA: 0x009E6C80 | code: changed
+// 1.0.6 code: src_106/Hap/Ranking/cQlocLeaderboards.cpp
 // called by: D3DTextureLoad
 //======================================================================
 uint32_t D3DTextureLoadFromPath_mb(const char *filePath, int numTextures, D3DTextureLoadData_mb *ppTexture2, int **a4)
@@ -1788,6 +1790,7 @@ uint32_t D3DTextureLoad(
 // cQlocLeaderboards::a_9E6F30
 // FO: 0x005E4F10 | RVA: 0x005E5B10 | VA: 0x009E5B10 | address: VERIFIED
 // 1.1.0 FO: 0x005E6330 | RVA: 0x005E6F30 | VA: 0x009E6F30 | code: changed
+// 1.0.6 code: src_106/Hap/Ranking/cQlocLeaderboards.cpp
 // called by: r333_gameResult, r51e_EyeOfAdaResult_maybe
 // call: __thiscall
 //======================================================================
@@ -1932,6 +1935,7 @@ char cQlocLeaderboards::a_9E6F30(cQlocLeaderboards *this)
 // cQlocLeaderboards::a_9E7230
 // FO: 0x005E5210 | RVA: 0x005E5E10 | VA: 0x009E5E10 | address: VERIFIED
 // 1.1.0 FO: 0x005E6630 | RVA: 0x005E7230 | VA: 0x009E7230 | code: changed
+// 1.0.6 code: src_106/Hap/Ranking/cQlocLeaderboards.cpp
 // called by: r333_gameResult, r51e_EyeOfAdaResult_maybe
 // call: __thiscall
 //======================================================================
@@ -2722,6 +2726,7 @@ LABEL_67:
 // cQlocLeaderboards::Init_mb
 // FO: 0x005E6950 | RVA: 0x005E7550 | VA: 0x009E7550 | address: VERIFIED
 // 1.1.0 FO: 0x005E7D80 | RVA: 0x005E8980 | VA: 0x009E8980 | code: changed
+// 1.0.6 code: src_106/Hap/Ranking/cQlocLeaderboards.cpp
 // called by: titleMain
 // call: __thiscall
 //======================================================================
@@ -2840,6 +2845,7 @@ LABEL_8:
 // cQlocLeaderboards::Show_mb
 // FO: 0x005E6C80 | RVA: 0x005E7880 | VA: 0x009E7880 | address: VERIFIED
 // 1.1.0 FO: 0x005E80B0 | RVA: 0x005E8CB0 | VA: 0x009E8CB0 | code: changed
+// 1.0.6 code: src_106/Hap/Ranking/cQlocLeaderboards.cpp
 // called by: titleMain
 // call: __thiscall
 //======================================================================
@@ -2954,6 +2960,7 @@ char cQlocLeaderboards::Show_mb(cQlocLeaderboards *this)
 // cQlocLeaderboards::a_9E8ED0
 // FO: 0x005E6E40 | RVA: 0x005E7A40 | VA: 0x009E7A40 | address: VERIFIED
 // 1.1.0 FO: 0x005E82D0 | RVA: 0x005E8ED0 | VA: 0x009E8ED0 | code: changed
+// 1.0.6 code: src_106/Hap/Ranking/cQlocLeaderboards.cpp
 // called by: cQlocLeaderboards::a_9ECE90
 // call: __thiscall
 //======================================================================

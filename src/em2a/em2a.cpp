@@ -1279,6 +1279,7 @@ void cEm2a::move(cEm2a *this)
 // subem2a_Trap1Bite
 // FO: 0x000A9DC0 | RVA: 0x000AA9C0 | VA: 0x004AA9C0 | address: VERIFIED
 // 1.1.0 FO: 0x000A9E80 | RVA: 0x000AAA80 | VA: 0x004AAA80 | code: changed
+// 1.0.6 code: src_106/em2a/em2a.cpp
 // address taken by: em2a_R1_Trap1BiteSub
 //======================================================================
 void subem2a_Trap1Bite()

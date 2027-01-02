@@ -466,6 +466,7 @@ void R503Main()
 // r503_LightMechanismMove
 // FO: 0x003A3EC0 | RVA: 0x003A4AC0 | VA: 0x007A4AC0 | address: VERIFIED
 // 1.1.0 FO: 0x003A4FE0 | RVA: 0x003A5BE0 | VA: 0x007A5BE0 | code: changed
+// 1.0.6 code: src_106/st5/r503.cpp
 // name: LIKELY (was R503_endEvent_3A4AC0; copy of r117_LightMechanismMove in st1/r117.cpp)
 // called by: nobody found
 //======================================================================

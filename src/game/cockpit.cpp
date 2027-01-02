@@ -1626,6 +1626,7 @@ void ActionButton::gameInit_mb(ActionButton *this)
 // BulletInfo::move
 // FO: 0x001A3890 | RVA: 0x001A4490 | VA: 0x005A4490 | address: VERIFIED
 // 1.1.0 FO: 0x001A3970 | RVA: 0x001A4570 | VA: 0x005A4570 | code: changed
+// 1.0.6 code: src_106/game/cockpit.cpp
 // called by: Cockpit::move
 // does: Per-frame update of the ammo counter.
 // call: __thiscall

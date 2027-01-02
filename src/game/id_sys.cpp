@@ -2276,6 +2276,7 @@ int **FindLowerBoundInTree(uint32_t *this, int **a2, uint64_t *a3)
 // IDSystem::set
 // FO: 0x00244490 | RVA: 0x00245090 | VA: 0x00645090 | address: VERIFIED
 // 1.1.0 FO: 0x002445C0 | RVA: 0x002451C0 | VA: 0x006451C0 | code: changed
+// 1.0.6 code: src_106/game/id_sys.cpp
 // called by: ActionButton::gameInit_mb, ActionButton::move, ActionButton::roomInit, AdaMissionStart::init, AdaResult::init, AdaResult::move, AdasReport_messageState_3041F0, AdasReport_playState_303D00 (+70 more)
 // does: Creates 2D screen elements (HUD and menus) from an ID file.
 // call: __thiscall

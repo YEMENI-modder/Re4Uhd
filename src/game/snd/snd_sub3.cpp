@@ -1526,6 +1526,7 @@ void callcnv_33 uses_GXSetBlendMode_GXSetCullMode_57F7E0(void *a1)
 // LoadLanguageOptions
 // FO: 0x0057EC90 | RVA: 0x0057F890 | VA: 0x0097F890 | address: VERIFIED
 // 1.1.0 FO: 0x00580070 | RVA: 0x00580C70 | VA: 0x00980C70 | code: changed
+// 1.0.6 code: src_106/game/snd/snd_sub3.cpp
 // called by: InitializeLanguageTextures
 //======================================================================
 int LoadLanguageOptions()
@@ -1655,6 +1656,7 @@ void __cdecl UI_SetRenderParams(int elementId, int offsetX, int offsetY, uint16_
 // LoadTextureFromFile
 // FO: 0x0057EEF0 | RVA: 0x0057FAF0 | VA: 0x0097FAF0 | address: VERIFIED
 // 1.1.0 FO: 0x00580300 | RVA: 0x00580F00 | VA: 0x00980F00 | code: changed
+// 1.0.6 code: src_106/game/snd/snd_sub3.cpp
 // called by: LoadLanguageAdjustTextures
 //======================================================================
 // 从文件加载多个D3D纹理 - 支持压缩纹理格式
@@ -1919,6 +1921,7 @@ void uses_GXSetBlendMode_GXSetCullMode_580080(void *a1)
 // LoadLanguageAdjustTextures
 // FO: 0x0057F500 | RVA: 0x00580100 | VA: 0x00980100 | address: VERIFIED
 // 1.1.0 FO: 0x00580910 | RVA: 0x00581510 | VA: 0x00981510 | code: changed
+// 1.0.6 code: src_106/game/snd/snd_sub3.cpp
 // called by: InitializeLanguageTextures
 //======================================================================
 int LoadLanguageAdjustTextures()
@@ -2037,6 +2040,7 @@ char *GetUIElementByIndex(int a1)
 // PTC_LoadImageVer3
 // FO: 0x0057F770 | RVA: 0x00580370 | VA: 0x00980370 | address: VERIFIED
 // 1.1.0 FO: 0x00580B90 | RVA: 0x00581790 | VA: 0x00981790 | code: changed
+// 1.0.6 code: src_106/game/snd/snd_sub3.cpp
 // called by: LoadJapaneseUITextures, Sound_System_580100
 //======================================================================
 uint32_t PTC_LoadImageVer3(const char *a1)

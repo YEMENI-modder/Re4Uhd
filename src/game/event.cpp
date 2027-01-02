@@ -137208,6 +137208,7 @@ void _EventReleaseTempData()
 // _EventGetTempDataBuffEx
 // FO: 0x00220920 | RVA: 0x00221520 | VA: 0x00621520 | address: VERIFIED
 // 1.1.0 FO: 0x00220A50 | RVA: 0x00221650 | VA: 0x00621650 | code: changed
+// 1.0.6 code: src_106/game/event.cpp
 // called by: EventMgr::EvtReadSubEx, _EventGetTempDataBuff
 //======================================================================
 void *_EventGetTempDataBuffEx(size_t Size, uint8_t *block_idx_out)
@@ -137254,6 +137255,7 @@ void *_EventGetTempDataBuff(size_t Size)
 // _EventReleaseTempDataBuff
 // FO: 0x002209E0 | RVA: 0x002215E0 | VA: 0x006215E0 | address: VERIFIED
 // 1.1.0 FO: 0x00220B10 | RVA: 0x00221710 | VA: 0x00621710 | code: changed
+// 1.0.6 code: src_106/game/event.cpp
 // called by: EventMgr::EvtFree, R100Init, R10bGameOver, R10bInit, R12dInit, R12eInit, R12fInit, r100_GakeEvent (+8 more)
 //======================================================================
 void _EventReleaseTempDataBuff(void *ptr)

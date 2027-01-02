@@ -1671,6 +1671,7 @@ void noxref_37523F()
 // SsItemExamine::move
 // FO: 0x003737D0 | RVA: 0x003743D0 | VA: 0x007743D0 | address: VERIFIED
 // 1.1.0 FO: 0x00374860 | RVA: 0x00375460 | VA: 0x00775460 | code: changed
+// 1.0.6 code: src_106/Sscrn/ss_main.cpp
 // called by: nobody found
 // call: __thiscall
 //======================================================================

@@ -67,6 +67,7 @@ int dword_86E0B0; // weak | EXE VA 0x00C6A830 (1.1.0: 0x00C6E0B0) VERIFIED
 // titleInit
 // FO: 0x002D46A0 | RVA: 0x002D52A0 | VA: 0x006D52A0 | address: VERIFIED
 // 1.1.0 FO: 0x002D4E00 | RVA: 0x002D5A00 | VA: 0x006D5A00 | code: changed
+// 1.0.6 code: src_106/game/title.cpp
 // called by: nobody found
 //======================================================================
 void titleInit(TITLE_WORK *pT)
@@ -675,6 +676,7 @@ void titleMessageClear()
 // titleLanguageInit
 // FO: 0x002D5340 | RVA: 0x002D5F40 | VA: 0x006D5F40 | address: VERIFIED
 // 1.1.0 FO: 0x002D5AA0 | RVA: 0x002D66A0 | VA: 0x006D66A0 | code: changed
+// 1.0.6 code: src_106/game/title.cpp
 // called by: titleMain
 // call: void __usercall titleLanguageInit(TITLE_WORK *pT@<esi>)
 //======================================================================
@@ -723,6 +725,7 @@ void titleLanguageInit(TITLE_WORK *pT)
 // titleLanguageSelect
 // FO: 0x002D5480 | RVA: 0x002D6080 | VA: 0x006D6080 | address: VERIFIED
 // 1.1.0 FO: 0x002D5BE0 | RVA: 0x002D67E0 | VA: 0x006D67E0 | code: changed
+// 1.0.6 code: src_106/game/title.cpp
 // called by: titleMain
 // call: bool __usercall titleLanguageSelect@<al>(TITLE_WORK *pT@<eax>)
 //======================================================================
@@ -1586,6 +1589,7 @@ int noxref_2D7E30()
 // titleLoadPressStartTexture_2D76E0
 // FO: 0x002D6AB0 | RVA: 0x002D76B0 | VA: 0x006D76B0 | address: VERIFIED
 // 1.1.0 FO: 0x002D7240 | RVA: 0x002D7E40 | VA: 0x006D7E40 | code: changed
+// 1.0.6 code: src_106/game/title.cpp
 // name: GUESS (was unnamed in the original listing)
 // called by: String_Processing_2D92F0
 //======================================================================
@@ -1710,6 +1714,7 @@ int Data_Parser_2D7F90()
 // titleLoadHowToTextures_2D7A90
 // FO: 0x002D6E40 | RVA: 0x002D7A40 | VA: 0x006D7A40 | address: VERIFIED
 // 1.1.0 FO: 0x002D75F0 | RVA: 0x002D81F0 | VA: 0x006D81F0 | code: changed
+// 1.0.6 code: src_106/game/title.cpp
 // name: GUESS (was unnamed in the original listing)
 // called by: titleMain_languageHowToState_2DE4F0
 //======================================================================
@@ -1993,6 +1998,7 @@ uint32_t ReturnInvalidValue()
 // titleShowMessage_2D8060
 // FO: 0x002D7400 | RVA: 0x002D8000 | VA: 0x006D8000 | address: VERIFIED
 // 1.1.0 FO: 0x002D7BC0 | RVA: 0x002D87C0 | VA: 0x006D87C0 | code: changed
+// 1.0.6 code: src_106/game/title.cpp
 // name: GUESS (was unnamed in the original listing)
 // called by: retry_load_menu, titleMain
 //======================================================================
@@ -2010,6 +2016,7 @@ int titleShowMessage_2D8060(uint32_t num)
 // sub_2D80F0
 // FO: 0x002D7490 | RVA: 0x002D8090 | VA: 0x006D8090 | address: VERIFIED
 // 1.1.0 FO: 0x002D7C50 | RVA: 0x002D8850 | VA: 0x006D8850 | code: changed
+// 1.0.6 code: src_106/game/title.cpp
 // name: UNKNOWN
 // called by: nobody found
 //======================================================================
@@ -2364,6 +2371,7 @@ int R100_LanguageSelect_helper_2D8820(uint32_t a1, uint32_t a2, float a3)
 // titleSet
 // FO: 0x002D7D50 | RVA: 0x002D8950 | VA: 0x006D8950 | address: VERIFIED
 // 1.1.0 FO: 0x002D8510 | RVA: 0x002D9110 | VA: 0x006D9110 | code: changed
+// 1.0.6 code: src_106/game/title.cpp
 // called by: R100_DifficultySelect, titleAda, titleMain, titleMenuInputState_2DDA60, titleMenuSelect, titleNintendo, titleOptionScreenState_2DDC90, titleStart (+2 more)
 // call: void __usercall titleSet(TITLE_WORK *a1@<eax>, int16_t a2@<di>)
 //======================================================================
@@ -2508,6 +2516,7 @@ void titleNintendo(TITLE_WORK *pT)
 // titleMenuInit
 // FO: 0x002D8080 | RVA: 0x002D8C80 | VA: 0x006D8C80 | address: VERIFIED
 // 1.1.0 FO: 0x002D8850 | RVA: 0x002D9450 | VA: 0x006D9450 | code: changed
+// 1.0.6 code: src_106/game/title.cpp
 // called by: titleAda, titleCreditsShow_mb, titleMain, titleMain_languageHowToState_2DE4F0, titleWait
 // call: void __usercall titleMenuInit(TITLE_WORK *pT@<esi>, uint32_t flag)
 //======================================================================
@@ -3200,6 +3209,7 @@ int32_t __usercall R100_InitTitleMenu@<eax>(TITLE_WORK *title_work@<esi>)
 // titleExtraInit_mb
 // FO: 0x002D9290 | RVA: 0x002D9E90 | VA: 0x006D9E90 | address: VERIFIED
 // 1.1.0 FO: 0x002D9A90 | RVA: 0x002DA690 | VA: 0x006DA690 | code: changed
+// 1.0.6 code: src_106/game/title.cpp
 // called by: titleAda, titleMain, titleWait
 // call: void __usercall titleExtraInit_mb(TITLE_WORK *pT@<esi>)
 //======================================================================
@@ -3389,6 +3399,7 @@ LABEL_31:
 // titleSub
 // FO: 0x002D9930 | RVA: 0x002DA530 | VA: 0x006DA530 | address: VERIFIED
 // 1.1.0 FO: 0x002DA140 | RVA: 0x002DAD40 | VA: 0x006DAD40 | code: changed
+// 1.0.6 code: src_106/game/title.cpp
 // called by: nobody found
 //======================================================================
 void titleSub(TITLE_WORK *pT)
@@ -4033,6 +4044,7 @@ LABEL_163:
 // titleAda
 // FO: 0x002DADD0 | RVA: 0x002DB9D0 | VA: 0x006DB9D0 | address: VERIFIED
 // 1.1.0 FO: 0x002DB5E0 | RVA: 0x002DC1E0 | VA: 0x006DC1E0 | code: changed
+// 1.0.6 code: src_106/game/title.cpp
 // called by: nobody found
 //======================================================================
 void titleAda(TITLE_WORK *pT)
@@ -4403,6 +4415,7 @@ LABEL_65:
 // titleCreditsShow_mb
 // FO: 0x002DB830 | RVA: 0x002DC430 | VA: 0x006DC430 | address: VERIFIED
 // 1.1.0 FO: 0x002DC090 | RVA: 0x002DCC90 | VA: 0x006DCC90 | code: changed
+// 1.0.6 code: src_106/game/title.cpp
 // called by: titleMain
 // call: void __usercall titleCreditsShow_mb(TITLE_WORK *pT@<ecx>)
 //======================================================================
@@ -5286,6 +5299,7 @@ uint32_t *sub_2DDDD0(uint32_t *a1, uint32_t *a2, uint32_t *a3)
 // titleWait
 // FO: 0x002DD120 | RVA: 0x002DDD20 | VA: 0x006DDD20 | address: VERIFIED
 // 1.1.0 FO: 0x002DD980 | RVA: 0x002DE580 | VA: 0x006DE580 | code: changed
+// 1.0.6 code: src_106/game/title.cpp
 // called by: nobody found
 //======================================================================
 void titleWait(TITLE_WORK *pT)
@@ -5715,6 +5729,7 @@ uint32_t *sub_2DE740(uint32_t *a1, uint32_t *a2, uint32_t *a3)
 // call_CopyStructArray_2DE790
 // FO: 0x002DD9E0 | RVA: 0x002DE5E0 | VA: 0x006DE5E0 | address: VERIFIED
 // 1.1.0 FO: 0x002DE2F0 | RVA: 0x002DEEF0 | VA: 0x006DEEF0 | code: changed
+// 1.0.6 code: src_106/game/title.cpp
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 // call: __thiscall
@@ -5798,6 +5813,7 @@ int InitializeUIRenderState(int this, int a2, int a3, int a4, uint16_t a5, int a
 // InitializeTitleMessageText_2DE910
 // FO: 0x002DDB60 | RVA: 0x002DE760 | VA: 0x006DE760 | address: VERIFIED
 // 1.1.0 FO: 0x002DE470 | RVA: 0x002DF070 | VA: 0x006DF070 | code: changed
+// 1.0.6 code: src_106/game/title.cpp
 // name: GUESS (was unnamed in the original listing)
 // called by: KeyboardRemapHandler, Menu_ProcessInput, RenderCenteredMessageText, RenderCenteredText, RenderQlocText, RenderTextMessage, Render_Text_With_Position_Calc, brightness_menu (+11 more)
 // call: __thiscall
@@ -6198,6 +6214,7 @@ LABEL_70:
 // titleStart
 // FO: 0x002DE8B0 | RVA: 0x002DF4B0 | VA: 0x006DF4B0 | address: VERIFIED
 // 1.1.0 FO: 0x002DF1F0 | RVA: 0x002DFDF0 | VA: 0x006DFDF0 | code: changed
+// 1.0.6 code: src_106/game/title.cpp
 // called by: titleMain
 //======================================================================
 void titleStart(TITLE_WORK *title)

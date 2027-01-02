@@ -619,6 +619,7 @@ void r206_checkDoor()
 // r206_checkDoorToR20c
 // FO: 0x00479440 | RVA: 0x0047A040 | VA: 0x0087A040 | address: VERIFIED
 // 1.1.0 FO: 0x0047A6B0 | RVA: 0x0047B2B0 | VA: 0x0087B2B0 | code: changed
+// 1.0.6 code: src_106/st2/r206.cpp
 // address taken by: R206Init, r206_snipe
 //======================================================================
 void r206_checkDoorToR20c()
@@ -921,6 +922,7 @@ int r206_chkAliveGanadeNum()
 // r206_snipe
 // FO: 0x00479C20 | RVA: 0x0047A820 | VA: 0x0087A820 | address: VERIFIED
 // 1.1.0 FO: 0x0047AE90 | RVA: 0x0047BA90 | VA: 0x0087BA90 | code: changed
+// 1.0.6 code: src_106/st2/r206.cpp
 // address taken by: R206Init
 //======================================================================
 void r206_snipe()

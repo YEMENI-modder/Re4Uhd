@@ -1424,6 +1424,7 @@ bool r100_mes_gaikotu_bgm_up()
 // R100Main
 // FO: 0x004DB420 | RVA: 0x004DC020 | VA: 0x008DC020 | address: VERIFIED
 // 1.1.0 FO: 0x004DC690 | RVA: 0x004DD290 | VA: 0x008DD290 | code: changed
+// 1.0.6 code: src_106/st1/r100.cpp
 // address taken by: prologSt1
 //======================================================================
 void R100Main()

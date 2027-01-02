@@ -65,6 +65,7 @@ void cEm3d::setNoSuspend(cEm3d *this, BOOL onoff)
 // em3dDmCk
 // FO: 0x0016A0F0 | RVA: 0x0016ACF0 | VA: 0x0056ACF0 | address: VERIFIED
 // 1.1.0 FO: 0x0016A1D0 | RVA: 0x0016ADD0 | VA: 0x0056ADD0 | code: changed
+// 1.0.6 code: src_106/em3d/em3d.cpp
 // called by: cEm3d::move
 // call: void __usercall em3dDmCk(cEm3d *a1@<esi>)
 //======================================================================
@@ -690,6 +691,7 @@ void cEm3d::setFreeFire(cEm3d *this)
 // cEm3d::move
 // FO: 0x0016B590 | RVA: 0x0016C190 | VA: 0x0056C190 | address: VERIFIED
 // 1.1.0 FO: 0x0016B670 | RVA: 0x0016C270 | VA: 0x0056C270 | code: changed
+// 1.0.6 code: src_106/em3d/em3d.cpp
 // called by: nobody found
 // call: __thiscall
 //======================================================================
@@ -1268,6 +1270,7 @@ LABEL_21:
 // em3d_R1_Atk
 // FO: 0x0016CBA0 | RVA: 0x0016D7A0 | VA: 0x0056D7A0 | address: VERIFIED
 // 1.1.0 FO: 0x0016CC80 | RVA: 0x0016D880 | VA: 0x0056D880 | code: changed
+// 1.0.6 code: src_106/em3d/em3d.cpp
 // called by: nobody found
 //======================================================================
 void em3d_R1_Atk(cEm3d *pMod)

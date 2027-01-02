@@ -236,6 +236,7 @@ bool checkNearOtherBarrel(cEm *pEm)
 // emBoxAction
 // FO: 0x001C2060 | RVA: 0x001C2C60 | VA: 0x005C2C60 | address: VERIFIED
 // 1.1.0 FO: 0x001C2190 | RVA: 0x001C2D90 | VA: 0x005C2D90 | code: changed
+// 1.0.6 code: src_106/game/embox.cpp
 // address taken by: emBoxActEvtCk
 //======================================================================
 void emBoxAction(cEmBox *ptr)

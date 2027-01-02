@@ -915,6 +915,7 @@ LABEL_47:
 // SsTermInit::move
 // FO: 0x00399710 | RVA: 0x0039A310 | VA: 0x0079A310 | address: VERIFIED
 // 1.1.0 FO: 0x0039A800 | RVA: 0x0039B400 | VA: 0x0079B400 | code: changed
+// 1.0.6 code: src_106/Sscrn/ss_term.cpp
 // called by: nobody found
 // call: __thiscall
 //======================================================================
@@ -1239,6 +1240,7 @@ LABEL_7:
 // SsTermMain::init
 // FO: 0x00399FE0 | RVA: 0x0039ABE0 | VA: 0x0079ABE0 | address: VERIFIED
 // 1.1.0 FO: 0x0039B0F0 | RVA: 0x0039BCF0 | VA: 0x0079BCF0 | code: changed
+// 1.0.6 code: src_106/Sscrn/ss_term.cpp
 // called by: nobody found
 // call: __thiscall
 //======================================================================

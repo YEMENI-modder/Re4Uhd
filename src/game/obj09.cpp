@@ -554,6 +554,7 @@ LABEL_15:
 // lu
 // FO: 0x0026B2C0 | RVA: 0x0026BEC0 | VA: 0x0066BEC0 | address: VERIFIED
 // 1.1.0 FO: 0x0026B530 | RVA: 0x0026C130 | VA: 0x0066C130 | code: changed
+// 1.0.6 code: src_106/game/obj09.cpp
 // called by: LinerEquation3, calcPointHit
 // call: double __usercall lu@<st0>(int a1@<edx>, int a2@<edi>)
 //======================================================================
@@ -939,6 +940,7 @@ int solve(int a1, int a2, int a3, float *a4)
 // LinerEquation3
 // FO: 0x0026B9F0 | RVA: 0x0026C5F0 | VA: 0x0066C5F0 | address: VERIFIED
 // 1.1.0 FO: 0x0026BC70 | RVA: 0x0026C870 | VA: 0x0066C870 | code: changed
+// 1.0.6 code: src_106/game/obj09.cpp
 // called by: nobody found
 //======================================================================
 double LinerEquation3(int a1, int a2, float *a3)
@@ -961,6 +963,7 @@ double LinerEquation3(int a1, int a2, float *a3)
 // calcPointHit
 // FO: 0x0026BA60 | RVA: 0x0026C660 | VA: 0x0066C660 | address: VERIFIED
 // 1.1.0 FO: 0x0026BCE0 | RVA: 0x0026C8E0 | VA: 0x0066C8E0 | code: changed
+// 1.0.6 code: src_106/game/obj09.cpp
 // called by: cObj09::move
 // call: void __usercall calcPointHit( const Vec *a1@<edx>, const Vec *a2@<ecx>, int a3@<esi>, const Vec *a4, const Vec *a5, Vec *a6)
 //======================================================================

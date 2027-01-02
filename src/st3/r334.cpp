@@ -837,6 +837,7 @@ void R334_hitCheckBreakObj_426A60()
 // R334_bullDoorBreak_426B50
 // FO: 0x00425F50 | RVA: 0x00426B50 | VA: 0x00826B50 | address: VERIFIED
 // 1.1.0 FO: 0x00427170 | RVA: 0x00427D70 | VA: 0x00827D70 | code: changed
+// 1.0.6 code: src_106/st3/r334.cpp
 // name: GUESS (was unnamed in the original listing)
 // address taken by: R334_ride_mb
 //======================================================================
@@ -1108,6 +1109,7 @@ char R334_destroyResetEnemies_427130()
 // R334_startEvent_4271A0
 // FO: 0x004265A0 | RVA: 0x004271A0 | VA: 0x008271A0 | address: VERIFIED
 // 1.1.0 FO: 0x004277C0 | RVA: 0x004283C0 | VA: 0x008283C0 | code: changed
+// 1.0.6 code: src_106/st3/r334.cpp
 // name: LIKELY (was unnamed in the original listing)
 // called by: R334_liftStopTask_427350
 //======================================================================
@@ -1279,6 +1281,7 @@ void R334_liftStopTask_427350()
 // R334_SpawnEnemiesAndCutscene
 // FO: 0x00426BC0 | RVA: 0x004277C0 | VA: 0x008277C0 | address: VERIFIED
 // 1.1.0 FO: 0x00427DE0 | RVA: 0x004289E0 | VA: 0x008289E0 | code: changed
+// 1.0.6 code: src_106/st3/r334.cpp
 // address taken by: R334Main_unused
 //======================================================================
 void R334_SpawnEnemiesAndCutscene()

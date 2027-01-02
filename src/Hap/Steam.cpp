@@ -1311,6 +1311,7 @@ int steam_init_PersonaState(GSteam *this)
 // Steam_GameLanguage
 // FO: 0x002A9280 | RVA: 0x002A9E80 | VA: 0x006A9E80 | address: VERIFIED
 // 1.1.0 FO: 0x002A9880 | RVA: 0x002AA480 | VA: 0x006AA480 | code: changed
+// 1.0.6 code: src_106/Hap/Steam.cpp
 // called by: DrawTexture, GameLangId, cCard::firstCheck10, graphics_menu, mapSteamLanguageToGame_245D0
 //======================================================================
 char Steam_GameLanguage()

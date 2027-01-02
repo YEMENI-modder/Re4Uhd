@@ -1534,6 +1534,7 @@ HRESULT D3D_Shader3F(int a1)
 // GXInitCopyTexObj_Impl
 // FO: 0x0053DB70 | RVA: 0x0053E770 | VA: 0x0093E770 | address: VERIFIED
 // 1.1.0 FO: 0x0053EDE0 | RVA: 0x0053F9E0 | VA: 0x0093F9E0 | code: changed
+// 1.0.6 code: src_106/Hap/gx_shaders.cpp
 // called by: j_j__GXInitCopyTexObj_Impl
 //======================================================================
 uint8_t GXInitCopyTexObj_Impl(
@@ -1674,6 +1675,7 @@ BOOL FindImageInPack(int a1)
 // CleanupTextureObject
 // FO: 0x0053DD80 | RVA: 0x0053E980 | VA: 0x0093E980 | address: VERIFIED
 // 1.1.0 FO: 0x0053EFF0 | RVA: 0x0053FBF0 | VA: 0x0093FBF0 | code: changed
+// 1.0.6 code: src_106/Hap/gx_shaders.cpp
 // name: LIKELY (was unnamed in the original listing)
 // called by: GXInitTexObjCI, GXInitTexObj_0
 //======================================================================
@@ -5885,6 +5887,7 @@ HRESULT D3D_Shader3B(int a1)
 // GXInitTexObj_0
 // FO: 0x00546650 | RVA: 0x00547250 | VA: 0x00947250 | address: VERIFIED
 // 1.1.0 FO: 0x005478C0 | RVA: 0x005484C0 | VA: 0x009484C0 | code: changed
+// 1.0.6 code: src_106/Hap/gx_shaders.cpp
 // called by: ClothTexSetUp, D3D_Shader1B, DrawTpl, EprintfInit, Esp08_Trans, Esp08_TransShimmer, Esp18_Trans, EspCommonTrans (+16 more)
 //======================================================================
 void GXInitTexObj_0(
@@ -6083,6 +6086,7 @@ LABEL_27:
 // GXInitTexObjCI
 // FO: 0x00546A60 | RVA: 0x00547660 | VA: 0x00947660 | address: VERIFIED
 // 1.1.0 FO: 0x00547CD0 | RVA: 0x005488D0 | VA: 0x009488D0 | code: changed
+// 1.0.6 code: src_106/Hap/gx_shaders.cpp
 // called by: ClothTexSetUp, DrawTpl, Esp08_Trans, Esp08_TransShimmer, Esp18_Trans, EspCommonTrans, EspCommonTransShimmer, Espgen45_TransSub (+8 more)
 //======================================================================
 void GXInitTexObjCI(

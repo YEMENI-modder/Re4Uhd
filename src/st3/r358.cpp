@@ -394,6 +394,7 @@ uint32_t r358_fall_d()
 // r358_useMes
 // FO: 0x005E09E0 | RVA: 0x005E15E0 | VA: 0x009E15E0 | address: VERIFIED
 // 1.1.0 FO: 0x005E1E00 | RVA: 0x005E2A00 | VA: 0x009E2A00 | code: changed
+// 1.0.6 code: src_106/st3/r358.cpp
 // address taken by: R358Init
 //======================================================================
 void r358_useMes()

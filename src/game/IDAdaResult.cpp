@@ -279,6 +279,7 @@ int IDAdaResult::omake_move(IDAdaResult *this)
 // EyeOfAdaResult
 // FO: 0x003022F0 | RVA: 0x00302EF0 | VA: 0x00702EF0 | address: VERIFIED
 // 1.1.0 FO: 0x00302C50 | RVA: 0x00303850 | VA: 0x00703850 | code: changed
+// 1.0.6 code: src_106/game/IDAdaResult.cpp
 // called by: nobody found
 //======================================================================
 void EyeOfAdaResult()

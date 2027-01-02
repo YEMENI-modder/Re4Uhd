@@ -2182,6 +2182,7 @@ _WORD *__cdecl sub_2C1B20(_WORD *a1, _WORD *a2, _WORD *a3)
 // call_memmove_2C1B60
 // FO: 0x002C0F60 | RVA: 0x002C1B60 | VA: 0x006C1B60 | address: VERIFIED
 // 1.1.0 FO: 0x002C15C0 | RVA: 0x002C21C0 | VA: 0x006C21C0 | code: changed
+// 1.0.6 code: src_106/game/sce_com.cpp
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 // call: __thiscall
@@ -2606,6 +2607,7 @@ LABEL_35:
 // SceMesSet
 // FO: 0x002C1550 | RVA: 0x002C2150 | VA: 0x006C2150 | address: VERIFIED
 // 1.1.0 FO: 0x002C1B90 | RVA: 0x002C2790 | VA: 0x006C2790 | code: changed
+// 1.0.6 code: src_106/game/sce_com.cpp
 // called by: AdaResult::move, Event::MesSet, ExitGameAfterItemCheck, EyeOfAdaResult, MercResult::move, MercSysMoveStart, R20bDoorEventMain, R213EventSwitchMain (+184 more)
 // does: Shows a message of the room by number.
 //======================================================================
@@ -2687,6 +2689,7 @@ void SceMesCamSndSet(int mes_no, int cam_no, int se_no, UP_CUT_ATTR attr)
 // SceExecKariEvent
 // FO: 0x002C1750 | RVA: 0x002C2350 | VA: 0x006C2350 | address: VERIFIED
 // 1.1.0 FO: 0x002C1D90 | RVA: 0x002C2990 | VA: 0x006C2990 | code: changed
+// 1.0.6 code: src_106/game/sce_com.cpp
 // called by: nobody found
 //======================================================================
 void SceExecKariEvent(uint32_t event_no)
@@ -2742,6 +2745,7 @@ void SceExecKariEvent(uint32_t event_no)
 // SceUsersManual
 // FO: 0x002C18E0 | RVA: 0x002C24E0 | VA: 0x006C24E0 | address: VERIFIED
 // 1.1.0 FO: 0x002C1F20 | RVA: 0x002C2B20 | VA: 0x006C2B20 | code: changed
+// 1.0.6 code: src_106/game/sce_com.cpp
 // called by: nobody found
 //======================================================================
 void SceUsersManual(uint32_t no)
@@ -2769,6 +2773,7 @@ void SceUsersManual(uint32_t no)
 // SceChapterEnd
 // FO: 0x002C19C0 | RVA: 0x002C25C0 | VA: 0x006C25C0 | address: VERIFIED
 // 1.1.0 FO: 0x002C2000 | RVA: 0x002C2C00 | VA: 0x006C2C00 | code: changed
+// 1.0.6 code: src_106/game/sce_com.cpp
 // address taken by: SceSetChapterEnd
 // does: Runs the end-of-chapter results and save screens.
 //======================================================================
@@ -3069,6 +3074,7 @@ void SceSetChapterEnd(CHAPTER_NO ChapterNo, int door_at_no)
 // SceMissionEnd
 // FO: 0x002C23F0 | RVA: 0x002C2FF0 | VA: 0x006C2FF0 | address: VERIFIED
 // 1.1.0 FO: 0x002C2A60 | RVA: 0x002C3660 | VA: 0x006C3660 | code: changed
+// 1.0.6 code: src_106/game/sce_com.cpp
 // address taken by: SceSetMissionEnd
 // does: Runs the end of a mission.
 //======================================================================

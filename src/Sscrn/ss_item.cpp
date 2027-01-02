@@ -536,6 +536,7 @@ void ItemCombine::ItemCombine_dtor_0(ItemCombine *this)
 // itemNameDisp
 // FO: 0x0036DB10 | RVA: 0x0036E710 | VA: 0x0076E710 | address: VERIFIED
 // 1.1.0 FO: 0x0036EB70 | RVA: 0x0036F770 | VA: 0x0076F770 | code: changed
+// 1.0.6 code: src_106/Sscrn/ss_item.cpp
 // called by: SsItemMain::move
 // call: void __usercall itemNameDisp(SUB_SCREEN *a1@<eax>)
 //======================================================================
@@ -1556,6 +1557,7 @@ uint32_t *ItemCombine::ItemCombine_dtor(uint32_t *this, char a2)
 // SsItemInit::move
 // FO: 0x0036EEF0 | RVA: 0x0036FAF0 | VA: 0x0076FAF0 | address: VERIFIED
 // 1.1.0 FO: 0x0036FF50 | RVA: 0x00370B50 | VA: 0x00770B50 | code: changed
+// 1.0.6 code: src_106/Sscrn/ss_item.cpp
 // called by: nobody found
 // call: __thiscall
 //======================================================================

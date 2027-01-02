@@ -681,6 +681,7 @@ __int16 word_87B33C; // weak | EXE VA 0x00C77ABC (1.1.0: 0x00C7B33C) VERIFIED
 // getMsgNum
 // FO: 0x003697B0 | RVA: 0x0036A3B0 | VA: 0x0076A3B0 | address: VERIFIED
 // 1.1.0 FO: 0x0036A7B0 | RVA: 0x0036B3B0 | VA: 0x0076B3B0 | code: changed
+// 1.0.6 code: src_106/Sscrn/ss_file.cpp
 // called by: FileSelect::move, SsFileMain::init
 // call: int __usercall getMsgNum@<eax>(int a1@<eax>)
 //======================================================================
@@ -961,6 +962,7 @@ bool noxref_36B890(int a1)
 // dispFileList
 // FO: 0x00369CC0 | RVA: 0x0036A8C0 | VA: 0x0076A8C0 | address: VERIFIED
 // 1.1.0 FO: 0x0036ACC0 | RVA: 0x0036B8C0 | VA: 0x0076B8C0 | code: changed
+// 1.0.6 code: src_106/Sscrn/ss_file.cpp
 // called by: FileSelect::move, SsFileMain::move
 // call: int __usercall dispFileList@<eax>(SUB_SCREEN *a1@<eax>, uint32_t a2)
 //======================================================================
@@ -1345,6 +1347,7 @@ char MessageDisplay_move_helper_36B2D0(SUB_SCREEN *subScreen)
 // MessageDisplay::init
 // FO: 0x0036A710 | RVA: 0x0036B310 | VA: 0x0076B310 | address: VERIFIED
 // 1.1.0 FO: 0x0036B710 | RVA: 0x0036C310 | VA: 0x0076C310 | code: changed
+// 1.0.6 code: src_106/Sscrn/ss_file.cpp
 // called by: nobody found
 // call: __thiscall
 //======================================================================
@@ -1515,6 +1518,7 @@ void MessageDisplay::MessageDisplay_dtor_0(MessageDisplay *this)
 // SsFileMain::init
 // FO: 0x0036AA80 | RVA: 0x0036B680 | VA: 0x0076B680 | address: VERIFIED
 // 1.1.0 FO: 0x0036BA90 | RVA: 0x0036C690 | VA: 0x0076C690 | code: changed
+// 1.0.6 code: src_106/Sscrn/ss_file.cpp
 // called by: nobody found
 // call: __thiscall
 //======================================================================
@@ -1846,6 +1850,7 @@ uint32_t *MessageDisplay::MessageDisplay_dtor(uint32_t *this, char a2)
 // SsFileInit::move
 // FO: 0x0036B260 | RVA: 0x0036BE60 | VA: 0x0076BE60 | address: VERIFIED
 // 1.1.0 FO: 0x0036C270 | RVA: 0x0036CE70 | VA: 0x0076CE70 | code: changed
+// 1.0.6 code: src_106/Sscrn/ss_file.cpp
 // called by: nobody found
 // call: __thiscall
 //======================================================================
@@ -2090,6 +2095,7 @@ void SsFileMain::move(SsFileMain *this, SUB_SCREEN *subScreen)
 // FileSelect::move
 // FO: 0x0036B7F0 | RVA: 0x0036C3F0 | VA: 0x0076C3F0 | address: VERIFIED
 // 1.1.0 FO: 0x0036C830 | RVA: 0x0036D430 | VA: 0x0076D430 | code: changed
+// 1.0.6 code: src_106/Sscrn/ss_file.cpp
 // called by: nobody found
 // call: __thiscall
 //======================================================================
@@ -2498,6 +2504,7 @@ int StringTokenizer_Split(int *pStringVector, uint8_t *pInputString, uint8_t *pD
 // MessageDisplay::move
 // FO: 0x0036C180 | RVA: 0x0036CD80 | VA: 0x0076CD80 | address: VERIFIED
 // 1.1.0 FO: 0x0036D1B0 | RVA: 0x0036DDB0 | VA: 0x0076DDB0 | code: changed
+// 1.0.6 code: src_106/Sscrn/ss_file.cpp
 // called by: nobody found
 // call: __thiscall
 //======================================================================

@@ -89,6 +89,7 @@ char GetSoftResetEnable()
 // setLanguage
 // FO: 0x002514D0 | RVA: 0x002520D0 | VA: 0x006520D0 | address: VERIFIED
 // 1.1.0 FO: 0x00251600 | RVA: 0x00252200 | VA: 0x00652200 | code: changed
+// 1.0.6 code: src_106/game/main.cpp
 // called by: systemStartInit
 //======================================================================
 void setLanguage()
@@ -214,6 +215,7 @@ void NowLoadingOff()
 // NowLoadingTrans
 // FO: 0x002516C0 | RVA: 0x002522C0 | VA: 0x006522C0 | address: VERIFIED
 // 1.1.0 FO: 0x00251820 | RVA: 0x00252420 | VA: 0x00652420 | code: changed
+// 1.0.6 code: src_106/game/main.cpp
 // called by: WinMain
 //======================================================================
 void NowLoadingTrans()
@@ -329,6 +331,7 @@ DWORD StartAddress(LPVOID lpThreadParameter)
 // CreateMainLoopThread
 // FO: 0x002519C0 | RVA: 0x002525C0 | VA: 0x006525C0 | address: VERIFIED
 // 1.1.0 FO: 0x00251B30 | RVA: 0x00252730 | VA: 0x00652730 | code: changed
+// 1.0.6 code: src_106/game/main.cpp
 // called by: WinMain
 //======================================================================
 // 创建主循环线程 - 启动游戏主线程并进入无限循环

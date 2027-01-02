@@ -135,6 +135,7 @@ cObjYagura *SetYagura(cModelData *bin, uint32_t tpl, Vec *pPos, Vec *pAng)
 // isLanguage_9_33E8F0
 // FO: 0x0033DCF0 | RVA: 0x0033E8F0 | VA: 0x0073E8F0 | address: VERIFIED
 // 1.1.0 FO: 0x0033EBE0 | RVA: 0x0033F7E0 | VA: 0x0073F7E0 | code: changed
+// 1.0.6 code: src_106/game/objYagura.cpp
 // name: LIKELY (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================
@@ -610,6 +611,7 @@ uint32_t UpdateSoundSequencer(uint32_t *this)
 // uses_IsAsianLanguage_33EEC0
 // FO: 0x0033E2C0 | RVA: 0x0033EEC0 | VA: 0x0073EEC0 | address: VERIFIED
 // 1.1.0 FO: 0x0033F1B0 | RVA: 0x0033FDB0 | VA: 0x0073FDB0 | code: changed
+// 1.0.6 code: src_106/game/objYagura.cpp
 // name: GUESS (was unnamed in the original listing)
 // called by: nobody found
 //======================================================================

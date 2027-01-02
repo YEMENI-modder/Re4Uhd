@@ -1423,6 +1423,7 @@ BOOL getFallPos(cEm *pEm, Vec *pVec, Vec *pAng)
 // cSubChar::checkAnotherRoute
 // FO: 0x00355BB0 | RVA: 0x003567B0 | VA: 0x007567B0 | address: VERIFIED
 // 1.1.0 FO: 0x00356AE0 | RVA: 0x003576E0 | VA: 0x007576E0 | code: changed
+// 1.0.6 code: src_106/game/pl_npc.cpp
 // called by: cSubChar::moveFootwork, cSubChar::moveMove
 // call: __thiscall
 //======================================================================

@@ -421,6 +421,7 @@ char *rdFindFileByPath_2AB210(char *String2)
 // rdOpenFile
 // FO: 0x002AA670 | RVA: 0x002AB270 | VA: 0x006AB270 | address: VERIFIED
 // 1.1.0 FO: 0x002AABF0 | RVA: 0x002AB7F0 | VA: 0x006AB7F0 | code: changed
+// 1.0.6 code: src_106/Hap/rdAsync.cpp
 // called by: DVDFastOpen, LFS_OpenFile, ReadAreaData, cWMVSubtitle::load
 //======================================================================
 uint32_t rdOpenFile(

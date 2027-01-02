@@ -84,6 +84,7 @@ LABEL_21:
 // noxref_590670
 // FO: 0x0058E650 | RVA: 0x0058F250 | VA: 0x0098F250 | address: VERIFIED
 // 1.1.0 FO: 0x0058FA70 | RVA: 0x00590670 | VA: 0x00990670 | code: changed
+// 1.0.6 code: src_106/st1/r126.cpp
 // called by: nobody found
 //======================================================================
 void noxref_590670()

@@ -784,6 +784,7 @@ int Audio_Processing_577780()
 // Snd_voice_work_open_ck
 // FO: 0x00575820 | RVA: 0x00576420 | VA: 0x00976420 | address: VERIFIED
 // 1.1.0 FO: 0x00576BC0 | RVA: 0x005777C0 | VA: 0x009777C0 | code: changed
+// 1.0.6 code: src_106/Hap/nySnd/SndXact.cpp
 // called by: iss_new_voice_work
 //======================================================================
 SND_AXV *Snd_voice_work_open_ck(int blk_no, int req_no)

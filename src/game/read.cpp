@@ -555,6 +555,7 @@ void CoreDataRead()
 // OptionDataRead
 // FO: 0x002AC150 | RVA: 0x002ACD50 | VA: 0x006ACD50 | address: VERIFIED
 // 1.1.0 FO: 0x002AC6E0 | RVA: 0x002AD2E0 | VA: 0x006AD2E0 | code: changed
+// 1.0.6 code: src_106/game/read.cpp
 // called by: titleWait
 //======================================================================
 void OptionDataRead()
@@ -934,6 +935,7 @@ void InitModule(MODULE_DAT *pModule)
 // readEmData
 // FO: 0x002AC990 | RVA: 0x002AD590 | VA: 0x006AD590 | address: VERIFIED
 // 1.1.0 FO: 0x002ACF40 | RVA: 0x002ADB40 | VA: 0x006ADB40 | code: changed
+// 1.0.6 code: src_106/game/read.cpp
 // called by: readEm
 // call: bool __usercall readEmData@<al>(MODULE_DAT *pModule, uint32_t id@<ecx>, void *data_addr, uint32_t malloc_size)
 //======================================================================
@@ -1256,6 +1258,7 @@ void ReleaseWepData()
 // ReadWepData
 // FO: 0x002AD0C0 | RVA: 0x002ADCC0 | VA: 0x006ADCC0 | address: VERIFIED
 // 1.1.0 FO: 0x002AD670 | RVA: 0x002AE270 | VA: 0x006AE270 | code: changed
+// 1.0.6 code: src_106/game/read.cpp
 // called by: cPlayer::weaponLoad
 // does: Loads the files and module of a weapon for the current character.
 //======================================================================
@@ -1569,6 +1572,7 @@ uint32_t *EmReadSearch(uint8_t id, void *data_addr, uint32_t malloc_size)
 // ReadPlayerData
 // FO: 0x002AD7D0 | RVA: 0x002AE3D0 | VA: 0x006AE3D0 | address: VERIFIED
 // 1.1.0 FO: 0x002ADD80 | RVA: 0x002AE980 | VA: 0x006AE980 | code: changed
+// 1.0.6 code: src_106/game/read.cpp
 // called by: PlChangeData, gameRoomInit
 // does: Loads the files and module of a character and costume.
 //======================================================================

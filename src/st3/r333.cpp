@@ -432,6 +432,7 @@ uint32_t r333_fall_d()
 // r333_useMes
 // FO: 0x003FC5A0 | RVA: 0x003FD1A0 | VA: 0x007FD1A0 | address: VERIFIED
 // 1.1.0 FO: 0x003FD740 | RVA: 0x003FE340 | VA: 0x007FE340 | code: changed
+// 1.0.6 code: src_106/st3/r333.cpp
 // address taken by: R333Init
 //======================================================================
 void r333_useMes()
@@ -493,6 +494,7 @@ void r333_kazekiri_task()
 // r333_read_id_data
 // FO: 0x003FC800 | RVA: 0x003FD400 | VA: 0x007FD400 | address: VERIFIED
 // 1.1.0 FO: 0x003FD9A0 | RVA: 0x003FE5A0 | VA: 0x007FE5A0 | code: changed
+// 1.0.6 code: src_106/st3/r333.cpp
 // called by: R333Init
 //======================================================================
 char r333_read_id_data()
@@ -607,6 +609,7 @@ void r333_use_exec()
 // r333_gameResult
 // FO: 0x003FC9F0 | RVA: 0x003FD5F0 | VA: 0x007FD5F0 | address: VERIFIED
 // 1.1.0 FO: 0x003FDBE0 | RVA: 0x003FE7E0 | VA: 0x007FE7E0 | code: changed
+// 1.0.6 code: src_106/st3/r333.cpp
 // GameCube name: gameResult
 // address taken by: R333EventS10
 //======================================================================

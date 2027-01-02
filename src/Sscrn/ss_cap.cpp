@@ -514,6 +514,7 @@ uint32_t *CapSelect::CapSelect_dtor(uint32_t *this, char a2)
 // SsCapInit::move
 // FO: 0x00368DC0 | RVA: 0x003699C0 | VA: 0x007699C0 | address: VERIFIED
 // 1.1.0 FO: 0x00369D90 | RVA: 0x0036A990 | VA: 0x0076A990 | code: changed
+// 1.0.6 code: src_106/Sscrn/ss_cap.cpp
 // called by: nobody found
 // call: __thiscall
 //======================================================================
